@@ -6,7 +6,6 @@ import Link from "next/link";
 import { authApi } from "@/services/auth.api";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import SkillFlowLogo from "@/components/SkillFlowLogo";
 import { ShieldCheck, Eye, EyeOff, Lock, ArrowLeft } from "lucide-react";
 
 export default function AdminLoginPage() {
@@ -72,7 +71,7 @@ export default function AdminLoginPage() {
       style={{ backgroundColor: "var(--color-bg)" }}
     >
       <div className="w-full max-w-md">
-        <div className="mb-6 flex justify-between items-center">
+        <div className="mb-6 flex justify-start items-center">
           <Link
             href="/"
             className="text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-80 transition"
@@ -80,7 +79,6 @@ export default function AdminLoginPage() {
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Platform
           </Link>
-          <SkillFlowLogo />
         </div>
 
         <div

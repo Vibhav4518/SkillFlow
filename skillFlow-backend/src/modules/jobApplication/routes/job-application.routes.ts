@@ -12,31 +12,27 @@ import {
 const router = Router();
 const jobApplicationController = new JobApplicationController();
 
-// Create application
+// All job application routes require authentication
+router.use(authGuard);
+
+// Create application (Candidate only)
 router.post(
   "/",
-  (req, res, next) => {
-    if (req.headers.authorization) {
-      return authGuard(req, res, next);
-    }
-    next();
-  },
+  requireRole("CANDIDATE"),
   validate(createJobApplicationSchema),
   (req, res, next) => jobApplicationController.create(req, res, next)
 );
 
-// Get applications list (scoped by role if auth token is provided)
-router.get("/", (req, res, next) => {
-  if (req.headers.authorization) {
-    return authGuard(req, res, () => jobApplicationController.findAll(req, res, next));
-  }
-  return jobApplicationController.findAll(req, res, next);
-});
+// Get applications list (scoped by authenticated user's role)
+router.get(
+  "/",
+  requireRole("CANDIDATE", "EMPLOYER", "ADMIN"),
+  (req, res, next) => jobApplicationController.findAll(req, res, next)
+);
 
 // Update application status (dedicated recruitment pipeline endpoint)
 router.patch(
   "/:id/status",
-  authGuard,
   requireRole("EMPLOYER", "ADMIN"),
   validate(updateApplicationStatusSchema),
   (req, res, next) => jobApplicationController.updateStatus(req, res, next)
@@ -45,7 +41,6 @@ router.patch(
 // Withdraw application (candidate)
 router.patch(
   "/:id/withdraw",
-  authGuard,
   requireRole("CANDIDATE"),
   (req, res, next) => {
     req.body = { ...req.body, status: "WITHDRAWN" };
@@ -56,7 +51,6 @@ router.patch(
 // Get applications by job (employer-scoped)
 router.get(
   "/job/:jobId",
-  authGuard,
   requireRole("EMPLOYER", "ADMIN"),
   (req, res, next) => {
     (req as any).query = { ...(req as any).query, jobId: req.params.jobId };
@@ -102,34 +96,21 @@ router.delete("/", (req, res, next) => {
 });
 
 // Single application details
-router.get("/:id", (req, res, next) => {
-  if (req.headers.authorization) {
-    return authGuard(req, res, () => jobApplicationController.findById(req, res, next));
-  }
+router.get("/:id", requireRole("CANDIDATE", "EMPLOYER", "ADMIN"), (req, res, next) => {
   return jobApplicationController.findById(req, res, next);
 });
 
 // Update application
-router.put("/:id", (req, res, next) => {
-  if (req.headers.authorization) {
-    return authGuard(req, res, () => jobApplicationController.update(req, res, next));
-  }
+router.put("/:id", requireRole("CANDIDATE", "EMPLOYER", "ADMIN"), (req, res, next) => {
   return jobApplicationController.update(req, res, next);
 });
 
-router.patch("/:id", validate(updateJobApplicationSchema), (req, res, next) => {
-  if (req.headers.authorization) {
-    return authGuard(req, res, () => jobApplicationController.update(req, res, next));
-  }
+router.patch("/:id", requireRole("CANDIDATE", "EMPLOYER", "ADMIN"), validate(updateJobApplicationSchema), (req, res, next) => {
   return jobApplicationController.update(req, res, next);
 });
-
 
 // Delete / Withdraw application
-router.delete("/:id", (req, res, next) => {
-  if (req.headers.authorization) {
-    return authGuard(req, res, () => jobApplicationController.delete(req, res, next));
-  }
+router.delete("/:id", requireRole("CANDIDATE", "EMPLOYER", "ADMIN"), (req, res, next) => {
   return jobApplicationController.delete(req, res, next);
 });
 

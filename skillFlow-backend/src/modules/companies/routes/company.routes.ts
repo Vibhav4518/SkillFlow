@@ -10,15 +10,16 @@ import {
 } from "../schemas/company.schema.js";
 
 import { authGuard } from "../../../middlewares/auth.middleware.js";
+import { requireRole } from "../../../middlewares/role.middleware.js";
 import { validate } from "../../../middlewares/validation.middleware.js";
 
 const router = Router();
 
 const companyController = new CompanyController();
 
-router.get("/employers", authGuard, companyController.getCompanyEmployers);
-router.post("/employers", authGuard, companyController.addCompanyEmployer);
-router.patch("/employers/:employerProfileId/toggle-active", authGuard, companyController.toggleEmployerStatus);
+router.get("/employers", authGuard, requireRole("EMPLOYER", "ADMIN"), companyController.getCompanyEmployers);
+router.post("/employers", authGuard, requireRole("EMPLOYER", "ADMIN"), companyController.addCompanyEmployer);
+router.patch("/employers/:employerProfileId/toggle-active", authGuard, requireRole("EMPLOYER", "ADMIN"), companyController.toggleEmployerStatus);
 
 router.get("/", companyController.getAllCompanies);
 
@@ -31,6 +32,7 @@ router.get(
 router.post(
   "/",
   authGuard,
+  requireRole("EMPLOYER", "ADMIN"),
   validate(createCompanySchema),
   companyController.createCompany,
 );
@@ -38,6 +40,7 @@ router.post(
 router.patch(
   "/:companyId",
   authGuard,
+  requireRole("EMPLOYER", "ADMIN"),
   validate(updateCompanySchema),
   companyController.updateCompany,
 );
@@ -45,6 +48,7 @@ router.patch(
 router.patch(
   "/:companyId/verification",
   authGuard,
+  requireRole("ADMIN"),
   validate(updateCompanyVerificationSchema),
   companyController.updateVerificationStatus,
 );
@@ -52,6 +56,7 @@ router.patch(
 router.delete(
   "/:companyId",
   authGuard,
+  requireRole("EMPLOYER", "ADMIN"),
   validate(companyIdParamSchema),
   companyController.deleteCompany,
 );

@@ -16,6 +16,7 @@ function JobsExploreContent() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState("");
 
   const [filters, setFilters] = useState<JobFilterParams>(() => ({
     search: searchParams?.get("search") || "",
@@ -29,6 +30,7 @@ function JobsExploreContent() {
   const fetchJobs = useCallback(async () => {
     try {
       setLoading(true);
+      setFetchError("");
       const res = await jobApi.getJobs(filters);
       if (res.success && res.data) {
         if (Array.isArray(res.data)) {
@@ -40,9 +42,14 @@ function JobsExploreContent() {
           setTotal(res.data.total || 0);
           setTotalPages(res.data.totalPages || 1);
         }
+      } else {
+        setJobs([]);
+        setFetchError(res?.error?.message || res?.message || "Failed to load job listings from server.");
       }
     } catch (e) {
       console.error(e);
+      setJobs([]);
+      setFetchError("Unable to reach the jobs server. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -174,6 +181,19 @@ function JobsExploreContent() {
               <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-indigo-600 border-t-transparent" />
               <p className="text-sm font-medium" style={{ color: "var(--color-text-muted)" }}>Searching active opportunities...</p>
             </div>
+          </div>
+        ) : fetchError ? (
+          <div className="rounded-2xl border border-red-200 dark:border-red-900/50 p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)" }}>
+            <Briefcase className="h-12 w-12 mx-auto mb-3 text-red-500" />
+            <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>Unable to load job listings</h3>
+            <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>{fetchError}</p>
+            <button
+              type="button"
+              onClick={fetchJobs}
+              className="mt-4 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition"
+            >
+              Retry
+            </button>
           </div>
         ) : jobs.length === 0 ? (
           <div className="rounded-2xl border p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>

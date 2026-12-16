@@ -9,18 +9,27 @@ import { Search, MapPin, Briefcase, Sparkles, Building2, CheckCircle2, ArrowRigh
 export default function HomePage() {
   const router = useRouter();
   const [featuredJobs, setFeaturedJobs] = useState<any[]>([]);
+  const [loadingJobs, setLoadingJobs] = useState(true);
+  const [jobsError, setJobsError] = useState(false);
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("");
 
   useEffect(() => {
     (async () => {
       try {
+        setLoadingJobs(true);
+        setJobsError(false);
         const res = await jobApi.getJobs({ limit: 6 });
         if (res.success && res.data) {
           setFeaturedJobs(Array.isArray(res.data) ? res.data : res.data.jobs || []);
+        } else {
+          setJobsError(true);
         }
       } catch (e) {
         console.error(e);
+        setJobsError(true);
+      } finally {
+        setLoadingJobs(false);
       }
     })();
   }, []);
@@ -106,53 +115,86 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredJobs.map((job) => (
-              <div
-                key={job.id}
-                className="group relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md"
-                style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
+          {loadingJobs ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="h-52 animate-pulse rounded-2xl border p-6"
+                  style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
+                />
+              ))}
+            </div>
+          ) : featuredJobs.length === 0 ? (
+            <div
+              className="rounded-2xl border p-10 text-center"
+              style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
+            >
+              <Briefcase className="mx-auto h-10 w-10 text-indigo-500 mb-3 opacity-80" />
+              <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>
+                {jobsError ? "Unable to load opportunities right now" : "No featured opportunities posted yet"}
+              </h3>
+              <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
+                {jobsError
+                  ? "Please try refreshing the page or browse all jobs in a moment."
+                  : "Verified employers are actively onboarding. Check back soon or explore open roles."}
+              </p>
+              <Link
+                href="/jobs"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="rounded-full bg-indigo-50 dark:bg-indigo-900/30 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
-                      {job.workType || "Full-time"}
-                    </span>
-                    {job.salaryMin && (
-                      <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        ₹{(job.salaryMin / 100000).toFixed(1)}L - ₹{(job.salaryMax / 100000).toFixed(1)}L
+                Explore All Jobs <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredJobs.map((job) => (
+                <div
+                  key={job.id}
+                  className="group relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md"
+                  style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="rounded-full bg-indigo-50 dark:bg-indigo-900/30 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                        {job.workType || "Full-time"}
                       </span>
-                    )}
+                      {job.salaryMin && (
+                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                          ₹{(job.salaryMin / 100000).toFixed(1)}L - ₹{(job.salaryMax / 100000).toFixed(1)}L
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="font-bold text-lg group-hover:text-indigo-600 transition" style={{ color: "var(--color-text)" }}>
+                      {job.title}
+                    </h3>
+
+                    <p className="text-sm mt-1 font-medium" style={{ color: "var(--color-text-muted)" }}>
+                      {job.company?.name || "Verified Partner"}
+                    </p>
+
+                    <p className="text-xs line-clamp-2 mt-3 leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+                      {job.description}
+                    </p>
                   </div>
 
-                  <h3 className="font-bold text-lg group-hover:text-indigo-600 transition" style={{ color: "var(--color-text)" }}>
-                    {job.title}
-                  </h3>
-
-                  <p className="text-sm mt-1 font-medium" style={{ color: "var(--color-text-muted)" }}>
-                    {job.company?.name || "Verified Partner"}
-                  </p>
-
-                  <p className="text-xs line-clamp-2 mt-3 leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-                    {job.description}
-                  </p>
+                  <div className="mt-6 border-t pt-4 flex items-center justify-between" style={{ borderColor: "var(--color-border)" }}>
+                    <span className="flex items-center gap-1 text-xs" style={{ color: "var(--color-text-subtle)" }}>
+                      <MapPin className="h-3.5 w-3.5" />
+                      {job.location || "Remote"}
+                    </span>
+                    <Link
+                      href={`/jobs/${job.id}`}
+                      className="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition bg-indigo-600 hover:bg-indigo-700"
+                    >
+                      View Details
+                    </Link>
+                  </div>
                 </div>
-
-                <div className="mt-6 border-t pt-4 flex items-center justify-between" style={{ borderColor: "var(--color-border)" }}>
-                  <span className="flex items-center gap-1 text-xs" style={{ color: "var(--color-text-subtle)" }}>
-                    <MapPin className="h-3.5 w-3.5" />
-                    {job.location || "Remote"}
-                  </span>
-                  <Link
-                    href={`/jobs/${job.id}`}
-                    className="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition bg-indigo-600 hover:bg-indigo-700"
-                  >
-                    View Details
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

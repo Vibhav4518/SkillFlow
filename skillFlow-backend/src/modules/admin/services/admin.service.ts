@@ -1,5 +1,6 @@
 import { prisma } from '../../../infrastructure/database/db.client.js';
 import { notificationsService } from '../../notifications/notifications.service.js';
+import { ConflictError, NotFoundError } from '../../../errors/app.error.js';
 import bcrypt from 'bcrypt';
 
 export const adminService = {
@@ -140,7 +141,7 @@ export const adminService = {
   async createAdmin(data: { fullName: string; email: string; password?: string }, adminId?: string) {
     const existing = await prisma.user.findUnique({ where: { email: data.email } });
     if (existing) {
-      throw new Error("User with this email already exists");
+      throw new ConflictError("User with this email already exists");
     }
     const passwordHash = await bcrypt.hash(data.password || "Admin@12345", 10);
     const created = await prisma.user.create({
@@ -352,7 +353,7 @@ export const adminService = {
       include: { candidate: { include: { user: true } }, job: true },
     });
 
-    if (!application) throw new Error('Application not found');
+    if (!application) throw new NotFoundError('Application not found');
 
     const updated = await prisma.jobApplication.update({
       where: { id: applicationId },

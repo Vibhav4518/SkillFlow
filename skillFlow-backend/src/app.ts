@@ -22,21 +22,30 @@ import { globalErrorHandler } from "./middlewares/error.middleware.js";
 
 export const app: Express = express();
 
+app.set('trust proxy', 1);
+
 app.use(helmet());
 
-const allowedOrigins = env.CORS_ORIGIN ? env.CORS_ORIGIN.split(',').map((o) => o.trim()) : [];
+const allowedOrigins = env.CORS_ORIGIN ? env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean) : [];
+const defaultProdOrigins = ['https://skillflow-frontend-blush.vercel.app'];
 
 app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
+      const isLocalhost = /^http:\/\/(localhost|127\.0\.0\.1):(3000|3001|3002|5173)$/.test(origin);
       if (
+        allowedOrigins.includes('*') ||
         allowedOrigins.includes(origin) ||
-        /^http:\/\/localhost:(3000|3001|3002|5173)$/.test(origin)
+        defaultProdOrigins.includes(origin) ||
+        isLocalhost
       ) {
         return callback(null, true);
       }
-      return callback(null, true); // Allow in development
+      if (env.NODE_ENV !== 'production') {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
     },
     credentials: true,
   })

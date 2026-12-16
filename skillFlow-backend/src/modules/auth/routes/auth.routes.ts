@@ -21,6 +21,9 @@ import {
 import {
   loginSchema,
   registerSchema,
+  googleLoginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
 } from '../schemas/auth.schema.js';
 
 
@@ -118,6 +121,7 @@ authRouter.get(
 authRouter.post(
   '/google',
   authRateLimiter,
+  validateBody(googleLoginSchema),
   googleLoginController
 );
 
@@ -128,12 +132,14 @@ authRouter.post(
 authRouter.post(
   '/forgot-password',
   authRateLimiter,
+  validateBody(forgotPasswordSchema),
   forgotPasswordController
 );
 
 authRouter.post(
   '/reset-password',
   authRateLimiter,
+  validateBody(resetPasswordSchema),
   resetPasswordController
 );
 

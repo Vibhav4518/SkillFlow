@@ -1,5 +1,7 @@
 import type { Response } from "express";
 import type { AuthenticatedRequest } from "../../../middlewares/auth.middleware.js";
+import { ForbiddenError } from "../../../errors/app.error.js";
+import { prisma } from "../../../infrastructure/database/lib/prisma.js";
 import { candidateService } from "../services/candidate.service.js";
 
 export const candidateController = {
@@ -310,8 +312,34 @@ export const candidateController = {
 
   // --- Complete View Profile ---
   async getCompleteProfile(req: AuthenticatedRequest, res: Response) {
-    const { candidateId } = req.params;
-    const completeProfile = await candidateService.getCompleteProfile(candidateId as string);
+    const candidateId = req.params.candidateId as string;
+    const callerUserId = req.user?.userId || (req.user as any)?.id;
+    const callerRole = String(req.user?.role || "").toUpperCase();
+
+    if (callerRole === "CANDIDATE") {
+      const ownProfile = await prisma.candidateProfile.findUnique({ where: { userId: callerUserId } });
+      if (candidateId !== callerUserId && candidateId !== ownProfile?.id) {
+        throw new ForbiddenError("Access denied. You can only view your own profile");
+      }
+    } else if (callerRole === "EMPLOYER") {
+      const employerProfile = await prisma.employerProfile.findUnique({ where: { userId: callerUserId } });
+      if (!employerProfile) {
+        throw new ForbiddenError("Employer profile required");
+      }
+      const hasApplied = await prisma.jobApplication.findFirst({
+        where: {
+          candidate: { OR: [{ id: candidateId }, { userId: candidateId }] },
+          job: { companyId: employerProfile.companyId },
+        },
+      });
+      if (!hasApplied) {
+        throw new ForbiddenError("Access denied. You can only view profiles of applicants to your company");
+      }
+    } else if (callerRole !== "ADMIN") {
+      throw new ForbiddenError("Access denied");
+    }
+
+    const completeProfile = await candidateService.getCompleteProfile(candidateId);
     return res.status(200).json({
       success: true,
       data: completeProfile,

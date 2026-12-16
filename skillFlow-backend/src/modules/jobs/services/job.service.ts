@@ -38,10 +38,11 @@ export class JobService {
         workType: query?.workType,
         jobType: query?.jobType,
         categoryId: query?.categoryId,
+        companyId: query?.companyId,
         sortBy: query?.sortBy,
         page,
         limit,
-      });
+      } as any);
 
       const mappedJobs = (result.jobs || []).map(toJobListItem);
       const totalPages = Math.max(1, Math.ceil((result.total || 0) / limit));

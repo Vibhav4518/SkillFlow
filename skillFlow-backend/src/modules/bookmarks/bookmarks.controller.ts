@@ -16,8 +16,9 @@ export const bookmarksController = {
   async toggleBookmark(req: Request, res: Response, next: NextFunction) {
     try {
       const userId = (req as any).user?.userId;
+      const role = (req as any).user?.role;
       const { jobId, applicationId, type } = req.body;
-      const result = await bookmarksService.toggleBookmark(userId, { jobId, applicationId, type });
+      const result = await bookmarksService.toggleBookmark(userId, { jobId, applicationId, type }, role);
       res.status(200).json({ success: true, ...result });
     } catch (err) {
       next(err);

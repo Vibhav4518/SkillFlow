@@ -46,7 +46,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Keep state in sync with module-level token (api.ts can update it)
   useEffect(() => {
-    return subscribeToken(setAccessTokenState);
+    return subscribeToken((nextToken) => {
+      setAccessTokenState(nextToken);
+      if (!nextToken) {
+        setUser(null);
+      }
+    });
   }, []);
 
   // On mount: load current user via /auth/me or attempt silent refresh

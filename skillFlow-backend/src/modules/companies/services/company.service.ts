@@ -12,6 +12,7 @@ import {
 import { CompanyEntity } from "../entities/company.entity.js";
 import { notificationsService } from "../../notifications/notifications.service.js";
 import { prisma } from "../../../infrastructure/database/lib/prisma.js";
+import { ConflictError, ForbiddenError, NotFoundError } from "../../../errors/app.error.js";
 
 export interface ICompanyService {
   createCompany(dto: CreateCompanyDTO): Promise<CompanyEntity>;
@@ -44,7 +45,7 @@ export class CompanyService implements ICompanyService {
     );
 
     if (existingCompany) {
-      throw new Error("Company with this name already exists");
+      throw new ConflictError("Company with this name already exists");
     }
 
     return this.companyRepository.createCompany(dto);
@@ -54,7 +55,7 @@ export class CompanyService implements ICompanyService {
     const company = await this.companyRepository.findCompanyById(companyId);
 
     if (!company) {
-      throw new Error("Company not found");
+      throw new NotFoundError("Company not found");
     }
 
     return company;
@@ -72,7 +73,7 @@ export class CompanyService implements ICompanyService {
       await this.companyRepository.findCompanyById(companyId);
 
     if (!existingCompany) {
-      throw new Error("Company not found");
+      throw new NotFoundError("Company not found");
     }
 
     if (
@@ -83,7 +84,7 @@ export class CompanyService implements ICompanyService {
         await this.companyRepository.findCompanyByName(dto.name);
 
       if (companyWithSameName) {
-        throw new Error("Company with this name already exists");
+        throw new ConflictError("Company with this name already exists");
       }
     }
 
@@ -93,7 +94,7 @@ export class CompanyService implements ICompanyService {
     );
 
     if (!updatedCompany) {
-      throw new Error("Failed to update company");
+      throw new NotFoundError("Company not found");
     }
 
     if (dto.verificationDocumentsUrl || dto.name || dto.industry) {
@@ -116,7 +117,7 @@ export class CompanyService implements ICompanyService {
       await this.companyRepository.findCompanyById(companyId);
 
     if (!existingCompany) {
-      throw new Error("Company not found");
+      throw new NotFoundError("Company not found");
     }
 
     const updatedCompany =
@@ -126,7 +127,7 @@ export class CompanyService implements ICompanyService {
       );
 
     if (!updatedCompany) {
-      throw new Error("Failed to update company verification status");
+      throw new NotFoundError("Company not found");
     }
 
     // Trigger notification to employer users of this company
@@ -154,13 +155,13 @@ export class CompanyService implements ICompanyService {
       await this.companyRepository.findCompanyById(companyId);
 
     if (!existingCompany) {
-      throw new Error("Company not found");
+      throw new NotFoundError("Company not found");
     }
 
     const deleted = await this.companyRepository.deleteCompany(companyId);
 
     if (!deleted) {
-      throw new Error("Failed to delete company");
+      throw new NotFoundError("Company not found");
     }
   }
 
@@ -174,12 +175,12 @@ export class CompanyService implements ICompanyService {
     });
 
     if (!requester || !requester.companyId) {
-      throw new Error("You must be associated with a company to add employers.");
+      throw new ForbiddenError("You must be associated with a company to add employers.");
     }
 
     const compStatus = String(requester.company.verificationStatus).toUpperCase();
     if (compStatus !== "APPROVED" && compStatus !== "VERIFIED") {
-      throw new Error("Company verification pending or unapproved. Employers can only be added after Admin approval.");
+      throw new ForbiddenError("Company verification pending or unapproved. Employers can only be added after Admin approval.");
     }
 
     const existingUser = await prisma.user.findUnique({
@@ -187,7 +188,7 @@ export class CompanyService implements ICompanyService {
     });
 
     if (existingUser) {
-      throw new Error("A user with this email address already exists.");
+      throw new ConflictError("A user with this email address already exists.");
     }
 
     const PasswordHasher = (await import("../../../infrastructure/security/password-hasher.js")).PasswordHasher;
@@ -245,7 +246,7 @@ export class CompanyService implements ICompanyService {
     });
 
     if (!requester || !requester.companyId) {
-      throw new Error("Unauthorized request");
+      throw new ForbiddenError("Unauthorized request");
     }
 
     const targetEmployer = await prisma.employerProfile.findUnique({
@@ -253,7 +254,7 @@ export class CompanyService implements ICompanyService {
     });
 
     if (!targetEmployer || targetEmployer.companyId !== requester.companyId) {
-      throw new Error("Employer profile not found in your company");
+      throw new NotFoundError("Employer profile not found in your company");
     }
 
     return prisma.employerProfile.update({

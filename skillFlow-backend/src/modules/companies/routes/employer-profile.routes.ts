@@ -34,4 +34,12 @@ router.patch(
   employerProfileController.updateMyProfile,
 );
 
+router.put(
+  "/me",
+  authGuard,
+  requireRole("EMPLOYER"),
+  validate(updateEmployerProfileSchema),
+  employerProfileController.updateMyProfile,
+);
+
 export const employerProfileRouter = router;

@@ -1,10 +1,25 @@
 import { type Request, type Response, type NextFunction } from "express";
 import {CompanyService, type ICompanyService,} from "../services/company.service.js";
 import type {CreateCompanyDTO, UpdateCompanyDTO, UpdateCompanyVerificationDTO,} from "../dtos/company.dto.js";
+import { ForbiddenError } from "../../../errors/app.error.js";
+import { prisma } from "../../../infrastructure/database/lib/prisma.js";
 
 type CompanyParams = {
   companyId: string;
 };
+
+async function assertCompanyOwnership(req: any, companyId: string): Promise<void> {
+  const user = req.user;
+  if (!user) return;
+  const role = String(user.role || "").toUpperCase();
+  if (role === "ADMIN") return;
+  const userId = user.userId || user.id;
+  if (!userId) throw new ForbiddenError("Authentication required");
+  const profile = await prisma.employerProfile.findUnique({ where: { userId } });
+  if (!profile || profile.companyId !== companyId) {
+    throw new ForbiddenError("Access denied. You can only manage your own company");
+  }
+}
 
 export class CompanyController {
   constructor(
@@ -76,6 +91,7 @@ export class CompanyController {
   ): Promise<void> => {
     try {
       const { companyId } = req.params;
+      await assertCompanyOwnership(req, companyId);
 
       const dto: UpdateCompanyDTO = req.body;
 
@@ -123,6 +139,7 @@ export class CompanyController {
   ): Promise<void> => {
     try {
       const { companyId } = req.params;
+      await assertCompanyOwnership(req, companyId);
 
       await this.companyService.deleteCompany(companyId);
 

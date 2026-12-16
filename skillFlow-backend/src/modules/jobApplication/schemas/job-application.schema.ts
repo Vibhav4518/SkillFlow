@@ -22,9 +22,27 @@ export const updateJobApplicationSchema = z.object({
 export const updateApplicationStatusSchema = z.object({
   body: z.object({
     status: z.enum(
-      ["APPLIED", "IN_PROGRESS", "REJECTED", "SELECTED", "applied", "in_progress", "rejected", "selected", "shortlisted", "pending", "hired", "withdrawn"],
+      [
+        "APPLIED",
+        "IN_PROGRESS",
+        "SHORTLISTED",
+        "INTERVIEW",
+        "SELECTED",
+        "REJECTED",
+        "WITHDRAWN",
+        "applied",
+        "in_progress",
+        "shortlisted",
+        "interview",
+        "selected",
+        "rejected",
+        "withdrawn",
+        "pending",
+        "hired",
+      ],
       { errorMap: () => ({ message: "Invalid application status" }) }
     ),
+    reason: z.string().max(1000).optional(),
   }),
 });
 

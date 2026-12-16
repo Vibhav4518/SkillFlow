@@ -10,6 +10,6 @@ export const employerApi = {
   },
 
   async updateProfile(data: any) {
-    return apiFetch('/employer-profile/me', { method: 'PUT', body: data });
+    return apiFetch('/employer-profile/me', { method: 'PATCH', body: data });
   },
 };

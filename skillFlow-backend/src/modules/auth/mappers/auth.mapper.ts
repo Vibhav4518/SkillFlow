@@ -23,6 +23,10 @@ export class AuthMapper {
       response.companyId = user.companyId;
     }
 
+    if ((user as any).profilePhotoUrl) {
+      (response as any).profilePhotoUrl = (user as any).profilePhotoUrl;
+    }
+
     return response;
   }
 }

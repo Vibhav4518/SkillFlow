@@ -91,7 +91,8 @@ export class JobApplicationController {
       const application = await this.jobApplicationService.updateApplicationStatus(
         String(req.params.id),
         req.body.status,
-        authContext
+        authContext,
+        req.body.reason
       );
 
       res.status(200).json({

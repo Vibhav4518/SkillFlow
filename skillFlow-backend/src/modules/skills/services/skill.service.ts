@@ -1,6 +1,7 @@
 import type { SkillEntity } from "../entities/skill.entity.js";
 import type { CreateSkillDTO, UpdateSkillDTO } from "../dtos/skill.dto.js";
 import {SkillRepository, type ISkillRepository,} from "../repositories/skill.repository.js";
+import { ConflictError, NotFoundError } from "../../../errors/app.error.js";
 
 export interface ISkillService {
   getAllSkills(): Promise<SkillEntity[]>;
@@ -23,7 +24,7 @@ export class SkillService implements ISkillService {
     const skill = await this.skillRepository.findById(id);
 
     if (!skill) {
-      throw new Error("Skill not found");
+      throw new NotFoundError("Skill not found");
     }
 
     return skill;
@@ -33,7 +34,7 @@ export class SkillService implements ISkillService {
     const existingSkill = await this.skillRepository.findByName(dto.name);
 
     if (existingSkill) {
-      throw new Error("Skill already exists");
+      throw new ConflictError("Skill already exists");
     }
 
     return this.skillRepository.create({
@@ -45,14 +46,14 @@ export class SkillService implements ISkillService {
     const existingSkill = await this.skillRepository.findById(id);
 
     if (!existingSkill) {
-      throw new Error("Skill not found");
+      throw new NotFoundError("Skill not found");
     }
 
     if (dto.name) {
       const skillWithSameName = await this.skillRepository.findByName(dto.name);
 
       if (skillWithSameName && skillWithSameName.id !== id) {
-        throw new Error("Skill already exists");
+        throw new ConflictError("Skill already exists");
       }
     }
 
@@ -61,7 +62,7 @@ export class SkillService implements ISkillService {
     });
 
     if (!updatedSkill) {
-      throw new Error("Failed to update skill");
+      throw new NotFoundError("Skill not found");
     }
 
     return updatedSkill;
@@ -71,13 +72,13 @@ export class SkillService implements ISkillService {
     const existingSkill = await this.skillRepository.findById(id);
 
     if (!existingSkill) {
-      throw new Error("Skill not found");
+      throw new NotFoundError("Skill not found");
     }
 
     const deleted = await this.skillRepository.delete(id);
 
     if (!deleted) {
-      throw new Error("Failed to delete skill");
+      throw new NotFoundError("Skill not found");
     }
   }
 }

@@ -44,95 +44,60 @@ export interface IAuthRepository {
 // IN-MEMORY FALLBACK
 // --------------------------------------------------
 
+const isTestEnv = process.env.NODE_ENV === 'test';
 const memoryUsers = new Map<string, UserEntity>();
 
 const memorySessions =
   new Map<string, RefreshTokenEntity>();
-
-
-const defaultHash =
-  bcrypt.hashSync(
-    'Str0ngP@ssw0rd!',
-    10
-  );
-
-const snehaHash =
-  bcrypt.hashSync(
-    'abc123',
-    10
-  );
-
-
-const candidateUser: UserEntity = {
-  id: 'usr_12345',
-  email: 'jordan.lee@example.com',
-  passwordHash: defaultHash,
-  fullName: 'Jordan Lee',
-  phone: '+1-555-0100',
-  role: 'CANDIDATE',
-  createdAt: new Date(),
-  updatedAt: new Date(),
-};
-
-
-const employerUser: UserEntity = {
-  id: 'emp_67890',
-  email: 'avery.patel@company.com',
-  passwordHash: defaultHash,
-  fullName: 'Avery Patel',
-  role: 'EMPLOYER',
-  companyId: 'cmp_24680',
-  createdAt: new Date(),
-  updatedAt: new Date(),
-};
-
-
-const snehaUser: UserEntity = {
-  id: 'usr_sneha',
-  email: 'sneha@gmail.com',
-  passwordHash: snehaHash,
-  fullName: 'Sneha Rajput',
-  role: 'CANDIDATE',
-  createdAt: new Date(),
-  updatedAt: new Date(),
-};
-
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function isUuid(val?: string): boolean {
   return !!val && UUID_REGEX.test(val);
 }
 
-// In-memory store fallback with seeded test users if DB is offlinedidateUser
-memoryUsers.set(
-  candidateUser.id,
-  candidateUser
-);
+if (isTestEnv) {
+  const defaultHash = bcrypt.hashSync('Str0ngP@ssw0rd!', 10);
+  const snehaHash = bcrypt.hashSync('abc123', 10);
 
-memoryUsers.set(
-  candidateUser.email,
-  candidateUser
-);
+  const candidateUser: UserEntity = {
+    id: 'usr_12345',
+    email: 'jordan.lee@example.com',
+    passwordHash: defaultHash,
+    fullName: 'Jordan Lee',
+    phone: '+1-555-0100',
+    role: 'CANDIDATE',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
 
-memoryUsers.set(
-  employerUser.id,
-  employerUser
-);
+  const employerUser: UserEntity = {
+    id: 'emp_67890',
+    email: 'avery.patel@company.com',
+    passwordHash: defaultHash,
+    fullName: 'Avery Patel',
+    role: 'EMPLOYER',
+    companyId: 'cmp_24680',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
 
-memoryUsers.set(
-  employerUser.email,
-  employerUser
-);
+  const snehaUser: UserEntity = {
+    id: 'usr_sneha',
+    email: 'sneha@gmail.com',
+    passwordHash: snehaHash,
+    fullName: 'Sneha Rajput',
+    role: 'CANDIDATE',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
 
-memoryUsers.set(
-  snehaUser.id,
-  snehaUser
-);
-
-memoryUsers.set(
-  snehaUser.email,
-  snehaUser
-);
+  memoryUsers.set(candidateUser.id, candidateUser);
+  memoryUsers.set(candidateUser.email, candidateUser);
+  memoryUsers.set(employerUser.id, employerUser);
+  memoryUsers.set(employerUser.email, employerUser);
+  memoryUsers.set(snehaUser.id, snehaUser);
+  memoryUsers.set(snehaUser.email, snehaUser);
+}
 
 
 // --------------------------------------------------
@@ -159,12 +124,13 @@ export class AuthRepository
 
           include: {
             candidateProfile: true,
+            employerProfile: true,
           },
         });
 
 
       if (!user) {
-        return memoryUsers.get(email) || null;
+        return isTestEnv ? (memoryUsers.get(email) || null) : null;
       }
 
       return {
@@ -175,7 +141,14 @@ export class AuthRepository
 
         phone:
           user.candidateProfile?.phone ||
+          user.employerProfile?.phone ||
           undefined,
+
+        companyId: user.employerProfile?.companyId || undefined,
+
+        ...( (user.candidateProfile?.profilePhotoUrl || user.employerProfile?.profilePhotoUrl)
+          ? { profilePhotoUrl: user.candidateProfile?.profilePhotoUrl || user.employerProfile?.profilePhotoUrl }
+          : {}),
 
         role: user.role as any,
 
@@ -188,8 +161,8 @@ export class AuthRepository
           new Date(),
       };
 
-    } catch {
-
+    } catch (err) {
+      if (!isTestEnv) throw err;
       return memoryUsers.get(email) || null;
 
     }
@@ -204,7 +177,7 @@ export class AuthRepository
     id: string
   ): Promise<UserEntity | null> {
     if (!isUuid(id)) {
-      return memoryUsers.get(id) || null;
+      return isTestEnv ? (memoryUsers.get(id) || null) : null;
     }
 
     try {
@@ -215,12 +188,13 @@ export class AuthRepository
 
           include: {
             candidateProfile: true,
+            employerProfile: true,
           },
         });
 
 
       if (!user) {
-        return memoryUsers.get(id) || null;
+        return isTestEnv ? (memoryUsers.get(id) || null) : null;
       }
 
       return {
@@ -231,7 +205,14 @@ export class AuthRepository
 
         phone:
           user.candidateProfile?.phone ||
+          user.employerProfile?.phone ||
           undefined,
+
+        companyId: user.employerProfile?.companyId || undefined,
+
+        ...( (user.candidateProfile?.profilePhotoUrl || user.employerProfile?.profilePhotoUrl)
+          ? { profilePhotoUrl: user.candidateProfile?.profilePhotoUrl || user.employerProfile?.profilePhotoUrl }
+          : {}),
 
         role: user.role as any,
 
@@ -244,8 +225,8 @@ export class AuthRepository
           new Date(),
       };
 
-    } catch {
-
+    } catch (err) {
+      if (!isTestEnv) throw err;
       return memoryUsers.get(id) || null;
 
     }
@@ -290,9 +271,10 @@ export class AuthRepository
           user.updatedAt || new Date(),
       };
 
-    } catch {
+    } catch (err) {
+      if (!isTestEnv) throw err;
 
-      // Fallback only if database is unavailable
+      // Fallback only in test environment
       const id = crypto.randomUUID();
 
       const user: UserEntity = {
@@ -300,7 +282,7 @@ export class AuthRepository
         email: data.email,
         passwordHash: data.passwordHash,
         fullName: data.name,
-        role: 'CANDIDATE',
+        role: (data.role?.toUpperCase() as any) || 'CANDIDATE',
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -455,9 +437,11 @@ export class AuthRepository
   }
 
   async updateUserPassword(userId: string, passwordHash: string): Promise<void> {
-    const memUser = memoryUsers.get(userId);
-    if (memUser) {
-      memUser.passwordHash = passwordHash;
+    if (isTestEnv) {
+      const memUser = memoryUsers.get(userId);
+      if (memUser) {
+        memUser.passwordHash = passwordHash;
+      }
     }
     try {
       if (isUuid(userId)) {
@@ -466,8 +450,8 @@ export class AuthRepository
           data: { passwordHash },
         });
       }
-    } catch {
-      // Ignore DB fallback error
+    } catch (err) {
+      if (!isTestEnv) throw err;
     }
   }
 }

@@ -84,7 +84,7 @@ export default function Navbar() {
 
   const displayName = user?.fullName || "My Account";
   const firstName = displayName.split(" ")[0];
-  const avatarPhoto = (user as any)?.photoUrl || (user as any)?.avatar || (user as any)?.candidateProfile?.photoUrl || (user as any)?.employerProfile?.logoUrl;
+  const avatarPhoto = user?.profilePhotoUrl || user?.avatarUrl || (user as any)?.photoUrl || (user as any)?.avatar || (user as any)?.candidateProfile?.profilePhotoUrl || (user as any)?.candidateProfile?.photoUrl || (user as any)?.employerProfile?.profilePhotoUrl || (user as any)?.employerProfile?.logoUrl;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-900/95 backdrop-blur-md text-slate-100 shadow-md">
@@ -289,9 +289,40 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-slate-800 bg-slate-900 px-4 py-5 space-y-4 text-slate-200">
-          <Link href="/jobs" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Browse Jobs</Link>
-          <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">About</Link>
-          <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Contact</Link>
+          {isAuthenticated && user?.role === "EMPLOYER" ? (
+            <>
+              <Link href="/employer/jobs" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">My Jobs</Link>
+              <Link href="/employer/applications" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Applications</Link>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  verifyOrWarn(() => router.push("/employer/jobs/create"));
+                }}
+                className="block w-full text-left py-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300"
+              >
+                Post a Job
+              </button>
+              <Link href="/employer/bookmarks" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Bookmarked Candidates</Link>
+            </>
+          ) : isAuthenticated && user?.role === "ADMIN" ? (
+            <>
+              <Link href="/admin/dashboard" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-1.5 py-2 text-sm font-semibold text-purple-400 hover:text-purple-300">
+                <ShieldCheck className="h-4 w-4" /> Admin Console
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href="/jobs" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Browse Jobs</Link>
+              <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">About</Link>
+              <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Contact</Link>
+              {isAuthenticated && user?.role === "CANDIDATE" && (
+                <>
+                  <Link href="/candidate/applications" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">My Applications</Link>
+                  <Link href="/candidate/bookmarks" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-white">Bookmarks</Link>
+                </>
+              )}
+            </>
+          )}
 
           {isAuthenticated ? (
             <div className="border-t border-slate-800 pt-4 space-y-2">
@@ -304,6 +335,7 @@ export default function Navbar() {
               </div>
               <Link href={getProfileUrl()} onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-slate-300 hover:text-white">My Profile</Link>
               <Link href={getDashboardUrl()} onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-indigo-400 hover:text-indigo-300">Go to Dashboard</Link>
+              <Link href="/notifications" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-slate-300 hover:text-white">Notifications</Link>
               <Link href="/settings" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-slate-300 hover:text-white">Settings</Link>
               <button onClick={handleLogout} className="block w-full text-left py-2 font-semibold text-red-400 hover:text-red-300">Sign Out</button>
             </div>

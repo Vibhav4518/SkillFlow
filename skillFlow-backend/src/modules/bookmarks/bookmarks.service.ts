@@ -1,4 +1,5 @@
 import { prisma } from "../../infrastructure/database/db.client.js";
+import { BadRequestError, ForbiddenError, NotFoundError } from "../../errors/app.error.js";
 
 export const bookmarksService = {
   async getUserBookmarks(userId: string, role?: string) {
@@ -58,11 +59,19 @@ export const bookmarksService = {
     return bookmarks;
   },
 
-  async toggleBookmark(userId: string, payload: { jobId?: string; applicationId?: string; type?: "JOB" | "APPLICATION" }) {
+  async toggleBookmark(userId: string, payload: { jobId?: string; applicationId?: string; type?: "JOB" | "APPLICATION" }, role?: string) {
     const { jobId, applicationId } = payload;
+    const normalizedRole = (role || "").toUpperCase();
     let type = payload.type;
 
     if (jobId) {
+      if (normalizedRole && normalizedRole !== "CANDIDATE" && normalizedRole !== "ADMIN") {
+        throw new ForbiddenError("Only candidates can bookmark jobs");
+      }
+      const job = await prisma.job.findFirst({ where: { id: jobId, deletedAt: null } });
+      if (!job) {
+        throw new NotFoundError("Job not found");
+      }
       type = "JOB";
       const existing = await prisma.bookmark.findFirst({
         where: { userId, jobId },
@@ -84,6 +93,22 @@ export const bookmarksService = {
     }
 
     if (applicationId) {
+      if (normalizedRole && normalizedRole !== "EMPLOYER" && normalizedRole !== "ADMIN") {
+        throw new ForbiddenError("Only employers can bookmark applications");
+      }
+      const app = await prisma.jobApplication.findUnique({
+        where: { id: applicationId },
+        include: { job: { select: { companyId: true } } },
+      });
+      if (!app) {
+        throw new NotFoundError("Application not found");
+      }
+      if (normalizedRole === "EMPLOYER") {
+        const emp = await prisma.employerProfile.findUnique({ where: { userId } });
+        if (!emp || app.job?.companyId !== emp.companyId) {
+          throw new ForbiddenError("You can only bookmark applications for your company's jobs");
+        }
+      }
       type = "APPLICATION";
       const existing = await prisma.bookmark.findFirst({
         where: { userId, applicationId },
@@ -104,7 +129,7 @@ export const bookmarksService = {
       }
     }
 
-    throw new Error("Either jobId or applicationId is required");
+    throw new BadRequestError("Either jobId or applicationId is required");
   },
 
   async checkBookmarkStatus(userId: string, query: { jobId?: string; applicationId?: string }) {

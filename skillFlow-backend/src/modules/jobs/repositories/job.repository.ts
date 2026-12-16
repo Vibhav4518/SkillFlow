@@ -339,8 +339,31 @@ export class JobRepository {
     companyId: string;
     createdByEmployerId: string;
     status?: string;
+    skills?: string[];
     [key: string]: any;
   }) {
+    const skillIdsToLink: string[] = [];
+    if (Array.isArray(data.skills) && data.skills.length > 0) {
+      for (const rawSkill of data.skills) {
+        const s = String(rawSkill || "").trim();
+        if (!s) continue;
+        let found = await prisma.skill.findFirst({
+          where: {
+            OR: [
+              { id: s },
+              { name: { equals: s, mode: "insensitive" } },
+            ],
+          },
+        });
+        if (!found) {
+          found = await prisma.skill.create({ data: { name: s } });
+        }
+        if (!skillIdsToLink.includes(found.id)) {
+          skillIdsToLink.push(found.id);
+        }
+      }
+    }
+
     return prisma.job.create({
       data: {
         title: data.title,
@@ -359,10 +382,18 @@ export class JobRepository {
         companyId: data.companyId,
         createdByEmployerId: data.createdByEmployerId,
         status: (data.status as any) || "DRAFT",
+        ...(skillIdsToLink.length > 0
+          ? {
+              skills: {
+                create: skillIdsToLink.map((skillId) => ({ skillId })),
+              },
+            }
+          : {}),
       },
       include: {
         company: { select: { id: true, name: true, logoUrl: true, location: true } },
         category: { select: { id: true, name: true } },
+        skills: { include: { skill: { select: { id: true, name: true } } } },
       },
     });
   }

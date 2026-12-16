@@ -13,9 +13,12 @@ function toPrismaStatus(status?: string): ApplicationStatus | undefined {
   if (!status) return undefined;
   const s = status.toUpperCase();
   if (s === "APPLIED") return ApplicationStatus.APPLIED;
-  if (s === "IN_PROGRESS" || s === "PENDING" || s === "SHORTLISTED") return ApplicationStatus.IN_PROGRESS;
+  if (s === "IN_PROGRESS" || s === "PENDING") return ApplicationStatus.IN_PROGRESS;
+  if (s === "SHORTLISTED") return ApplicationStatus.SHORTLISTED;
+  if (s === "INTERVIEW") return ApplicationStatus.INTERVIEW;
   if (s === "REJECTED") return ApplicationStatus.REJECTED;
   if (s === "SELECTED" || s === "HIRED") return ApplicationStatus.SELECTED;
+  if (s === "WITHDRAWN") return ApplicationStatus.WITHDRAWN;
   return undefined;
 }
 
@@ -57,24 +60,26 @@ const defaultInclude = {
   },
 };
 
+const isTestEnv = process.env.NODE_ENV === "test";
 const memoryJobApplications = new Map<string, JobApplication>();
 
-// Seed default fallback application
-const demoApp = new JobApplication(
-  "app_9001",
-  "job_demo",
-  "cand_demo",
-  "applied",
-  new Date("2026-08-07T11:00:00Z"),
-  "Applying for position",
-  "https://cdn.example.com/resumes/js_101.pdf"
-);
-memoryJobApplications.set(demoApp.id, demoApp);
+if (isTestEnv) {
+  const demoApp = new JobApplication(
+    "app_9001",
+    "job_demo",
+    "cand_demo",
+    "applied",
+    new Date("2026-08-07T11:00:00Z"),
+    "Applying for position",
+    "https://cdn.example.com/resumes/js_101.pdf"
+  );
+  memoryJobApplications.set(demoApp.id, demoApp);
+}
 
 
 export class JobApplicationRepository {
   async create(data: CreateJobApplicationDto): Promise<JobApplication> {
-    if (!isUuid(data.jobId) || !isUuid(data.candidateId || "")) {
+    if (isTestEnv && (!isUuid(data.jobId) || !isUuid(data.candidateId || ""))) {
       const id = `app_${Date.now()}`;
       const entity = new JobApplication(
         id,
@@ -104,9 +109,10 @@ export class JobApplicationRepository {
       });
       const entity = JobApplicationMapper.toEntity(created);
       entity.resume = data.resume || undefined;
-      memoryJobApplications.set(entity.id, entity);
+      if (isTestEnv) memoryJobApplications.set(entity.id, entity);
       return entity;
-    } catch {
+    } catch (err) {
+      if (!isTestEnv) throw err;
       const id = `app_${Date.now()}`;
       const entity = new JobApplication(
         id,
@@ -141,18 +147,18 @@ export class JobApplicationRepository {
         skip: filters?.page && filters?.limit ? (filters.page - 1) * filters.limit : undefined,
       });
 
-      if (dbApps.length > 0) {
+      if (!isTestEnv || dbApps.length > 0) {
         return dbApps.map((a) => JobApplicationMapper.toEntity(a));
       }
-    } catch {
-      // Fallback
+    } catch (err) {
+      if (!isTestEnv) throw err;
     }
     return Array.from(memoryJobApplications.values());
   }
 
   async findById(id: string): Promise<JobApplication | null> {
     if (!isUuid(id)) {
-      return memoryJobApplications.get(id) || null;
+      return isTestEnv ? (memoryJobApplications.get(id) || null) : null;
     }
 
     try {
@@ -161,15 +167,16 @@ export class JobApplicationRepository {
         include: defaultInclude,
       });
       if (found) return JobApplicationMapper.toEntity(found);
-    } catch {
-      // Fallback
+      return null;
+    } catch (err) {
+      if (!isTestEnv) throw err;
+      return memoryJobApplications.get(id) || null;
     }
-    return memoryJobApplications.get(id) || null;
   }
 
   async findRawById(id: string): Promise<any | null> {
     if (!isUuid(id)) {
-      return memoryJobApplications.get(id) || null;
+      return isTestEnv ? (memoryJobApplications.get(id) || null) : null;
     }
 
     try {
@@ -190,10 +197,11 @@ export class JobApplicationRepository {
         },
       });
       if (found) return found;
-    } catch {
-      // Fallback
+      return null;
+    } catch (err) {
+      if (!isTestEnv) throw err;
+      return memoryJobApplications.get(id) || null;
     }
-    return memoryJobApplications.get(id) || null;
   }
 
   async findByJobAndCandidate(jobId: string, candidateId: string): Promise<any | null> {
