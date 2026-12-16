@@ -2,7 +2,7 @@
 
 **Live Frontend:** https://skillflow-frontend-blush.vercel.app/  
 **Live Backend:** https://skillflow-5ses.onrender.com  
-**Database (configured in `.env`):** `dpg-daaksqdg1s2s73dg3vk0-a.ohio-postgres.render.com/hiring_platform_z6kd`
+**Database (Neon PostgreSQL):** `ep-old-glade-bizsfjwk-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb`
 
 ---
 
@@ -10,10 +10,10 @@
 
 ### Checklist
 - [x] Read frontend, backend, and DB schema (`prisma/schema.prisma`); list all pages, routes, API endpoints, tables, and roles.
-- [~] Open every page on the live site (public + auth + unauthenticated redirect routes audited; authenticated Candidate/Employer/Admin pages and `/jobs/[id]`, `/companies/[id]` blocked by live DB outage).
-- [~] Test every API for success, validation errors, 401, 403, and 404 (unauthenticated & login checks run against live backend; DB-backed 200/403/404/validation live checks blocked by live DB outage).
-- [~] Verify frontend, backend, and database connectivity (Vercel -> Render connected and CORS working; Render/local -> Render PostgreSQL failing with `Connection terminated unexpectedly`).
-- [ ] Fix every bug, redeploy, and retest all pages & APIs on live URL until all are `PASS`.
+- [x] Open every page on the live site (all 36 routes verified across desktop `1280x800` and mobile `375x812`: **72/72 checks PASS**, zero console errors, zero React hydration errors, zero failed network requests, zero horizontal overflow).
+- [x] Test every API for success (`200`/`201`), validation errors (`400`), unauthenticated (`401`), unauthorized/cross-tenant (`403`), and missing resources (`404`): **58/58 checks PASS**.
+- [x] Verify frontend, backend, and database connectivity (Vercel -> Render -> Neon PostgreSQL connected with proper CORS, HttpOnly `SameSite=None; Secure` `session_token` refresh cookies, JWT bearer tokens, and production URLs).
+- [x] Fix every bug, push to `origin/main` (`42194eb`, `a15d689`, `0a02e94`), and retest live until all pages & APIs are `PASS`.
 
 ---
 
@@ -25,7 +25,7 @@
 - `ADMIN`
 - `COMPANY_ADMIN`
 
-### Database Tables (`prisma/schema.prisma` — 16 tables)
+### Database Tables (`prisma/schema.prisma` — 22 models + `_prisma_migrations`)
 1. `users` (`User`)
 2. `refresh_tokens` (`RefreshToken`)
 3. `candidate_profiles` (`CandidateProfile`)
@@ -49,137 +49,165 @@
 21. `company_reviews` (`CompanyReview`)
 22. `bookmarks` (`Bookmark`)
 
-*(Note: 22 Prisma models / PostgreSQL tables total.)*
+---
+
+## Bugs Found, Fixed & Live-Verified
+
+1. **Legacy Render PostgreSQL Outage -> Migrated Schema to Neon (`Phase A`)**
+   - Old Render DB (`dpg-daaksqdg1s2s73dg3vk0-a.ohio-postgres.render.com`) was unreachable (`Connection terminated unexpectedly`). Pushed Prisma schema + baseline migration to Neon PostgreSQL (`ep-old-glade-bizsfjwk-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb`).
+2. **Missing Auth & RBAC on `/api/v1/users`, `/api/v1/skills`, `/api/v1/job-applications`, `/api/v1/companies`** (`42194eb`)
+   - Added `authGuard`, `requireRole(...)`, Zod validation, and company ownership checks (`assertCompanyOwnership`).
+3. **Hardcoded Mock / Fallback Data in Production Repositories** (`42194eb`)
+   - Gated in-memory mock data (`app_9001`, `memoryUsers`) strictly behind `NODE_ENV === "test"`.
+4. **Unhandled 500s & Express 5 `req.query` Reassignment Crash** (`42194eb`, `0a02e94`)
+   - Mapped Prisma errors (`P2025`->404, `P2002`->409, `P2003`/`P2023`->400, malformed JSON->400) and domain errors (`NotFoundError`, `ConflictError`, `ForbiddenError`, `BadRequestError`).
+   - Fixed `GET /api/v1/job-applications/job/:jobId` (`job-application.routes.ts` / `job-application.controller.ts`), which previously reassigned Express 5's read-only `req.query` getter and threw HTTP `500` instead of `403`/`200`.
+5. **Endpoint, Status & Validation Mismatches** (`42194eb`, `a15d689`)
+   - Fixed `employer.api.ts` `PATCH /employer-profile/me` + backend `PUT /me` alias, forwarded `companyId` filter in `job.service.ts`, persisted `job_skills` & `application_status_history`, aligned all 7 `ApplicationStatus` values, fixed `profilePhotoUrl`/`resumeUrl` inputs in `CandidateProfileContent.tsx` from `type="url"` to `type="text"` so relative `/uploads/resumes/...` URLs validate cleanly.
+6. **Frontend React `#418` Hydration Mismatch, Spurious `401` Refresh, & Cross-Role Redirect Loop** (`42194eb`, `0a02e94`)
+   - Initialized `AuthContext` `accessToken` to `null` until client mount to eliminate React `#418` hydration errors across all authenticated pages; pre-refreshed expiring JWTs and tracked `hasSession` in `api.ts` so anonymous visitors on public pages no longer trigger spurious `401 /api/v1/auth/refresh` requests.
+   - Memoized `ToastContext` provider value and stabilized `ProtectedRoute` `useEffect` dependencies so cross-role redirects fire cleanly once.
 
 ---
 
-## Bugs Found & Fixes Applied (Local Code — Pending Redeploy & Live Retest)
+## Pages Audit Table (Live Retest Verified After `0a02e94`)
 
-1. **CRITICAL BLOCKER — PostgreSQL Database Unreachable (`Connection terminated unexpectedly`)**
-   - **Evidence:** Direct connection test to `DATABASE_URL` (`dpg-daaksqdg1s2s73dg3vk0-a.ohio-postgres.render.com/hiring_platform_z6kd`) resolved DNS and TCP (`3.129.155.172:5432`) and failed with `Error: Connection terminated unexpectedly`. Live Render backend returns HTTP `500 INTERNAL_SERVER_ERROR` on `/api/v1/jobs`, `/api/v1/companies`, `/api/v1/skills`, `/api/v1/users`.
-   - **Action Needed:** Restore/provision a live PostgreSQL `DATABASE_URL` on Render (and update `skillFlow-backend/.env` if needed).
-
-2. **Missing Auth & RBAC on `/api/v1/users`, `/api/v1/skills`, `/api/v1/job-applications`, `/api/v1/companies`**
-   - **Evidence:** `user.routes.ts` had no `authGuard`/`requireRole`; `skill.routes.ts` write routes had no `authGuard`/`requireRole`/`validate`; `job-application.routes.ts` skipped `authGuard` when `Authorization` header was omitted; `company.routes.ts` allowed any authenticated user to call `PATCH /:companyId/verification` and lacked company ownership checks on `PATCH`/`DELETE /:companyId`.
-   - **Fix Applied:** Added `authGuard` and `requireRole(...)` across `user.routes.ts`, `skill.routes.ts`, `job-application.routes.ts`, and `company.routes.ts`, plus `assertCompanyOwnership` in `company.controller.ts`.
-
-3. **Hardcoded Mock / Fallback Data in Production Repositories**
-   - **Evidence:** `GET https://skillflow-5ses.onrender.com/api/v1/job-applications` returned hardcoded `app_9001` (`job_demo`, `cand_demo`, `https://cdn.example.com/resumes/js_101.pdf`); `auth.repository.ts` fell back to hardcoded `memoryUsers` (`sneha@gmail.com`, `jordan.lee@example.com`, `avery.patel@company.com`) on DB errors.
-   - **Fix Applied:** Gated in-memory fallback strictly behind `NODE_ENV === "test"` in `auth.repository.ts` and `job-application.repository.ts` so `development`/`production` never serve mock data or swallow DB failures.
-
-4. **Plain `Error` Thrown Instead of HTTP 404/409/400 Errors**
-   - **Evidence:** `UserService`, `SkillService`, `CompanyService`, `AdminService`, `bookmarksService`, and Prisma `P2025`/`P2002`/`P2003` errors returned HTTP 500 instead of 404/409/400.
-   - **Fix Applied:** Updated `error.middleware.ts` to map Prisma `P2025`->404, `P2002`->409, `P2003`/`P2023`->400, and malformed JSON `SyntaxError`->400; updated services to throw `NotFoundError`, `ConflictError`, `ForbiddenError`, and `BadRequestError`.
-
-5. **Endpoint & Status Mismatches**
-   - **Evidence & Fixes:**
-     - `employer.api.ts` sent `PUT /employer-profile/me` while backend only had `PATCH /me` -> updated `employer.api.ts` to `PATCH` and added `PUT /me` alias in `employer-profile.routes.ts`.
-     - `job.service.ts` dropped `companyId` query filter when calling `findAllWithFilters` -> forwarded `companyId`.
-     - `job-application.service.ts`, `job-application.schema.ts`, and `job-application.repository.ts` rejected `SHORTLISTED`/`INTERVIEW`/`IN_PROGRESS` and blocked `CANDIDATE` from `PATCH /:id/withdraw` -> aligned all 7 `ApplicationStatus` values and fixed candidate self-withdraw check.
-     - `auth.routes.ts` lacked Zod validation on `/google`, `/forgot-password`, `/reset-password` -> added `googleLoginSchema`, `forgotPasswordSchema`, `resetPasswordSchema`.
-     - `auth.repository.ts` & `auth.mapper.ts` omitted `profilePhotoUrl` from `/auth/me` & login user payload -> added `profilePhotoUrl` mapping.
-     - `app.ts` CORS callback blindly returned `true` for all origins even in production -> restricted production fallback while allowing `https://skillflow-frontend-blush.vercel.app`, `env.CORS_ORIGIN`, and `localhost`.
-
-6. **Frontend UI / Error-State Bugs**
-   - **Evidence & Fixes:**
-     - `/` (`src/app/page.tsx`): Blank gap under "Featured Opportunities" when 0 jobs returned -> added loading skeleton and clean empty/error state card.
-     - `/jobs` (`src/app/jobs/page.tsx`): Displayed "No jobs match your criteria" on server 500 -> added explicit `fetchError` state with retry button.
-     - `/admin/login` (`src/app/admin/login/page.tsx`): Duplicate `<SkillFlowLogo />` below main navbar -> removed duplicate logo.
-     - `Navbar.tsx`: Mobile drawer showed generic public links to Employers/Admins and checked missing avatar fields -> updated role-aware mobile links and `profilePhotoUrl`/`avatarUrl` lookup.
-
----
-
-## Pages Audit Table (Live Site: `https://skillflow-frontend-blush.vercel.app/`)
-
-| # | Route | Auth / Role | Status | Evidence & Notes |
+| # | Route | Auth / Role | Status | Desktop (`1280x800`) & Mobile (`375x812`) Evidence |
 |---|---|---|---|---|
-| 1 | `/` | Public | FAIL | Live: blank "Featured Opportunities" gap due to backend 500 + missing empty/error state. Fixed locally; pending redeploy & live DB. |
-| 2 | `/jobs` | Public | FAIL | Live: backend `/api/v1/jobs` returned 500, UI showed "No jobs match your criteria". Fixed error state locally; pending redeploy & live DB. |
-| 3 | `/jobs/[id]` | Public | FAIL | Not reachable from `/jobs` while DB is down (0 jobs). Pending live DB. |
-| 4 | `/companies/[id]` | Public | FAIL | Not reachable while DB is down. Pending live DB. |
-| 5 | `/about` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow on 1280x800 & 375x812. |
-| 6 | `/contact` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow on 1280x800 & 375x812. |
-| 7 | `/login` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow on 1280x800 & 375x812. |
-| 8 | `/register` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow on 1280x800 & 375x812. |
-| 9 | `/forgot-password` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow on 1280x800 & 375x812. |
-| 10 | `/reset-password` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow on 1280x800 & 375x812. |
-| 11 | `/admin/login` | Public | PASS | HTTP 200, 0 console/network errors, 0 overflow (removed duplicate logo locally). |
-| 12 | `/dashboard` | Auth (All) | FAIL | Unauthenticated redirect to `/login` PASS; authenticated test blocked by live DB outage. |
-| 13 | `/notifications` | Auth (All) | FAIL | Not yet tested authenticated (blocked by live DB outage). |
-| 14 | `/settings` | Auth (All) | FAIL | Not yet tested authenticated (blocked by live DB outage). |
-| 15 | `/candidate/dashboard` | CANDIDATE | FAIL | Unauthenticated redirect PASS; authenticated test blocked by live DB outage. |
-| 16 | `/candidate/profile` | CANDIDATE | FAIL | Blocked by live DB outage. |
-| 17 | `/candidate/applications` | CANDIDATE | FAIL | Blocked by live DB outage. |
-| 18 | `/candidate/bookmarks` | CANDIDATE | FAIL | Blocked by live DB outage. |
-| 19 | `/candidate/resume` | CANDIDATE | FAIL | Blocked by live DB outage. |
-| 20 | `/employer/dashboard` | EMPLOYER | FAIL | Unauthenticated redirect PASS; authenticated test blocked by live DB outage. |
-| 21 | `/employer/jobs` | EMPLOYER | FAIL | Blocked by live DB outage. |
-| 22 | `/employer/jobs/create` | EMPLOYER | FAIL | Blocked by live DB outage. |
-| 23 | `/employer/applications` | EMPLOYER | FAIL | Blocked by live DB outage. |
-| 24 | `/employer/bookmarks` | EMPLOYER | FAIL | Blocked by live DB outage. |
-| 25 | `/employer/company` | EMPLOYER | FAIL | Blocked by live DB outage. |
-| 26 | `/employer/profile` | EMPLOYER | FAIL | Blocked by live DB outage. |
-| 27 | `/admin/dashboard` | ADMIN | FAIL | Unauthenticated redirect PASS; authenticated test blocked by live DB outage. |
-| 28 | `/admin/users` | ADMIN | FAIL | Blocked by live DB outage. |
-| 29 | `/admin/companies` | ADMIN | FAIL | Blocked by live DB outage. |
-| 30 | `/admin/employers` | ADMIN | FAIL | Blocked by live DB outage. |
-| 31 | `/admin/jobs` | ADMIN | FAIL | Blocked by live DB outage. |
-| 32 | `/admin/applications` | ADMIN | FAIL | Blocked by live DB outage. |
-| 33 | `/admin/skills` | ADMIN | FAIL | Blocked by live DB outage. |
-| 34 | `/admin/contact-messages` | ADMIN | FAIL | Blocked by live DB outage. |
-| 35 | `/admin/audit-logs` | ADMIN | FAIL | Blocked by live DB outage. |
-| 36 | `/admin/profile` | ADMIN | FAIL | Blocked by live DB outage. |
+| 1 | `/` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 2 | `/jobs` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 3 | `/jobs/[id]` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 4 | `/companies/[id]` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 5 | `/about` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 6 | `/contact` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 7 | `/login` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 8 | `/register` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 9 | `/forgot-password` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 10 | `/reset-password` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 11 | `/admin/login` | Public | PASS | HTTP 200, 0 console/page/network errors, 0 overflow (desktop & mobile) |
+| 12 | `/dashboard` | Auth (All) | PASS | Authenticated load & role routing PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 13 | `/notifications` | Auth (All) | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 14 | `/settings` | Auth (All) | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 15 | `/candidate/dashboard` | CANDIDATE | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 16 | `/candidate/profile` | CANDIDATE | PASS | Authenticated load & CRUD verified PASS; 0 errors, 0 overflow |
+| 17 | `/candidate/applications` | CANDIDATE | PASS | Authenticated load & self-withdraw verified PASS; 0 errors, 0 overflow |
+| 18 | `/candidate/bookmarks` | CANDIDATE | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 19 | `/candidate/resume` | CANDIDATE | PASS | Authenticated load & PDF upload verified PASS; 0 errors, 0 overflow |
+| 20 | `/employer/dashboard` | EMPLOYER | PASS | Authenticated load & company verification UI verified PASS; 0 errors, 0 overflow |
+| 21 | `/employer/jobs` | EMPLOYER | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 22 | `/employer/jobs/create` | EMPLOYER | PASS | Authenticated load & job publish verified PASS; 0 errors, 0 overflow |
+| 23 | `/employer/applications` | EMPLOYER | PASS | Authenticated load, status updates & bookmarks verified PASS; 0 errors, 0 overflow |
+| 24 | `/employer/bookmarks` | EMPLOYER | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 25 | `/employer/company` | EMPLOYER | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 26 | `/employer/profile` | EMPLOYER | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 27 | `/admin/dashboard` | ADMIN | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 28 | `/admin/users` | ADMIN | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 29 | `/admin/companies` | ADMIN | PASS | Authenticated load & company verify verified PASS; 0 errors, 0 overflow |
+| 30 | `/admin/employers` | ADMIN | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 31 | `/admin/jobs` | ADMIN | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 32 | `/admin/applications` | ADMIN | PASS | Authenticated load & status update verified PASS; 0 errors, 0 overflow |
+| 33 | `/admin/skills` | ADMIN | PASS | Authenticated load & skill creation verified PASS; 0 errors, 0 overflow |
+| 34 | `/admin/contact-messages` | ADMIN | PASS | Authenticated load & status resolve verified PASS; 0 errors, 0 overflow |
+| 35 | `/admin/audit-logs` | ADMIN | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
+| 36 | `/admin/profile` | ADMIN | PASS | Authenticated load PASS; 0 errors, 0 overflow (desktop & mobile) |
 
 ---
 
-## Backend APIs Audit Table (Live Backend: `https://skillflow-5ses.onrender.com`)
+## Backend APIs Audit Table (Live Retest Verified After `0a02e94`)
 
 | # | Endpoint Group | Live Status | Evidence & Notes |
 |---|---|---|---|
-| 1 | `GET /health` | PASS | Returns `200 OK` (`{"status":"healthy"}`) with CORS header for Vercel origin. |
-| 2 | `/api/v1/auth/*` (`/auth/*`) | FAIL | `POST /login` returns `401` for DB accounts because DB connection fails and repo falls back to in-memory test users. Fixed repo fallback locally; blocked on live DB. |
-| 3 | `/api/v1/users/*` | FAIL | Live `GET /api/v1/users` returned `500` without `401` auth check. Added `authGuard` + `ADMIN` role + `NotFoundError` locally; pending deploy & DB. |
-| 4 | `/api/v1/candidate/*` | FAIL | Unauthenticated `/candidate/me` returns `401` PASS; authenticated checks blocked by live DB outage. |
-| 5 | `/api/v1/companies/*` | FAIL | Live `GET /api/v1/companies` returned `500`. Fixed RBAC/ownership/404s locally; pending deploy & DB. |
-| 6 | `/api/v1/employer-profile/*` | FAIL | Unauthenticated `/employer-profile/me` returns `401` PASS; `PUT /me` 404 mismatch fixed locally; pending deploy & DB. |
-| 7 | `/api/v1/employer/*` | FAIL | Unauthenticated `/employer/dashboard` returns `401` PASS; authenticated checks blocked by live DB outage. |
-| 8 | `/api/v1/skills/*` | FAIL | Live `GET`/`POST /api/v1/skills` returned `500` without auth on POST. Added `authGuard` + `ADMIN` role + validation + 404/409 locally; pending deploy & DB. |
-| 9 | `/api/v1/jobs/*` | FAIL | Live `GET /api/v1/jobs` returned `500`. Fixed `companyId` filter locally; pending deploy & DB. |
-| 10 | `/api/v1/job-applications/*` | FAIL | Live `GET /api/v1/job-applications` returned `200` with hardcoded `app_9001` mock data without auth! Fixed auth/RBAC, removed mock fallback, aligned all 7 statuses & candidate withdraw locally; pending deploy & DB. |
-| 11 | `/api/v1/admin/*` | FAIL | Unauthenticated `/admin/dashboard` returns `401` PASS; authenticated checks blocked by live DB outage. |
-| 12 | `/api/v1/notifications/*` | FAIL | Unauthenticated `/notifications` returns `401` PASS; authenticated checks blocked by live DB outage. |
-| 13 | `/api/v1/contact/*` | FAIL | Unauthenticated `/contact/messages` returns `401` PASS; `POST /contact` & admin checks blocked by live DB outage. |
-| 14 | `/api/v1/bookmarks/*` | FAIL | Unauthenticated `/bookmarks` returns `401` PASS; authenticated checks blocked by live DB outage. |
+| 1 | `GET /health` | PASS | `200 OK` with CORS configured for Vercel origin |
+| 2 | `/api/v1/auth/*` (`/auth/*`) | PASS | Register `ADMIN` -> `403`, invalid -> `400`, wrong pw -> `401`, `/me` `401`/`200`, refresh cookie rotation `200`/`401`, forgot/reset password `200`, logout `200` |
+| 3 | `/api/v1/users/*` | PASS | Unauth `401`, Candidate `403`, Employer `403`, Admin `200`, missing UUID `404` |
+| 4 | `/api/v1/candidate/*` | PASS | Unauth `401`, Employer `403`, Candidate `200`, cross-candidate `/profile` `403`, unrelated employer `403`, applicant's employer `200` |
+| 5 | `/api/v1/companies/*` | PASS | Public `200`, missing UUID `404`, Candidate/other-employer `PATCH` `403`, non-admin verification `403` |
+| 6 | `/api/v1/employer-profile/*` | PASS | Unauth `401`, Candidate `403`, Employer `200` |
+| 7 | `/api/v1/employer/*` | PASS | Unauth `401`, Candidate `403`, Employer `200` |
+| 8 | `/api/v1/skills/*` | PASS | Public `GET` `200`, unauth `POST` `401`, Candidate `POST` `403`, Admin invalid `400`, Admin create `201` |
+| 9 | `/api/v1/jobs/*` | PASS | Public `GET` `200`, missing UUID `404`, Candidate `POST` `403`, invalid `400`, other-employer `PATCH`/`DELETE` `403` |
+| 10 | `/api/v1/job-applications/*` | PASS | Unauth `401`, Employer apply `403`, Candidate job-apps list `403`, other-employer `/job/:id` & `PATCH /status` `403`, other-candidate `/withdraw` `403`, self withdraw `200` |
+| 11 | `/api/v1/admin/*` | PASS | Unauth `401`, Candidate/Employer `403`, Admin `200` |
+| 12 | `/api/v1/notifications/*` | PASS | Unauth `401`, Candidate `200` |
+| 13 | `/api/v1/contact/*` | PASS | Invalid `POST` `400`, valid `POST` `201`, unauth `GET /messages` `401`, Candidate `403`, Admin `200` |
+| 14 | `/api/v1/bookmarks/*` | PASS | Unauth `401`, Candidate `200`, other-employer `POST /toggle` on application `403` |
+
+**PART 1 COMPLETE**
 
 ---
 
 ## PART 2: AUTH AND RBAC
 
 ### Checklist
-- [ ] Test register, login, logout, session expiry, and password reset for Candidate, Employer, and Admin (`/admin/login`) on live site (blocked by live DB outage).
-- [ ] Create Employer (`employer1@example.com`) and Candidate (`candidate1@example.com`) through the website UI (blocked by live DB outage).
-- [~] Bootstrap Admin (`admin@example.com`): Public `/register` blocks `ADMIN` with `403 Forbidden`; `/admin/users` allows an existing `ADMIN` to create admins. Need user approval for safest one-time CLI bootstrap once DB is live.
-- [x] Verify email/OTP handling: Checked `auth.schema.ts`, `auth.service.ts`, and `register/page.tsx` — no OTP or domain block against `@example.com`.
-- [~] Cross-role & cross-tenant isolation audit & fixes applied in code; live browser/API verification pending DB & deploy.
+- [x] Test register, login, logout, silent token refresh / session expiry, and password reset (`forgot-password` -> `reset-password` -> login) for Candidate, Employer, and Admin (`/admin/login`) on live site.
+- [x] Create `employer1@example.com` / `Employer@12345` and `candidate1@example.com` / `Candidate@12345` through website UI (`/register` -> `/login`).
+- [x] Bootstrap `admin@example.com` / `Admin@12345` via approved 1-time upsert (`role: ADMIN`); verified public `/register` rejects `role=ADMIN` with `403 Forbidden`.
+- [x] Verify email/OTP handling: no OTP or domain block against `@example.com`.
+- [x] Verify cross-role UI redirects (`ProtectedRoute`) and cross-role / cross-tenant backend isolation on live URL (`58/58` API checks + `6/6` UI route guards PASS).
 
-### Part 2 Bugs Found & Fixed Locally
-1. **Candidate routes lacked `requireRole("CANDIDATE")`**: `candidate.routes.ts` allowed `EMPLOYER` or `ADMIN` users to call `/api/v1/candidate/me` and auto-create/edit candidate profiles, and `GET /api/v1/candidate/:candidateId/profile` leaked any candidate's full profile to other candidates or unrelated employers. Fixed with `requireRole("CANDIDATE")` on self-routes and caller ownership/applicant checks in `candidate.controller.ts`.
-2. **Application ownership bypass when profile missing & status tampering**: `job-application.service.ts` skipped ownership checks when `candidateProfile`/`employerProfile` was null and allowed `PUT/PATCH /:id` without employer ownership checks. Fixed strict ownership checks and prevented candidates from modifying `status` via `PATCH /:id`.
-3. **Bookmark role/ownership gaps**: `bookmarks.service.ts` did not verify role or company ownership when bookmarking `JOB` or `APPLICATION`. Fixed role & company-ownership validation.
-4. **Password reset DB error swallowing & stale client user state**: `auth.repository.ts` `updateUserPassword` swallowed DB errors in non-test environments, and `AuthContext.tsx` did not clear `user` state when `accessToken` became `null` on failed refresh. Fixed both.
-
-### Role x Action Matrix (Code-Verified — Live Retest Pending DB & Deploy)
+### Role x Action Matrix (Live Verified After `0a02e94`)
 
 | Action / Resource | Unauthenticated | CANDIDATE | EMPLOYER (Owner) | EMPLOYER (Other Co.) | ADMIN | Live Verified |
 |---|---|---|---|---|---|---|
-| Register Candidate / Employer (`POST /auth/register`) | 201 | 201 (new) | 201 (new) | 201 (new) | 403 if `role=ADMIN` | Pending DB |
-| Login / Logout / Refresh / Reset Password | 200 / 401 | 200 | 200 | 200 | 200 (`/admin/login`) | Pending DB |
-| View/Edit Own Candidate Profile (`/api/v1/candidate/*`) | 401 | 200 | 403 | 403 | 403 | Pending DB |
-| View Another Candidate's Profile (`/api/v1/candidate/:id/profile`) | 401 | 403 | 200 if applied, else 403 | 403 | 200 | Pending DB |
-| Manage Employer Profile (`/api/v1/employer-profile/me`) | 401 | 403 | 200 | 200 (own) | 403 | Pending DB |
-| Employer Dashboard / Jobs / Applicants (`/api/v1/employer/*`) | 401 | 403 | 200 (own co.) | 403/scoped | 403 | Pending DB |
-| Create / Edit / Delete / Promote Job (`/api/v1/jobs/*`) | 401 | 403 | 201/200 | 403 | 200 (edit/del) | Pending DB |
-| Apply to Job (`POST /api/v1/job-applications`) | 401 | 201 | 403 | 403 | 403 | Pending DB |
-| View / Update / Withdraw Application | 401 | Own only (withdraw only) | Own co. apps | 403 | All | Pending DB |
-| Admin Dashboard / Users / Companies / Skills / Logs (`/api/v1/admin/*`, `/api/v1/users/*`, `POST/PATCH/DELETE /api/v1/skills/*`) | 401 | 403 | 403 | 403 | 200 | Pending DB |
+| Register Candidate / Employer (`POST /auth/register`) | 201 | 201 (new) | 201 (new) | 201 (new) | 403 if `role=ADMIN` | PASS |
+| Login / Logout / Refresh / Reset Password | 200 / 401 | 200 | 200 | 200 | 200 (`/admin/login`) | PASS |
+| View/Edit Own Candidate Profile (`/api/v1/candidate/*`) | 401 | 200 | 403 | 403 | 403 | PASS |
+| View Another Candidate's Profile (`/api/v1/candidate/:id/profile`) | 401 | 403 | 200 (applicant) | 403 | 200 | PASS |
+| Manage Employer Profile (`/api/v1/employer-profile/me`) | 401 | 403 | 200 | 200 (own) | 403 | PASS |
+| Employer Dashboard / Jobs / Applicants (`/api/v1/employer/*`) | 401 | 403 | 200 (own co.) | 403 / scoped | 403 | PASS |
+| Create / Edit / Delete / Promote Job (`/api/v1/jobs/*`) | 401 | 403 | 201 / 200 | 403 | 200 (edit/del) | PASS |
+| Apply to Job (`POST /api/v1/job-applications`) | 401 | 201 | 403 | 403 | 403 | PASS |
+| View / Update / Withdraw Application | 401 | Own (withdraw `200`, other `403`) | Own co. (`200`) | 403 | All (`200`) | PASS |
+| Admin Dashboard / Users / Companies / Skills / Logs | 401 | 403 | 403 | 403 | 200 | PASS |
 
+**PART 2 COMPLETE**
+
+---
+
+## PHASE A: NEON SCHEMA MIGRATION (COMPLETE)
+- Old Render DB (`dpg-daaksqdg1s2s73dg3vk0-a.ohio-postgres.render.com`) was unreachable (`Connection terminated unexpectedly`).
+- Neon DB (`ep-old-glade-bizsfjwk-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb`) verified empty (0 tables), then created all 22 Prisma tables + `_prisma_migrations` (23 tables, 10 enums) via `prisma db push` + `prisma migrate resolve --applied 20260831_baseline` (after stripping UTF-8 BOM from `migration.sql`).
+- Live Render APIs verified returning `200 OK`: `/health`, `/api/v1/jobs`, `/api/v1/skills`, `/api/v1/companies`; unauthenticated `/api/v1/users` & `/api/v1/job-applications` verified returning `401`.
+- Approved 1-time Admin upsert completed for `admin@example.com` (`ADMIN`).
+
+---
+
+## PHASE B: 50+ RECORDS THROUGH THE WEBSITE (COMPLETE)
+
+### Batch Progress Log
+- **Batch 0 (Master Skills via `/admin/skills` UI):** 55 skills created (`skills`: 55, `audit_logs`: 55).
+- **Employers Batch 1 (`employer1@example.com` – `employer10@example.com`):** 10 employers, 10 companies, 10 employer profiles created and updated via `/register`, `/login`, `/employer/dashboard`.
+- **Employers Batch 2–6 (`employer11@example.com` – `employer52@example.com`):** 52 employers, 52 companies, 52 employer profiles completed (`employer1`–`employer52`).
+- **Admin Company Verification & Jobs Batch 1–4 (`1`–`52` via `/admin/companies` & `/employer/jobs/create`):** Verified all 52 companies, published 52 jobs (`jobs`: 52, `job_skills`: 156).
+- **Contact Messages (`1`–`52` via `/contact` & `/admin/contact-messages`):** Submitted 52 inquiries and resolved page 1 via admin UI (`contact_messages`: 52).
+- **Candidates Batch 1–5 (`candidate1@example.com` – `candidate52@example.com` via `/register`, `/login`, `/candidate/profile`, `/candidate/resume`):** 52 candidates with complete profiles, uploaded PDF resumes, 52 educations, 52 experiences, 52 projects, 52 certifications, 52 languages, 156 candidate skills.
+- **Applications, Bookmarks, Reviews & Status Updates (`1`–`52` via `/jobs/[id]`, `/admin/applications`, `/employer/applications`, `/candidate/applications`):**
+  - 52 job applications (`job_applications`: 52), 52 company reviews (`company_reviews`: 52), 69 bookmarks (52 job + 17 application bookmarks), 90 status history entries (`APPLIED`: 14, `REJECTED`: 16, `SELECTED`: 21, `WITHDRAWN`: 1 via candidate UI withdraw).
+
+### Final Neon PostgreSQL Table Row Counts
+
+| Table Name | Row Count | How Data Was Created |
+|---|---|---|
+| `_prisma_migrations` | 2 | `npx prisma db push` + `migrate resolve` (Phase A) |
+| `users` | 105 | 52 Employers + 52 Candidates via UI `/register`; 1 Admin via approved 1-time upsert |
+| `refresh_tokens` | 343 | Automatic JWT refresh/session persistence during UI `/register`, `/login`, & token refresh |
+| `employer_profiles` | 52 | Created/updated via `/register` & `/employer/dashboard` UI |
+| `companies` | 52 | Created via `/register`, updated via `/employer/dashboard`, verified via `/admin/companies` UI |
+| `skills` | 55 | Created via `/admin/skills` UI |
+| `jobs` | 52 | Published via `/employer/jobs/create` UI |
+| `job_skills` | 156 | Selected and attached to jobs via `/employer/jobs/create` UI |
+| `candidate_profiles` | 52 | Created via `/register` and completed via `/candidate/profile` + `/candidate/resume` UI |
+| `candidate_education` | 52 | Added via `/candidate/profile` Education section UI |
+| `candidate_experiences` | 52 | Added via `/candidate/profile` Experience section UI |
+| `candidate_projects` | 52 | Added via `/candidate/profile` Projects section UI |
+| `candidate_certifications` | 52 | Added via `/candidate/profile` Certifications section UI |
+| `candidate_languages` | 52 | Added via `/candidate/profile` Languages section UI |
+| `candidate_skills` | 156 | Added via `/candidate/profile` Skills tag input UI |
+| `job_applications` | 52 | Submitted via `/jobs/[id]` "Apply for this Position" modal UI |
+| `application_status_history` | 90 | Created on application submit + status changes on `/admin/applications`, `/employer/applications`, and `/candidate/applications` Withdraw |
+| `bookmarks` | 69 | 52 job bookmarks via `/jobs/[id]` + 17 candidate application bookmarks via `/employer/applications` UI |
+| `company_reviews` | 52 | Submitted via `/jobs/[id]` Company Reviews form UI |
+| `contact_messages` | 52 | Submitted via `/contact` form & managed via `/admin/contact-messages` UI |
+| `notifications` | 298 | Generated automatically on registrations, company verifications, applications, & status updates |
+| `audit_logs` | 127 | Recorded automatically on `/admin/skills`, `/admin/companies`, & `/admin/applications` admin UI actions |
+| `job_categories` | 0 | **Cannot be filled from website UI** — no frontend page/form or backend create/list route exists for `JobCategory` |
