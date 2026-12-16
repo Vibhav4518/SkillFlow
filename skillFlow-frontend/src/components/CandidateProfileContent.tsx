@@ -1544,7 +1544,7 @@ export default function CandidateProfileContent() {
                 <div>
                   <label className="block text-xs font-semibold text-slate-400 mb-1">Profile Photo / Image URL</label>
                   <input
-                    type="url"
+                    type="text"
                     value={basicForm.profilePhotoUrl || ""}
                     onChange={(e) => setBasicForm({ ...basicForm, profilePhotoUrl: e.target.value })}
                     placeholder="https://example.com/avatar.jpg"
@@ -1556,7 +1556,7 @@ export default function CandidateProfileContent() {
               <div>
                 <label className="block text-xs font-semibold text-slate-400 mb-1">Resume URL / Link</label>
                 <input
-                  type="url"
+                  type="text"
                   value={basicForm.resumeUrl || ""}
                   onChange={(e) => setBasicForm({ ...basicForm, resumeUrl: e.target.value })}
                   placeholder="https://example.com/resume.pdf"
