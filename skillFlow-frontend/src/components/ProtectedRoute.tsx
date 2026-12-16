@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
@@ -17,20 +17,24 @@ export default function ProtectedRoute({
   const { isAuthenticated, isLoading, user } = useAuth();
   const toast = useToast();
   const router = useRouter();
+  const redirectedRef = useRef(false);
+  const allowedKey = allowedRoles ? allowedRoles.map((r) => r.toUpperCase()).join(",") : "";
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || redirectedRef.current) return;
 
     if (!isAuthenticated) {
+      redirectedRef.current = true;
       router.replace("/login");
       return;
     }
 
-    if (allowedRoles && user?.role) {
+    if (allowedKey && user?.role) {
       const userRole = user.role.toUpperCase();
-      const normalizedAllowed = allowedRoles.map((r) => r.toUpperCase());
+      const normalizedAllowed = allowedKey.split(",");
 
       if (!normalizedAllowed.includes(userRole)) {
+        redirectedRef.current = true;
         if (normalizedAllowed.includes("ADMIN") && userRole !== "ADMIN") {
           toast.error("You are not authorized to access the admin portal.");
         } else {
@@ -42,7 +46,7 @@ export default function ProtectedRoute({
         else router.replace("/candidate/dashboard");
       }
     }
-  }, [isLoading, isAuthenticated, user, allowedRoles, router, toast]);
+  }, [isLoading, isAuthenticated, user?.role, allowedKey, router, toast]);
 
   if (isLoading) {
     return (
@@ -58,12 +62,24 @@ export default function ProtectedRoute({
     );
   }
 
-  if (!isAuthenticated) return null;
+  if (!isAuthenticated) {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center text-sm" style={{ color: "var(--color-text-muted)" }}>
+        Redirecting to login...
+      </div>
+    );
+  }
 
   if (allowedRoles && user?.role) {
     const userRole = user.role.toUpperCase();
     const normalizedAllowed = allowedRoles.map((r) => r.toUpperCase());
-    if (!normalizedAllowed.includes(userRole)) return null;
+    if (!normalizedAllowed.includes(userRole)) {
+      return (
+        <div className="flex min-h-[50vh] items-center justify-center text-sm" style={{ color: "var(--color-text-muted)" }}>
+          Access denied. Redirecting...
+        </div>
+      );
+    }
   }
 
   return <>{children}</>;

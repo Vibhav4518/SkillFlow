@@ -33,7 +33,10 @@ export class JobApplicationController {
     try {
       const user = (req as any).user;
       const authContext = user ? { userId: user.userId || user.id, role: user.role } : undefined;
-      const query = req.query as any;
+      const query = {
+        ...(req.query as any),
+        ...(req.params?.jobId ? { jobId: String(req.params.jobId) } : {}),
+      };
 
       const applications = await this.jobApplicationService.getAllJobApplications(authContext, query);
       res.status(200).json({

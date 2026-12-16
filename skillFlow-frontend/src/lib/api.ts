@@ -18,8 +18,10 @@ export function setAccessToken(token: string | null) {
   if (typeof window !== "undefined") {
     if (token) {
       localStorage.setItem("accessToken", token);
+      localStorage.setItem("hasSession", "1");
     } else {
       localStorage.removeItem("accessToken");
+      localStorage.removeItem("hasSession");
     }
   }
   listeners.forEach((l) => l(token));

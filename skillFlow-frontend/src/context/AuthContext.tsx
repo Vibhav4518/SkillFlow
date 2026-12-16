@@ -37,10 +37,23 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+function isTokenExpiredSoon(token: string): boolean {
+  try {
+    const part = token.split(".")[1];
+    if (!part) return false;
+    const json = JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/")));
+    if (typeof json?.exp === "number") {
+      return json.exp * 1000 < Date.now() + 10_000;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [accessToken, setAccessTokenState] = useState<string | null>(
-    getAccessToken()
-  );
+  // Always initialize null on first render to match SSR HTML and avoid hydration mismatch (#418)
+  const [accessToken, setAccessTokenState] = useState<string | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -60,7 +73,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     (async () => {
       let token = getAccessToken();
-      if (!token) {
+      if (token) {
+        if (isTokenExpiredSoon(token)) {
+          token = await refreshAccessToken();
+        } else {
+          setAccessTokenState(token);
+        }
+      } else if (typeof window !== "undefined" && localStorage.getItem("hasSession") === "1") {
         token = await refreshAccessToken();
       }
 

@@ -52,10 +52,7 @@ router.patch(
 router.get(
   "/job/:jobId",
   requireRole("EMPLOYER", "ADMIN"),
-  (req, res, next) => {
-    (req as any).query = { ...(req as any).query, jobId: req.params.jobId };
-    return jobApplicationController.findAll(req, res, next);
-  }
+  (req, res, next) => jobApplicationController.findAll(req, res, next)
 );
 
 // Legacy URL helpers
