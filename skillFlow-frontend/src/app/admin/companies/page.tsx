@@ -11,12 +11,13 @@ function AdminCompaniesContent() {
   const toast = useToast();
   const [companies, setCompanies] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const fetchCompanies = async () => {
+  const fetchCompanies = async (search = searchQuery) => {
     try {
       setLoading(true);
-      const res = await adminApi.getCompanies();
+      const res = await adminApi.getCompanies({ limit: 100, search: search.trim() || undefined });
       if (res.success && res.data) {
         setCompanies(res.data.items || res.data || []);
         setSelectedIds([]);
@@ -120,6 +121,24 @@ function AdminCompaniesContent() {
           </Link>
           <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ color: "var(--color-text)" }}>Company Verifications &amp; Management</h1>
           <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>Moderate enterprise legitimacy, set verification status (VERIFIED / REJECTED), and inspect company applications</p>
+        </div>
+
+        <div className="mb-4 flex items-center gap-3">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") fetchCompanies(searchQuery); }}
+            placeholder="Search company by name..."
+            className="w-full max-w-sm rounded-2xl border px-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
+            style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)", color: "var(--color-text)" }}
+          />
+          <button
+            onClick={() => fetchCompanies(searchQuery)}
+            className="rounded-2xl bg-[#F97316] px-4 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
+          >
+            Search
+          </button>
         </div>
 
         {/* Multi-Select Toolbar */}

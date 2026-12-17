@@ -17,7 +17,7 @@ function AdminJobsContent() {
   const fetchJobs = async () => {
     try {
       setLoading(true);
-      const res = await adminApi.getJobs();
+      const res = await adminApi.getJobs({ limit: 150 });
       if (res.success && res.data) {
         setJobs(res.data.items || res.data || []);
       }
