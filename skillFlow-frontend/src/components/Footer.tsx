@@ -85,9 +85,9 @@ export default function Footer() {
         <div className="mt-12 border-t border-[#E7E5E4] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
           <p>&copy; {new Date().getFullYear()} SkillFlow Technologies. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/about" className="hover:text-[#1F2937] transition">Privacy Policy</Link>
-            <Link href="/about" className="hover:text-[#1F2937] transition">Terms of Service</Link>
-            <Link href="/contact" className="hover:text-[#1F2937] transition">Security</Link>
+            <Link href="/privacy" className="hover:text-[#1F2937] transition">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#1F2937] transition">Terms of Service</Link>
+            <Link href="/security" className="hover:text-[#1F2937] transition">Security</Link>
           </div>
         </div>
       </div>

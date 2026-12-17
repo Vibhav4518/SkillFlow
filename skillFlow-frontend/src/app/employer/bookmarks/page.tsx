@@ -67,6 +67,7 @@ function EmployerBookmarksContent() {
   };
 
   const handleRemoveBookmark = async (bookmarkId: string, candidateName: string) => {
+    if (!confirm(`Remove "${candidateName}" from bookmarked applications?`)) return;
     try {
       const res = await bookmarkApi.deleteBookmark(bookmarkId);
       if (res?.success) {

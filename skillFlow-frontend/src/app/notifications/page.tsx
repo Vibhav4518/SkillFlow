@@ -91,6 +91,7 @@ function NotificationsContent() {
   };
 
   const handleDelete = async (id: string) => {
+    if (!confirm("Delete this notification?")) return;
     const target = notifications.find((n) => n.id === id);
     const wasUnread = target ? !(target.isRead ?? target.read) : false;
     const res = await notificationApi.deleteNotification(id);

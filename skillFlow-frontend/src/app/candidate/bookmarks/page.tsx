@@ -68,6 +68,7 @@ function CandidateBookmarksContent() {
   };
 
   const handleRemoveBookmark = async (bookmarkId: string, jobTitle: string) => {
+    if (!confirm(`Remove "${jobTitle}" from your saved bookmarks?`)) return;
     try {
       const res = await bookmarkApi.deleteBookmark(bookmarkId);
       if (res?.success) {

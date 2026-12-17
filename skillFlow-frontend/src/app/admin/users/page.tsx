@@ -23,6 +23,7 @@ function AdminUsersContent() {
   // Edit User Role Modal State
   const [editingUser, setEditingUser] = useState<any>(null);
   const [editRole, setEditRole] = useState("ADMIN");
+  const [submittingRole, setSubmittingRole] = useState(false);
 
   const fetchUsers = useCallback(async () => {
     try {
@@ -109,8 +110,9 @@ function AdminUsersContent() {
 
   const handleEditRoleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingUser) return;
+    if (!editingUser || submittingRole) return;
     try {
+      setSubmittingRole(true);
       const res = await adminApi.updateUser(editingUser.id, { role: editRole });
       if (res.success) {
         toast.success(`Role updated for ${editingUser.fullName}`);
@@ -118,9 +120,13 @@ function AdminUsersContent() {
           prev.map((u) => (u.id === editingUser.id ? { ...u, role: editRole } : u))
         );
         setEditingUser(null);
+      } else {
+        toast.error(res.message || "Failed to update user role.");
       }
     } catch {
       toast.error("Failed to update user role.");
+    } finally {
+      setSubmittingRole(false);
     }
   };
 
@@ -377,9 +383,10 @@ function AdminUsersContent() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#F97316] px-5 py-2 font-bold text-[#1F2937] hover:bg-[#EA580C] shadow-md"
+                  disabled={submittingRole}
+                  className="rounded-xl bg-[#F97316] px-5 py-2 font-bold text-[#1F2937] hover:bg-[#EA580C] disabled:opacity-60 shadow-md"
                 >
-                  Save Changes
+                  {submittingRole ? "Saving..." : "Save Changes"}
                 </button>
               </div>
             </form>

@@ -83,6 +83,7 @@ export default function CandidateProfileContent() {
 
   const [loading, setLoading] = useState(true);
   const [savingBasic, setSavingBasic] = useState(false);
+  const [savingSection, setSavingSection] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [uploadingResume, setUploadingResume] = useState(false);
 
@@ -166,6 +167,7 @@ export default function CandidateProfileContent() {
   };
 
   const handleRemoveSkill = async (skillId: string, skillName: string) => {
+    if (!confirm(`Remove skill "${skillName}" from your profile?`)) return;
     const targetIdentifier = skillId || skillName;
     setProfileData((prev: any) => ({
       ...prev,
@@ -317,30 +319,37 @@ export default function CandidateProfileContent() {
       toast.error("Institution and degree are required.");
       return;
     }
-    const res = await candidateApi.addEducation({
-      institution: newEdu.institution,
-      degree: newEdu.degree,
-      fieldOfStudy: newEdu.fieldOfStudy,
-      startYear: Number(newEdu.startYear),
-      endYear: Number(newEdu.endYear),
-      grade: newEdu.grade,
-    });
-    if (res?.success) {
-      toast.success("Education added!");
-      setShowEduForm(false);
-      setNewEdu({ institution: "", degree: "", fieldOfStudy: "", startYear: 2020, endYear: 2024, grade: "" });
-      const addedItem = res.data || { id: Date.now().toString(), ...newEdu };
-      setProfileData((prev: any) => ({
-        ...prev,
-        education: [addedItem, ...(prev.education || [])],
-      }));
-      loadAllData(true);
-    } else {
-      toast.error(res?.message || "Failed to add education.");
+    if (savingSection) return;
+    setSavingSection(true);
+    try {
+      const res = await candidateApi.addEducation({
+        institution: newEdu.institution,
+        degree: newEdu.degree,
+        fieldOfStudy: newEdu.fieldOfStudy,
+        startYear: Number(newEdu.startYear),
+        endYear: Number(newEdu.endYear),
+        grade: newEdu.grade,
+      });
+      if (res?.success) {
+        toast.success("Education added!");
+        setShowEduForm(false);
+        setNewEdu({ institution: "", degree: "", fieldOfStudy: "", startYear: 2020, endYear: 2024, grade: "" });
+        const addedItem = res.data || { id: Date.now().toString(), ...newEdu };
+        setProfileData((prev: any) => ({
+          ...prev,
+          education: [addedItem, ...(prev.education || [])],
+        }));
+        loadAllData(true);
+      } else {
+        toast.error(res?.message || "Failed to add education.");
+      }
+    } finally {
+      setSavingSection(false);
     }
   };
 
   const handleDeleteEducation = async (id: string) => {
+    if (!confirm("Delete this education record?")) return;
     setProfileData((prev: any) => ({
       ...prev,
       education: (prev.education || []).filter((item: any) => item.id !== id),
@@ -361,29 +370,36 @@ export default function CandidateProfileContent() {
       toast.error("Company, title, and start date are required.");
       return;
     }
-    const res = await candidateApi.addExperience({
-      company: newExp.company,
-      title: newExp.title,
-      startDate: new Date(newExp.startDate).toISOString(),
-      endDate: newExp.endDate ? new Date(newExp.endDate).toISOString() : undefined,
-      description: newExp.description,
-    });
-    if (res?.success) {
-      toast.success("Experience added!");
-      setShowExpForm(false);
-      setNewExp({ company: "", title: "", startDate: "", endDate: "", isCurrent: false, description: "" });
-      const addedItem = res.data || { id: Date.now().toString(), ...newExp };
-      setProfileData((prev: any) => ({
-        ...prev,
-        experience: [addedItem, ...(prev.experience || [])],
-      }));
-      loadAllData(true);
-    } else {
-      toast.error(res?.message || "Failed to add experience.");
+    if (savingSection) return;
+    setSavingSection(true);
+    try {
+      const res = await candidateApi.addExperience({
+        company: newExp.company,
+        title: newExp.title,
+        startDate: new Date(newExp.startDate).toISOString(),
+        endDate: newExp.endDate ? new Date(newExp.endDate).toISOString() : undefined,
+        description: newExp.description,
+      });
+      if (res?.success) {
+        toast.success("Experience added!");
+        setShowExpForm(false);
+        setNewExp({ company: "", title: "", startDate: "", endDate: "", isCurrent: false, description: "" });
+        const addedItem = res.data || { id: Date.now().toString(), ...newExp };
+        setProfileData((prev: any) => ({
+          ...prev,
+          experience: [addedItem, ...(prev.experience || [])],
+        }));
+        loadAllData(true);
+      } else {
+        toast.error(res?.message || "Failed to add experience.");
+      }
+    } finally {
+      setSavingSection(false);
     }
   };
 
   const handleDeleteExperience = async (id: string) => {
+    if (!confirm("Delete this employment record?")) return;
     setProfileData((prev: any) => ({
       ...prev,
       experience: (prev.experience || []).filter((item: any) => item.id !== id),
@@ -404,23 +420,30 @@ export default function CandidateProfileContent() {
       toast.error("Project name is required.");
       return;
     }
-    const res = await candidateApi.addProject(newProj);
-    if (res?.success) {
-      toast.success("Project added!");
-      setShowProjForm(false);
-      setNewProj({ name: "", description: "", technologies: "", githubUrl: "", liveUrl: "" });
-      const addedItem = res.data || { id: Date.now().toString(), ...newProj };
-      setProfileData((prev: any) => ({
-        ...prev,
-        projects: [addedItem, ...(prev.projects || [])],
-      }));
-      loadAllData(true);
-    } else {
-      toast.error(res?.message || "Failed to add project.");
+    if (savingSection) return;
+    setSavingSection(true);
+    try {
+      const res = await candidateApi.addProject(newProj);
+      if (res?.success) {
+        toast.success("Project added!");
+        setShowProjForm(false);
+        setNewProj({ name: "", description: "", technologies: "", githubUrl: "", liveUrl: "" });
+        const addedItem = res.data || { id: Date.now().toString(), ...newProj };
+        setProfileData((prev: any) => ({
+          ...prev,
+          projects: [addedItem, ...(prev.projects || [])],
+        }));
+        loadAllData(true);
+      } else {
+        toast.error(res?.message || "Failed to add project.");
+      }
+    } finally {
+      setSavingSection(false);
     }
   };
 
   const handleDeleteProject = async (id: string) => {
+    if (!confirm("Delete this project record?")) return;
     setProfileData((prev: any) => ({
       ...prev,
       projects: (prev.projects || []).filter((item: any) => item.id !== id),
@@ -441,23 +464,30 @@ export default function CandidateProfileContent() {
       toast.error("Certification name is required.");
       return;
     }
-    const res = await candidateApi.addCertification(newCert);
-    if (res?.success) {
-      toast.success("Certification added!");
-      setShowCertForm(false);
-      setNewCert({ name: "", issuingOrganization: "", issueDate: "", credentialUrl: "" });
-      const addedItem = res.data || { id: Date.now().toString(), ...newCert };
-      setProfileData((prev: any) => ({
-        ...prev,
-        certifications: [addedItem, ...(prev.certifications || [])],
-      }));
-      loadAllData(true);
-    } else {
-      toast.error(res?.message || "Failed to add certification.");
+    if (savingSection) return;
+    setSavingSection(true);
+    try {
+      const res = await candidateApi.addCertification(newCert);
+      if (res?.success) {
+        toast.success("Certification added!");
+        setShowCertForm(false);
+        setNewCert({ name: "", issuingOrganization: "", issueDate: "", credentialUrl: "" });
+        const addedItem = res.data || { id: Date.now().toString(), ...newCert };
+        setProfileData((prev: any) => ({
+          ...prev,
+          certifications: [addedItem, ...(prev.certifications || [])],
+        }));
+        loadAllData(true);
+      } else {
+        toast.error(res?.message || "Failed to add certification.");
+      }
+    } finally {
+      setSavingSection(false);
     }
   };
 
   const handleDeleteCertification = async (id: string) => {
+    if (!confirm("Delete this certification/accomplishment?")) return;
     setProfileData((prev: any) => ({
       ...prev,
       certifications: (prev.certifications || []).filter((item: any) => item.id !== id),
@@ -478,23 +508,30 @@ export default function CandidateProfileContent() {
       toast.error("Language name is required.");
       return;
     }
-    const res = await candidateApi.addLanguage(newLang);
-    if (res?.success) {
-      toast.success("Language added!");
-      setShowLangForm(false);
-      setNewLang({ language: "", canRead: true, canWrite: true, canSpeak: true });
-      const addedItem = res.data || { id: Date.now().toString(), ...newLang };
-      setProfileData((prev: any) => ({
-        ...prev,
-        languages: [addedItem, ...(prev.languages || [])],
-      }));
-      loadAllData(true);
-    } else {
-      toast.error(res?.message || "Failed to add language.");
+    if (savingSection) return;
+    setSavingSection(true);
+    try {
+      const res = await candidateApi.addLanguage(newLang);
+      if (res?.success) {
+        toast.success("Language added!");
+        setShowLangForm(false);
+        setNewLang({ language: "", canRead: true, canWrite: true, canSpeak: true });
+        const addedItem = res.data || { id: Date.now().toString(), ...newLang };
+        setProfileData((prev: any) => ({
+          ...prev,
+          languages: [addedItem, ...(prev.languages || [])],
+        }));
+        loadAllData(true);
+      } else {
+        toast.error(res?.message || "Failed to add language.");
+      }
+    } finally {
+      setSavingSection(false);
     }
   };
 
   const handleDeleteLanguage = async (id: string) => {
+    if (!confirm("Remove this language?")) return;
     setProfileData((prev: any) => ({
       ...prev,
       languages: (prev.languages || []).filter((item: any) => item.id !== id),
@@ -913,7 +950,7 @@ export default function CandidateProfileContent() {
                   />
                   <div className="flex justify-end gap-2">
                     <button type="button" onClick={() => setShowExpForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
+                    <button type="submit" disabled={savingSection} className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937] disabled:opacity-60">{savingSection ? "Saving..." : "Save"}</button>
                   </div>
                 </form>
               )}
@@ -1000,7 +1037,7 @@ export default function CandidateProfileContent() {
                   </div>
                   <div className="flex justify-end gap-2">
                     <button type="button" onClick={() => setShowEduForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
+                    <button type="submit" disabled={savingSection} className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937] disabled:opacity-60">{savingSection ? "Saving..." : "Save"}</button>
                   </div>
                 </form>
               )}
@@ -1104,7 +1141,7 @@ export default function CandidateProfileContent() {
                   </div>
                   <div className="flex justify-end gap-2">
                     <button type="button" onClick={() => setShowProjForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
+                    <button type="submit" disabled={savingSection} className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937] disabled:opacity-60">{savingSection ? "Saving..." : "Save"}</button>
                   </div>
                 </form>
               )}
@@ -1184,7 +1221,7 @@ export default function CandidateProfileContent() {
                   />
                   <div className="flex justify-end gap-2">
                     <button type="button" onClick={() => setShowCertForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
+                    <button type="submit" disabled={savingSection} className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937] disabled:opacity-60">{savingSection ? "Saving..." : "Save"}</button>
                   </div>
                 </form>
               )}
@@ -1255,7 +1292,7 @@ export default function CandidateProfileContent() {
                   </div>
                   <div className="flex justify-end gap-2">
                     <button type="button" onClick={() => setShowLangForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
+                    <button type="submit" disabled={savingSection} className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937] disabled:opacity-60">{savingSection ? "Saving..." : "Save"}</button>
                   </div>
                 </form>
               )}
