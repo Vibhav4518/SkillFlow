@@ -245,3 +245,31 @@
 - [x] Verified all 102 jobs on Browse Jobs (`/jobs`), Featured Opportunities (`/` showing real company names), and all 10 employer dashboards (`/employer/dashboard` & `/employer/jobs`: `6` active jobs each); verified Search, all `WorkType` & `JobType` filters, combinations, sorting (`newest`, `oldest`, `salary_desc`, `salary_asc`), pagination, and `Clear Filters` matching Neon DB counts (**17/17 PASS**).
 
 **PART 4 COMPLETE**
+
+
+---
+
+## PART 5: END-TO-END WORKFLOW
+
+### Bugs Found & Fixes Deployed
+1. **`STATUS_LABELS` missing middle pipeline stages** ([employer/applications/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/employer/applications/page.tsx), [admin/applications/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/admin/applications/page.tsx)) -> Added `IN_PROGRESS`, `SHORTLISTED`, and `INTERVIEW` options (`b3205d3`).
+2. **Candidate application status coerced to `APPLIED`** ([candidate/applications/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/candidate/applications/page.tsx)) -> Removed hardcoded fallback mapping so `IN_PROGRESS`, `SHORTLISTED`, `INTERVIEW`, `SELECTED`, `REJECTED`, and `WITHDRAWN` render accurately (`b3205d3`).
+3. **Closed & expired job UI guard & resume PDF upfront validation** ([jobs/[id]/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/jobs/%5Bid%5D/page.tsx), [candidate/resume/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/candidate/resume/page.tsx), [CandidateProfileContent.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/components/CandidateProfileContent.tsx)) -> Added `"Applications Closed"` banner for closed/expired jobs, `checkingStatus` load guard preventing Apply button flash before duplicate check finishes, and `.pdf` (<= 5MB) frontend upload validation matching backend (`b3205d3`, `a265a77`).
+4. **`CLOSED` jobs hidden with `404` on detail view** ([job.service.ts](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-backend/src/modules/jobs/services/job.service.ts)) -> Allowed `getJobById` to serve `CLOSED` jobs (while keeping `DRAFT`/unpublished hidden) so `"Applications Closed"` renders for closed job links (`aaa1226`).
+5. **Candidate Resume uploaded file card vanished on reload** ([candidate/resume/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/candidate/resume/page.tsx)) -> `/candidate/me` returns `data.resume.{url, originalName}` rather than `data.resumeUrl`; normalized `resumeUrl`/`resumeOriginalName` on load and prefixed relative `/uploads/...` download URLs (`a265a77`).
+6. **Lowercase application status mismatch in Employer/Admin pipelines** ([employer/applications/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/employer/applications/page.tsx), [admin/applications/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/admin/applications/page.tsx)) -> `GET /api/v1/job-applications` returns lowercase status strings (`"shortlisted"`, `"in_progress"`, `"rejected"`); normalized `.toUpperCase()` on load so stage dropdowns and filter tab counters stay in sync, plus fixed `EMPLOYER` pill & active filter count contrast (`a265a77`, `fc9d585`).
+
+### End-to-End Verification Checklist (Live Vercel + Render + Neon)
+- [x] **Candidates `candidate1`–`candidate5` (`@example.com`, `Candidate@12345`)**: All 5 verified with complete profiles (`headlineOk: true`), PDF resumes (`sample_resume.pdf`) visible & downloadable on `/candidate/resume`, and **5 active applications across 5 distinct companies each** submitted through `/jobs/[id]` UI.
+- [x] **Employers `employer1`–`employer5` status transitions**: Logged into `/employer/applications` and moved applicants through every pipeline stage (`employer1` -> `IN_PROGRESS` -> `SHORTLISTED`; `employer2` -> `IN_PROGRESS` -> `SHORTLISTED` -> `INTERVIEW`; `employer3` -> `SHORTLISTED` -> `INTERVIEW` -> `SELECTED`; `employer4` -> `IN_PROGRESS` -> `REJECTED`; `employer5` -> `IN_PROGRESS`).
+- [x] **Candidate status confirmation**: Logged in as `candidate1`–`candidate5` on `/candidate/applications` and confirmed all 5 statuses (`SHORTLISTED`, `IN_PROGRESS`, `REJECTED`, `SELECTED`, `INTERVIEW`) visibly rendered across candidate dashboards.
+- [x] **Admin management**: Verified `/admin/users` role filter (`CANDIDATE` -> 20 rows), `/admin/companies` (`VERIFIED` companies list), and `/admin/jobs` status toggle (`PUBLISHED` -> `CLOSED` -> restored `PUBLISHED`).
+- [x] **Edge cases (UI + Backend)**:
+  - Duplicate apply: UI hides `Apply for this Position` button and displays current application status (`STATUS: SHORTLISTED`); backend `POST /api/v1/job-applications` returns `409 Conflict`.
+  - Closed job: `/jobs/[id]` renders `"Applications Closed"` banner (`HAS_CLOSED_BANNER: true`, `HAS_APPLY_BTN: 0`); backend returns `400 Bad Request`.
+  - Expired job deadline: `/jobs/[id]` renders `"Applications Closed"` banner (`HAS_CLOSED_BANNER: true`, `HAS_APPLY_BTN: 0`); backend returns `400 Bad Request` (deadline restored cleanly after check).
+  - Invalid file upload: `.txt` upload rejected in UI with `"Only PDF files are allowed..."` toast; backend returns `400 Bad Request`.
+  - Missing resume: UI trash delete shows empty `"Upload custom resume PDF"` state (`hadMissingAfterDelete: true`) and restores `sample_resume.pdf` cleanly (`resumePresentAfterRestore: true`); empty `POST /api/v1/candidate/resume` returns `400 Bad Request`.
+  - Empty forms: Empty submits on `/employer/jobs/create`, `/login`, and `/contact` blocked upfront on the frontend without firing `POST` API requests.
+
+**PART 5 COMPLETE**
