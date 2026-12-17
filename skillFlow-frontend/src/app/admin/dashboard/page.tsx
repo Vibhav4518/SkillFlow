@@ -49,7 +49,7 @@ function AdminDashboardContent() {
     { href: "/admin/jobs", label: "Jobs Moderation", Icon: Briefcase, color: "text-[#1D4ED8]", bg: "bg-blue-50" },
     { href: "/admin/applications", label: "Applications", Icon: FileCheck2, color: "text-[#C2410C]", bg: "bg-cyan-50" },
     { href: "/admin/contact-messages", label: "Support Inquiries", Icon: MessageSquare, color: "text-[#047857]", bg: "bg-emerald-50" },
-    { href: "/admin/audit-logs", label: "Audit Logs", Icon: ListCheck, color: "text-[#B45309]", bg: "bg-amber-50" },
+    { href: "/admin/audit-logs", label: "Audit Logs", Icon: ListCheck, color: "text-[#92400E]", bg: "bg-amber-50" },
   ];
 
   return (
@@ -88,7 +88,7 @@ function AdminDashboardContent() {
             sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{stats.totalCandidates ?? 0} candidates · {stats.totalEmployers ?? 0} employers · {stats.totalAdmins ?? 0} admins</p>}
           />
           <StatCard label="Organizations" value={stats.totalCompanies} icon={Building2} iconColor="text-[#C2410C]" loading={loading}
-            sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-[#047857] font-semibold">{stats.verifiedCompanies ?? 0} verified</span> · <span className="text-[#B45309]">{stats.pendingCompanies ?? 0} pending</span></p>}
+            sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-[#047857] font-semibold">{stats.verifiedCompanies ?? 0} verified</span> · <span className="text-[#92400E]">{stats.pendingCompanies ?? 0} pending</span></p>}
           />
           <StatCard label="Job Listings" value={stats.totalJobs} icon={Briefcase} iconColor="text-[#1D4ED8]" loading={loading}
             sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-[#047857] font-semibold">{stats.publishedJobs ?? 0} live</span> · {stats.draftJobs ?? 0} draft · {stats.closedJobs ?? 0} closed</p>}
@@ -102,7 +102,7 @@ function AdminDashboardContent() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
           {[
             { label: "Applied", value: stats.applied, color: "text-[#1D4ED8]", bg: "bg-blue-50" },
-            { label: "In Progress", value: stats.inProgress, color: "text-[#B45309]", bg: "bg-amber-50" },
+            { label: "In Progress", value: stats.inProgress, color: "text-[#92400E]", bg: "bg-amber-50" },
             { label: "Shortlisted", value: stats.shortlisted, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
             { label: "Interview", value: stats.interview, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
             { label: "Selected", value: stats.selected, color: "text-[#047857]", bg: "bg-emerald-50" },

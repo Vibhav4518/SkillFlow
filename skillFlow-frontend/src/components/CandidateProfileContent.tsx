@@ -601,7 +601,7 @@ export default function CandidateProfileContent() {
                     cx="64"
                     cy="64"
                     r="58"
-                    stroke="#4F46E5"
+                    stroke="#F97316"
                     strokeWidth="6"
                     strokeDasharray={364}
                     strokeDashoffset={364 - (364 * completeness) / 100}
@@ -778,7 +778,7 @@ export default function CandidateProfileContent() {
                     <CheckCircle2 className="h-3.5 w-3.5" /> Recommended length (&gt;50 chars)
                   </span>
                 ) : (
-                  <span className="text-[#B45309] font-semibold">
+                  <span className="text-[#92400E] font-semibold">
                     Recommendation: Add &gt;50 characters for higher recruiter visibility
                   </span>
                 )}

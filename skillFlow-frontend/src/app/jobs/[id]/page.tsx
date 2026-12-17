@@ -407,7 +407,7 @@ export default function JobDetailPage() {
                 </div>
                 {reviewsData.totalReviews > 0 && (
                   <div className="flex items-center gap-2">
-                    <Star className="h-5 w-5 fill-amber-400 text-[#B45309]" />
+                    <Star className="h-5 w-5 fill-amber-400 text-[#92400E]" />
                     <span className="text-xl font-extrabold" style={{ color: "var(--color-text)" }}>{reviewsData.averageRating}</span>
                     <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>({reviewsData.totalReviews} reviews)</span>
                   </div>
@@ -428,7 +428,7 @@ export default function JobDetailPage() {
                           onClick={() => setNewRating(star)}
                           className="p-1"
                         >
-                          <Star className={`h-5 w-5 ${star <= newRating ? "fill-amber-400 text-[#B45309]" : "text-[#334155]"}`} />
+                          <Star className={`h-5 w-5 ${star <= newRating ? "fill-amber-400 text-[#92400E]" : "text-[#334155]"}`} />
                         </button>
                       ))}
                     </div>
@@ -471,7 +471,7 @@ export default function JobDetailPage() {
                         <div className="flex items-center gap-2">
                           <div className="flex">
                             {[1, 2, 3, 4, 5].map((st) => (
-                              <Star key={st} className={`h-3.5 w-3.5 ${st <= r.rating ? "fill-amber-400 text-[#B45309]" : "text-[#334155]"}`} />
+                              <Star key={st} className={`h-3.5 w-3.5 ${st <= r.rating ? "fill-amber-400 text-[#92400E]" : "text-[#334155]"}`} />
                             ))}
                           </div>
                           {r.title && <span className="text-xs font-bold" style={{ color: "var(--color-text)" }}>{r.title}</span>}
@@ -581,7 +581,7 @@ export default function JobDetailPage() {
                     </label>
                   </div>
                 ) : (
-                  <div className="text-xs text-[#B45309] font-medium">
+                  <div className="text-xs text-[#92400E] font-medium">
                     No uploaded resume found. Your verified SkillFlow Profile will be submitted automatically.
                   </div>
                 )}

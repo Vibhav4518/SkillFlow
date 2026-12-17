@@ -189,7 +189,7 @@ export default function PublicCompanyProfilePage() {
                 )}
                 {reviewsData.totalReviews > 0 && (
                   <span className="flex items-center gap-1 font-bold" style={{ color: "var(--color-text)" }}>
-                    <Star className="h-4 w-4 fill-amber-400 text-[#B45309]" />
+                    <Star className="h-4 w-4 fill-amber-400 text-[#92400E]" />
                     {reviewsData.averageRating} ({reviewsData.totalReviews} reviews)
                   </span>
                 )}
@@ -241,7 +241,7 @@ export default function PublicCompanyProfilePage() {
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>Reviews</h3>
                 {reviewsData.totalReviews > 0 && (
-                  <span className="text-xs font-bold text-[#B45309]">★ {reviewsData.averageRating}</span>
+                  <span className="text-xs font-bold text-[#92400E]">★ {reviewsData.averageRating}</span>
                 )}
               </div>
 
@@ -251,7 +251,7 @@ export default function PublicCompanyProfilePage() {
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button key={star} type="button" onClick={() => setNewRating(star)} className="p-1">
-                        <Star className={`h-4 w-4 ${star <= newRating ? "fill-amber-400 text-[#B45309]" : "text-[#334155]"}`} />
+                        <Star className={`h-4 w-4 ${star <= newRating ? "fill-amber-400 text-[#92400E]" : "text-[#334155]"}`} />
                       </button>
                     ))}
                   </div>
@@ -285,7 +285,7 @@ export default function PublicCompanyProfilePage() {
                   reviewsData.reviews.map((r: any) => (
                     <div key={r.id} className="p-3 rounded-2xl border space-y-1 text-xs" style={{ borderColor: "var(--color-border)" }}>
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#B45309]">★ {r.rating} {r.title}</span>
+                        <span className="font-bold text-[#92400E]">★ {r.rating} {r.title}</span>
                         <span className="text-[10px]" style={{ color: "var(--color-text-muted)" }}>{new Date(r.createdAt).toLocaleDateString()}</span>
                       </div>
                       <p style={{ color: "var(--color-text-muted)" }}>{r.review}</p>

@@ -178,7 +178,7 @@ function AdminAuditLogsContent() {
                             <button
                               onClick={() => setSelectedMeta(log.metadata)}
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold hover:opacity-80 transition"
-                              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)", color: "var(--color-primary)" }}
+                              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)", color: "var(--color-primary-text)" }}
                             >
                               <Info className="h-3 w-3" /> View Data
                             </button>

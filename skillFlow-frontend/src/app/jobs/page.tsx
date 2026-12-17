@@ -295,7 +295,7 @@ function JobsExploreContent() {
                 style={{
                   backgroundColor: (filters.page || 1) === pageNum ? undefined : "var(--color-bg-card)",
                   borderColor: "var(--color-border)",
-                  color: (filters.page || 1) === pageNum ? "#ffffff" : "var(--color-text)",
+                  color: (filters.page || 1) === pageNum ? "#1F2937" : "var(--color-text)",
                 }}
               >
                 {pageNum}

@@ -41,7 +41,7 @@ const STYLES: Record<ToastVariant, string> = {
   error:
     "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#B91C1C] text-[#1F2937]",
   warning:
-    "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#B45309] text-[#1F2937]",
+    "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#92400E] text-[#1F2937]",
   info:
     "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#F97316] text-[#1F2937]",
 };
@@ -49,7 +49,7 @@ const STYLES: Record<ToastVariant, string> = {
 const ICON_STYLES: Record<ToastVariant, string> = {
   success: "text-[#047857]",
   error: "text-[#B91C1C]",
-  warning: "text-[#B45309]",
+  warning: "text-[#92400E]",
   info: "text-[#C2410C]",
 };
 

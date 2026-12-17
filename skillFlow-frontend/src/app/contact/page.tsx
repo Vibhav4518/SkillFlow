@@ -258,7 +258,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-3xl border p-6 shadow-sm space-y-4" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
               <div className="flex items-center gap-2 mb-2">
-                <Zap className="h-5 w-5 text-[#B45309]" />
+                <Zap className="h-5 w-5 text-[#92400E]" />
                 <h3 className="font-bold text-lg" style={{ color: "var(--color-text)" }}>Frequently Asked Questions</h3>
               </div>
 

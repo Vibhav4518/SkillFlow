@@ -266,7 +266,7 @@ function ResumeCenterContent() {
                     <Zap className="h-3.5 w-3.5" /> Real-time ATS Compatibility Engine
                   </span>
                   <h2 className="text-xl font-bold mt-1" style={{ color: "var(--color-text)" }}>
-                    ATS Resume Score: <span className={atsAnalysis.score >= 80 ? "text-[#047857]" : atsAnalysis.score >= 50 ? "text-[#B45309]" : "text-[#B91C1C]"}>{atsAnalysis.score}%</span>
+                    ATS Resume Score: <span className={atsAnalysis.score >= 80 ? "text-[#047857]" : atsAnalysis.score >= 50 ? "text-[#92400E]" : "text-[#B91C1C]"}>{atsAnalysis.score}%</span>
                   </h2>
                 </div>
 
@@ -302,7 +302,7 @@ function ResumeCenterContent() {
                           {chk.passed ? (
                             <CheckCircle2 className="h-4 w-4 text-[#047857] shrink-0" />
                           ) : (
-                            <AlertCircle className="h-4 w-4 text-[#B45309] shrink-0" />
+                            <AlertCircle className="h-4 w-4 text-[#92400E] shrink-0" />
                           )}
                           {chk.label}
                         </span>
@@ -325,8 +325,8 @@ function ResumeCenterContent() {
                   ) : (
                     <div className="space-y-2">
                       {atsAnalysis.suggestions.map((sug, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs rounded-xl p-2.5 border border-amber-500/20 bg-amber-500/5 text-[#B45309]">
-                          <TrendingUp className="h-4 w-4 shrink-0 text-[#B45309] mt-0.5" />
+                        <div key={idx} className="flex items-start gap-2 text-xs rounded-xl p-2.5 border border-amber-500/20 bg-amber-500/5 text-[#92400E]">
+                          <TrendingUp className="h-4 w-4 shrink-0 text-[#92400E] mt-0.5" />
                           <span>{sug}</span>
                         </div>
                       ))}

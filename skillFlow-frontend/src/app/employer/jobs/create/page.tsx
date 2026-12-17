@@ -96,11 +96,11 @@ function CreateJobContent() {
         </p>
 
         {unverifiedNotice && (
-          <div className="mb-6 rounded-2xl border border-amber-500/40 bg-amber-950/40 p-5 text-[#B45309] flex items-start gap-3 shadow-lg">
-            <ShieldAlert className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5" />
+          <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-[#92400E] flex items-start gap-3 shadow-sm">
+            <ShieldAlert className="h-5 w-5 text-[#92400E] shrink-0 mt-0.5" />
             <div>
-              <h4 className="font-bold text-sm text-amber-200">Employer Verification Pending</h4>
-              <p className="text-xs text-[#B45309]/90 mt-1 leading-relaxed">
+              <h4 className="font-bold text-sm text-[#92400E]">Employer Verification Pending</h4>
+              <p className="text-xs text-[#92400E] mt-1 leading-relaxed">
                 Your employer account is currently pending admin verification. You can post jobs once verified by an admin.
               </p>
             </div>

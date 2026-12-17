@@ -92,7 +92,7 @@ function NotificationsContent() {
             <button
               onClick={handleMarkAllRead}
               className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition"
-              style={{ backgroundColor: "rgba(99,102,241,0.1)", color: "var(--color-primary)" }}
+              style={{ backgroundColor: "var(--color-primary-soft)", color: "var(--color-primary-text)", border: "1px solid var(--color-primary-border)" }}
             >
               <CheckCheck className="h-4 w-4" /> Mark all read
             </button>
@@ -151,8 +151,8 @@ function NotificationsContent() {
                     isSelected ? "border-[#F97316] bg-[#FFF7ED]" : ""
                   }`}
                   style={{
-                    backgroundColor: isSelected ? undefined : isUnread ? "rgba(99,102,241,0.04)" : "var(--color-bg-card)",
-                    borderColor: isSelected ? undefined : isUnread ? "rgba(99,102,241,0.2)" : "var(--color-border)",
+                    backgroundColor: isSelected ? undefined : isUnread ? "var(--color-primary-soft)" : "var(--color-bg-card)",
+                    borderColor: isSelected ? undefined : isUnread ? "var(--color-primary-border)" : "var(--color-border)",
                   }}
                 >
                   <div className="flex items-start gap-3 flex-1">
@@ -178,7 +178,7 @@ function NotificationsContent() {
                       <button
                         onClick={() => handleMarkRead(n.id)}
                         className="rounded-lg border px-2.5 py-1 text-xs font-medium transition"
-                        style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-primary)" }}
+                        style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-primary-text)" }}
                       >
                         Mark read
                       </button>

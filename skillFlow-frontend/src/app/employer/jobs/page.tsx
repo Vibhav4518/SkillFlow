@@ -177,7 +177,7 @@ function EmployerJobsContent() {
         {!isVerified && (
           <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 text-xs flex items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
-              <ShieldAlert className="h-5 w-5 shrink-0 text-[#B45309]" />
+              <ShieldAlert className="h-5 w-5 shrink-0 text-[#92400E]" />
               <div>
                 <span className="font-bold block text-sm">Company Verification Required</span>
                 Your company profile must be verified by an administrator before you can post jobs.

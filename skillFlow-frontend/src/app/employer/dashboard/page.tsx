@@ -211,7 +211,7 @@ function EmployerDashboardContent() {
         {company && (company.verificationStatus === "PENDING" || !company.verificationStatus) && (
           <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 text-xs flex items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-[#B45309]" />
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[#92400E]" />
               <div>
                 <span className="font-bold block text-sm">Company Verification Pending</span>
                 Our admin team is reviewing your company details. Employer management and job posting will become available after approval.
@@ -252,7 +252,7 @@ function EmployerDashboardContent() {
         <div className="rounded-3xl border p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: "rgba(99,102,241,0.1)", color: "var(--color-primary)" }}>Employer Portal</span>
+              <span className="rounded-full px-3 py-1 text-xs font-bold border border-[#FDBA74]" style={{ backgroundColor: "var(--color-primary-soft)", color: "var(--color-primary-text)" }}>Employer Portal</span>
               {company?.name && <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>• {company.name}</span>}
             </div>
             {loading ? (
@@ -361,7 +361,7 @@ function EmployerDashboardContent() {
                     <FileCheck className="h-3.5 w-3.5 shrink-0" /> View Uploaded Credentials
                   </a>
                 ) : (
-                  <span className="text-[#B45309] font-semibold">No credentials submitted yet</span>
+                  <span className="text-[#92400E] font-semibold">No credentials submitted yet</span>
                 )}
               </div>
 
@@ -449,7 +449,7 @@ function EmployerDashboardContent() {
                     <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>{job.location || "Remote"}</p>
                   </div>
                   <div className="mt-4 border-t pt-3 flex items-center justify-between" style={{ borderColor: "var(--color-border)" }}>
-                    <span className="text-xs font-semibold" style={{ color: "var(--color-primary)" }}>
+                    <span className="text-xs font-semibold" style={{ color: "var(--color-primary-text)" }}>
                       {job._count?.applications ?? job.applications?.length ?? 0} applicants
                     </span>
                     <div className="flex items-center gap-2">
@@ -710,7 +710,7 @@ function EmployerDashboardContent() {
                 </div>
               </form>
               {!isCompanyApproved && (
-                <p className="text-[11px] text-[#B45309] font-semibold">
+                <p className="text-[11px] text-[#92400E] font-semibold">
                   ⚠️ Company verification is required before adding team members.
                 </p>
               )}
