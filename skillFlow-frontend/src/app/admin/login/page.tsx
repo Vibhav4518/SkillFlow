@@ -89,7 +89,7 @@ export default function AdminLoginPage() {
           }}
         >
           <div className="text-center mb-8">
-            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-600 text-white mb-4 shadow-lg shadow-purple-500/20">
+            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C2410C] text-white mb-4 shadow-lg shadow-purple-500/20">
               <ShieldCheck className="h-7 w-7" />
             </div>
             <h1
@@ -159,7 +159,7 @@ export default function AdminLoginPage() {
             </div>
 
             {fieldError && (
-              <div className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3 text-xs font-medium text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800">
+              <div className="rounded-xl bg-red-50 p-3 text-xs font-medium text-[#B91C1C] border border-red-200">
                 {fieldError}
               </div>
             )}
@@ -167,7 +167,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-purple-600 py-3 text-sm font-semibold text-white shadow-md hover:bg-purple-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#C2410C] py-3 text-sm font-semibold text-white shadow-md hover:bg-[#9A3412] transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -192,7 +192,7 @@ export default function AdminLoginPage() {
             Candidate or Employer?{" "}
             <Link
               href="/login"
-              className="font-semibold text-indigo-600 hover:text-indigo-700"
+              className="font-semibold text-[#C2410C] hover:text-[#C2410C]"
             >
               Standard Sign In
             </Link>

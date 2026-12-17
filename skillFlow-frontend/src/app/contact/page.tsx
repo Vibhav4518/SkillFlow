@@ -77,7 +77,7 @@ export default function ContactPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header Hero */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-[#FFF7ED] text-[#C2410C] border border-[#FDBA74]">
             <HelpCircle className="h-3.5 w-3.5" /> Support &amp; Inquiries Center
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight" style={{ color: "var(--color-text)" }}>
@@ -96,32 +96,32 @@ export default function ContactPage() {
               title: "Email Support",
               subtitle: "24/7 Response Desk",
               value: "support@skillflow.io",
-              color: "text-indigo-600 dark:text-indigo-400",
-              bg: "bg-indigo-50 dark:bg-indigo-950/50",
+              color: "text-[#C2410C]",
+              bg: "bg-[#FFF7ED]",
             },
             {
               icon: Phone,
               title: "Phone Assistance",
               subtitle: "Mon - Fri, 9am - 6pm IST",
               value: "+91 800 123 4567",
-              color: "text-cyan-600 dark:text-cyan-400",
-              bg: "bg-cyan-50 dark:bg-cyan-950/50",
+              color: "text-[#C2410C]",
+              bg: "bg-cyan-50",
             },
             {
               icon: MapPin,
               title: "Headquarters",
               subtitle: "Uttar Pradesh Tech Park",
               value: "Lucknow, UP, India",
-              color: "text-emerald-600 dark:text-emerald-400",
-              bg: "bg-emerald-50 dark:bg-emerald-950/50",
+              color: "text-[#047857]",
+              bg: "bg-emerald-50",
             },
             {
               icon: Clock,
               title: "Average SLA",
               subtitle: "Response Guarantee",
               value: "< 2 Business Hours",
-              color: "text-purple-600 dark:text-purple-400",
-              bg: "bg-purple-50 dark:bg-purple-950/50",
+              color: "text-[#C2410C]",
+              bg: "bg-[#FFF7ED]",
             },
           ].map(({ icon: Icon, title, subtitle, value, color, bg }) => (
             <div
@@ -154,7 +154,7 @@ export default function ContactPage() {
           >
             <div>
               <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                <MessageSquare className="h-5 w-5 text-indigo-600 dark:text-indigo-400" /> Submit an Inquiry
+                <MessageSquare className="h-5 w-5 text-[#C2410C]" /> Submit an Inquiry
               </h2>
               <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>
                 Fill out the details below and an agent will review your inquiry.
@@ -172,7 +172,7 @@ export default function ContactPage() {
                       type="button"
                       onClick={() => setForm({ ...form, category: cat })}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-                        form.category === cat ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+                        form.category === cat ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
                       }`}
                       style={form.category !== cat ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)", color: "var(--color-text-muted)" } : {}}
                     >
@@ -237,12 +237,12 @@ export default function ContactPage() {
 
               <div className="flex items-center justify-between pt-2">
                 <span className="text-[11px] flex items-center gap-1" style={{ color: "var(--color-text-subtle)" }}>
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" /> Encrypted &amp; confidential
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#047857]" /> Encrypted &amp; confidential
                 </span>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex items-center gap-2 rounded-xl bg-indigo-600 px-7 py-3 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 transition disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-xl bg-[#F97316] px-7 py-3 text-xs font-bold text-[#1F2937] shadow-sm hover:bg-[#EA580C] transition disabled:opacity-50"
                 >
                   {loading ? (
                     <><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" /> Sending...</>
@@ -258,7 +258,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-3xl border p-6 shadow-sm space-y-4" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
               <div className="flex items-center gap-2 mb-2">
-                <Zap className="h-5 w-5 text-amber-500" />
+                <Zap className="h-5 w-5 text-[#B45309]" />
                 <h3 className="font-bold text-lg" style={{ color: "var(--color-text)" }}>Frequently Asked Questions</h3>
               </div>
 
@@ -278,7 +278,7 @@ export default function ContactPage() {
                         style={{ color: "var(--color-text)" }}
                       >
                         <span>{faq.question}</span>
-                        {isOpen ? <ChevronUp className="h-4 w-4 shrink-0 text-indigo-500" /> : <ChevronDown className="h-4 w-4 shrink-0 text-gray-400" />}
+                        {isOpen ? <ChevronUp className="h-4 w-4 shrink-0 text-[#C2410C]" /> : <ChevronDown className="h-4 w-4 shrink-0 text-[#57534E]" />}
                       </button>
                       {isOpen && (
                         <div className="px-4 pb-4 text-xs leading-relaxed border-t pt-2" style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}>

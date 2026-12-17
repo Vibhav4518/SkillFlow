@@ -166,8 +166,8 @@ function EmployerJobsContent() {
           </div>
           <button
             onClick={() => verifyOrWarn(() => router.push("/employer/jobs/create"))}
-            className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white transition shadow-md shrink-0 ${
-              isVerified ? "bg-indigo-600 hover:bg-indigo-700" : "bg-gray-400 dark:bg-gray-700 cursor-not-allowed"
+            className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-[#1F2937] transition shadow-md shrink-0 ${
+              isVerified ? "bg-[#F97316] hover:bg-[#EA580C]" : "bg-gray-400 cursor-not-allowed"
             }`}
           >
             <PlusCircle className="h-4 w-4" /> Create Opening
@@ -175,9 +175,9 @@ function EmployerJobsContent() {
         </div>
 
         {!isVerified && (
-          <div className="rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-900 dark:text-amber-200 text-xs flex items-center justify-between gap-3 shadow-sm">
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 text-xs flex items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
-              <ShieldAlert className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <ShieldAlert className="h-5 w-5 shrink-0 text-[#B45309]" />
               <div>
                 <span className="font-bold block text-sm">Company Verification Required</span>
                 Your company profile must be verified by an administrator before you can post jobs.
@@ -192,7 +192,7 @@ function EmployerJobsContent() {
         {/* Search Bar & Multi-Select Toolbar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search postings by Job Title, Location, or Work Type..."
@@ -210,7 +210,7 @@ function EmployerJobsContent() {
                   type="checkbox"
                   checked={selectedIds.length === filteredJobs.length && filteredJobs.length > 0}
                   onChange={handleSelectAll}
-                  className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                 />
                 <span>Select All ({selectedIds.length} / {filteredJobs.length})</span>
               </label>
@@ -228,19 +228,19 @@ function EmployerJobsContent() {
 
         {loading ? (
           <div className="flex min-h-[300px] items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
           </div>
         ) : filteredJobs.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <Briefcase className="h-10 w-10 text-slate-400 mx-auto mb-3" />
+            <Briefcase className="h-10 w-10 text-[#57534E] mx-auto mb-3" />
             <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>
               {searchQuery ? `No postings match "${searchQuery}"` : "No postings yet"}
             </h3>
             <p className="text-xs mt-1 mb-4" style={{ color: "var(--color-text-muted)" }}>Post your first position to receive candidate profiles.</p>
             <button
               onClick={() => verifyOrWarn(() => router.push("/employer/jobs/create"))}
-              className={`rounded-xl px-5 py-2 text-xs font-bold text-white transition ${
-                isVerified ? "bg-indigo-600 hover:bg-indigo-700" : "bg-gray-400 dark:bg-gray-700 cursor-not-allowed"
+              className={`rounded-xl px-5 py-2 text-xs font-bold text-[#1F2937] transition ${
+                isVerified ? "bg-[#F97316] hover:bg-[#EA580C]" : "bg-gray-400 cursor-not-allowed"
               }`}
             >
               Create Job
@@ -254,7 +254,7 @@ function EmployerJobsContent() {
                 <div
                   key={job.id}
                   className={`rounded-2xl border p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 transition ${
-                    isSelected ? "border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20" : ""
+                    isSelected ? "border-[#F97316] bg-[#FFF7ED]" : ""
                   }`}
                   style={{ backgroundColor: isSelected ? undefined : "var(--color-bg-card)", borderColor: isSelected ? undefined : "var(--color-border)" }}
                 >
@@ -263,16 +263,16 @@ function EmployerJobsContent() {
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => handleToggleSelect(job.id)}
-                      className="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="mt-1 h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                     />
                     <div>
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                          job.status === "PUBLISHED" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200" :
-                          job.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border border-amber-200" :
-                          job.status === "REJECTED" ? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400 border border-red-200" :
-                          job.status === "CLOSED" ? "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 border border-gray-200" :
-                          "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200"
+                          job.status === "PUBLISHED" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
+                          job.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 border border-amber-200" :
+                          job.status === "REJECTED" ? "bg-red-50 text-red-700 border border-red-200" :
+                          job.status === "CLOSED" ? "bg-gray-100 text-[#334155] border border-gray-200" :
+                          "bg-slate-100 text-slate-700 border border-slate-200"
                         }`}>
                           {job.status}
                         </span>
@@ -284,26 +284,26 @@ function EmployerJobsContent() {
                   </div>
 
                   <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800">
+                    <span className="text-xs font-bold text-[#C2410C] bg-[#FFF7ED] px-3 py-1.5 rounded-xl border border-[#FDBA74]">
                       {job.applicationsCount ?? job._count?.applications ?? job.applications?.length ?? 0} candidate applicants
                     </span>
                     <button
                       onClick={() => handleOpenEdit(job)}
-                      className="flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                      className="flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold hover:bg-gray-100 transition"
                       style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
                     >
-                      <Edit2 className="h-3.5 w-3.5 text-indigo-500" /> Edit
+                      <Edit2 className="h-3.5 w-3.5 text-[#C2410C]" /> Edit
                     </button>
                     <Link
                       href={`/jobs/${job.id}`}
-                      className="flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                      className="flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold hover:bg-gray-100 transition"
                       style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
                     >
                       <Eye className="h-3.5 w-3.5 text-blue-500" /> View
                     </Link>
                     <button
                       onClick={() => handleDelete(job.id, job.title)}
-                      className="p-1.5 text-gray-400 hover:text-red-500 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/30 transition"
+                      className="p-1.5 text-[#57534E] hover:text-[#B91C1C] rounded-xl hover:bg-red-50 transition"
                       title="Delete job"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -322,10 +322,10 @@ function EmployerJobsContent() {
           <div className="w-full max-w-xl rounded-3xl border p-6 sm:p-8 shadow-2xl space-y-5 my-8" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
             <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: "var(--color-border)" }}>
               <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                <Edit2 className="h-5 w-5 text-indigo-600" /> Edit Job Posting
+                <Edit2 className="h-5 w-5 text-[#C2410C]" /> Edit Job Posting
               </h3>
-              <button onClick={() => setEditingJob(null)} className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-                <X className="h-5 w-5 text-gray-500" />
+              <button onClick={() => setEditingJob(null)} className="p-1 rounded-lg hover:bg-gray-100">
+                <X className="h-5 w-5 text-[#57534E]" />
               </button>
             </div>
 
@@ -440,7 +440,7 @@ function EmployerJobsContent() {
                 <button
                   type="button"
                   onClick={() => setEditingJob(null)}
-                  className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800"
+                  className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-100"
                   style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
                 >
                   Cancel
@@ -448,7 +448,7 @@ function EmployerJobsContent() {
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 transition"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-5 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] disabled:opacity-50 transition"
                 >
                   <Save className="h-4 w-4" />
                   {savingEdit ? "Saving..." : "Save Job Changes"}

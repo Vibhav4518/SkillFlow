@@ -228,7 +228,7 @@ export default function JobDetailPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
       </div>
     );
   }
@@ -236,9 +236,9 @@ export default function JobDetailPage() {
   if (error || !job) {
     return (
       <div className="max-w-2xl mx-auto py-16 px-4 text-center">
-        <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-3" />
+        <AlertCircle className="h-12 w-12 text-[#B91C1C] mx-auto mb-3" />
         <h2 className="text-xl font-bold" style={{ color: "var(--color-text)" }}>{error || "Job opening not found"}</h2>
-        <Link href="/jobs" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600">
+        <Link href="/jobs" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#C2410C]">
           <ArrowLeft className="h-4 w-4" /> Return to jobs
         </Link>
       </div>
@@ -274,20 +274,20 @@ export default function JobDetailPage() {
                 {company.logoUrl ? (
                   <Image src={company.logoUrl} alt={company.name} width={64} height={64} className="object-cover h-full w-full" unoptimized />
                 ) : (
-                  <Building2 className="h-8 w-8 text-indigo-600" />
+                  <Building2 className="h-8 w-8 text-[#C2410C]" />
                 )}
               </div>
 
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="rounded-full bg-indigo-50 dark:bg-indigo-950/50 px-3 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                  <span className="rounded-full bg-[#FFF7ED] px-3 py-0.5 text-xs font-semibold text-[#C2410C]">
                     {job.workType || "Full-time"}
                   </span>
-                  <span className="rounded-full bg-blue-50 dark:bg-blue-950/50 px-3 py-0.5 text-xs font-semibold text-blue-700 dark:text-blue-300">
+                  <span className="rounded-full bg-blue-50 px-3 py-0.5 text-xs font-semibold text-blue-700">
                     {job.jobType || "Permanent"}
                   </span>
                   {company.verificationStatus === "VERIFIED" && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
                       <ShieldCheck className="h-3 w-3" /> Verified Company
                     </span>
                   )}
@@ -297,7 +297,7 @@ export default function JobDetailPage() {
                   {job.title}
                 </h1>
 
-                <p className="text-sm font-semibold mt-1 text-indigo-600 dark:text-indigo-400">
+                <p className="text-sm font-semibold mt-1 text-[#C2410C]">
                   <Link href={`/companies/${company.id}`} className="hover:underline">
                     {company.name || "SkillFlow Verified Partner"}
                   </Link>
@@ -305,29 +305,29 @@ export default function JobDetailPage() {
 
                 <div className="mt-4 flex flex-wrap items-center gap-4 text-xs" style={{ color: "var(--color-text-muted)" }}>
                   <span className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-indigo-500" />
+                    <MapPin className="h-3.5 w-3.5 text-[#C2410C]" />
                     {job.location || "Remote"}
                   </span>
                   {job.salaryMin && job.isSalaryVisible !== false && (
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="font-bold text-[#047857] flex items-center gap-1">
                       <DollarSign className="h-3.5 w-3.5" />
                       ₹{(job.salaryMin / 100000).toFixed(1)}L - ₹{(job.salaryMax / 100000).toFixed(1)}L / yr
                     </span>
                   )}
                   {job.experienceMin !== undefined && (
                     <span className="flex items-center gap-1">
-                      <Briefcase className="h-3.5 w-3.5 text-indigo-500" />
+                      <Briefcase className="h-3.5 w-3.5 text-[#C2410C]" />
                       Exp: {job.experienceMin} - {job.experienceMax || "+"} yrs
                     </span>
                   )}
                   {job.vacancies && (
                     <span className="flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-indigo-500" />
+                      <Users className="h-3.5 w-3.5 text-[#C2410C]" />
                       {job.vacancies} vacancies
                     </span>
                   )}
                   <span className="flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-indigo-500" />
+                    <Clock className="h-3.5 w-3.5 text-[#C2410C]" />
                     Posted {new Date(job.createdAt).toLocaleDateString()}
                   </span>
                 </div>
@@ -346,9 +346,9 @@ export default function JobDetailPage() {
               </button>
 
               {appliedApp ? (
-                <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-6 py-3 text-center">
-                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 block uppercase">Status: {appliedApp.status}</span>
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-500">Applied on {new Date(appliedApp.appliedAt || appliedApp.appliedDate || Date.now()).toLocaleDateString()}</span>
+                <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-6 py-3 text-center">
+                  <span className="text-xs font-bold text-emerald-700 block uppercase">Status: {appliedApp.status}</span>
+                  <span className="text-[10px] text-[#047857]">Applied on {new Date(appliedApp.appliedAt || appliedApp.appliedDate || Date.now()).toLocaleDateString()}</span>
                 </div>
               ) : isEmployerOrAdmin ? (
                 <div className="rounded-2xl border px-5 py-2.5 text-xs font-semibold" style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}>
@@ -357,7 +357,7 @@ export default function JobDetailPage() {
               ) : (
                 <button
                   onClick={() => setApplyModalOpen(true)}
-                  className="rounded-2xl bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-md hover:bg-indigo-700 transition"
+                  className="rounded-2xl bg-[#F97316] px-8 py-3 text-sm font-bold text-[#1F2937] shadow-md hover:bg-[#EA580C] transition"
                 >
                   Apply for this Position
                 </button>
@@ -407,7 +407,7 @@ export default function JobDetailPage() {
                 </div>
                 {reviewsData.totalReviews > 0 && (
                   <div className="flex items-center gap-2">
-                    <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
+                    <Star className="h-5 w-5 fill-amber-400 text-[#B45309]" />
                     <span className="text-xl font-extrabold" style={{ color: "var(--color-text)" }}>{reviewsData.averageRating}</span>
                     <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>({reviewsData.totalReviews} reviews)</span>
                   </div>
@@ -428,7 +428,7 @@ export default function JobDetailPage() {
                           onClick={() => setNewRating(star)}
                           className="p-1"
                         >
-                          <Star className={`h-5 w-5 ${star <= newRating ? "fill-amber-400 text-amber-400" : "text-gray-300 dark:text-gray-600"}`} />
+                          <Star className={`h-5 w-5 ${star <= newRating ? "fill-amber-400 text-[#B45309]" : "text-[#334155]"}`} />
                         </button>
                       ))}
                     </div>
@@ -453,7 +453,7 @@ export default function JobDetailPage() {
                   <button
                     type="submit"
                     disabled={submittingReview}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
+                    className="px-4 py-2 rounded-xl bg-[#F97316] text-[#1F2937] text-xs font-semibold hover:bg-[#EA580C] transition disabled:opacity-50"
                   >
                     {submittingReview ? "Submitting..." : "Submit Review"}
                   </button>
@@ -471,7 +471,7 @@ export default function JobDetailPage() {
                         <div className="flex items-center gap-2">
                           <div className="flex">
                             {[1, 2, 3, 4, 5].map((st) => (
-                              <Star key={st} className={`h-3.5 w-3.5 ${st <= r.rating ? "fill-amber-400 text-amber-400" : "text-gray-300"}`} />
+                              <Star key={st} className={`h-3.5 w-3.5 ${st <= r.rating ? "fill-amber-400 text-[#B45309]" : "text-[#334155]"}`} />
                             ))}
                           </div>
                           {r.title && <span className="text-xs font-bold" style={{ color: "var(--color-text)" }}>{r.title}</span>}
@@ -497,7 +497,7 @@ export default function JobDetailPage() {
                   {company.logoUrl ? (
                     <Image src={company.logoUrl} alt={company.name} width={48} height={48} className="object-cover h-full w-full" unoptimized />
                   ) : (
-                    <Building className="h-6 w-6 text-indigo-600" />
+                    <Building className="h-6 w-6 text-[#C2410C]" />
                   )}
                 </div>
                 <div>
@@ -508,13 +508,13 @@ export default function JobDetailPage() {
 
               {company.companySize && (
                 <div className="flex items-center gap-2 text-xs" style={{ color: "var(--color-text-muted)" }}>
-                  <Users className="h-4 w-4 text-indigo-500" />
+                  <Users className="h-4 w-4 text-[#C2410C]" />
                   Company Size: {company.companySize} employees
                 </div>
               )}
 
               {company.websiteUrl && (
-                <div className="flex items-center gap-2 text-xs text-blue-600 dark:text-blue-400">
+                <div className="flex items-center gap-2 text-xs text-[#1D4ED8]">
                   <Globe className="h-4 w-4 shrink-0" />
                   <a href={company.websiteUrl} target="_blank" rel="noreferrer" className="truncate hover:underline">
                     {company.websiteUrl}
@@ -565,7 +565,7 @@ export default function JobDetailPage() {
                         checked={resumeType === "UPLOADED"}
                         onChange={() => setResumeType("UPLOADED")}
                       />
-                      <FileText className="h-4 w-4 text-indigo-600" />
+                      <FileText className="h-4 w-4 text-[#C2410C]" />
                       Uploaded Resume ({candidateProfile.resumeOriginalName || "PDF Document"})
                     </label>
                     <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer" style={{ color: "var(--color-text)" }}>
@@ -576,12 +576,12 @@ export default function JobDetailPage() {
                         checked={resumeType === "GENERATED"}
                         onChange={() => setResumeType("GENERATED")}
                       />
-                      <FileText className="h-4 w-4 text-emerald-600" />
+                      <FileText className="h-4 w-4 text-[#047857]" />
                       Generated SkillFlow Resume (from Candidate Profile)
                     </label>
                   </div>
                 ) : (
-                  <div className="text-xs text-amber-600 dark:text-amber-400 font-medium">
+                  <div className="text-xs text-[#B45309] font-medium">
                     No uploaded resume found. Your verified SkillFlow Profile will be submitted automatically.
                   </div>
                 )}
@@ -613,7 +613,7 @@ export default function JobDetailPage() {
                 <button
                   type="submit"
                   disabled={applying}
-                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-6 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition disabled:opacity-50"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-6 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
                   {applying ? "Submitting..." : "Submit Application"}

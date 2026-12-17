@@ -214,7 +214,7 @@ function ResumeCenterContent() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
       </div>
     );
   }
@@ -226,7 +226,7 @@ function ResumeCenterContent() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-              <FileText className="h-7 w-7 text-indigo-500" /> Resume Center &amp; ATS Optimizer
+              <FileText className="h-7 w-7 text-[#C2410C]" /> Resume Center &amp; ATS Optimizer
             </h1>
             <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>
               Build an ATS-friendly resume directly from your profile data and analyze your keyword readiness score
@@ -237,7 +237,7 @@ function ResumeCenterContent() {
             <button
               onClick={() => setActiveTab("BUILDER")}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition ${
-                activeTab === "BUILDER" ? "bg-indigo-600 text-white shadow-sm" : ""
+                activeTab === "BUILDER" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : ""
               }`}
               style={activeTab !== "BUILDER" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -246,7 +246,7 @@ function ResumeCenterContent() {
             <button
               onClick={() => setActiveTab("MANAGE")}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
-                activeTab === "MANAGE" ? "bg-indigo-600 text-white shadow-sm" : ""
+                activeTab === "MANAGE" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : ""
               }`}
               style={activeTab !== "MANAGE" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -262,18 +262,18 @@ function ResumeCenterContent() {
             <div className="rounded-3xl border p-6 sm:p-8 shadow-sm space-y-6 print:hidden" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400 flex items-center gap-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#C2410C] flex items-center gap-1">
                     <Zap className="h-3.5 w-3.5" /> Real-time ATS Compatibility Engine
                   </span>
                   <h2 className="text-xl font-bold mt-1" style={{ color: "var(--color-text)" }}>
-                    ATS Resume Score: <span className={atsAnalysis.score >= 80 ? "text-emerald-400" : atsAnalysis.score >= 50 ? "text-amber-400" : "text-red-400"}>{atsAnalysis.score}%</span>
+                    ATS Resume Score: <span className={atsAnalysis.score >= 80 ? "text-[#047857]" : atsAnalysis.score >= 50 ? "text-[#B45309]" : "text-[#B91C1C]"}>{atsAnalysis.score}%</span>
                   </h2>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={handlePrintPdf}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 shadow-md transition"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#F97316] text-[#1F2937] text-xs font-bold hover:bg-[#EA580C] shadow-md transition"
                   >
                     <Printer className="h-4 w-4" /> Download / Print PDF
                   </button>
@@ -281,7 +281,7 @@ function ResumeCenterContent() {
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full bg-slate-800 rounded-full h-3.5 overflow-hidden p-0.5 border border-slate-700">
+              <div className="w-full bg-[#F3F0EB] rounded-full h-3.5 overflow-hidden p-0.5 border border-[#D6D3D1]">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     atsAnalysis.score >= 80 ? "bg-emerald-500" : atsAnalysis.score >= 50 ? "bg-amber-500" : "bg-red-500"
@@ -294,19 +294,19 @@ function ResumeCenterContent() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 {/* Checks */}
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase text-slate-400">Profile Completeness Breakdown</h4>
+                  <h4 className="text-xs font-bold uppercase text-[#57534E]">Profile Completeness Breakdown</h4>
                   <div className="space-y-2">
                     {atsAnalysis.checks.map((chk, idx) => (
-                      <div key={idx} className="flex items-center justify-between text-xs rounded-xl p-2.5 border border-slate-800 bg-slate-900/50">
-                        <span className="flex items-center gap-2 text-slate-300">
+                      <div key={idx} className="flex items-center justify-between text-xs rounded-xl p-2.5 border border-[#E7E5E4] bg-[#FFFFFF]/50">
+                        <span className="flex items-center gap-2 text-[#334155]">
                           {chk.passed ? (
-                            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-[#047857] shrink-0" />
                           ) : (
-                            <AlertCircle className="h-4 w-4 text-amber-400 shrink-0" />
+                            <AlertCircle className="h-4 w-4 text-[#B45309] shrink-0" />
                           )}
                           {chk.label}
                         </span>
-                        <span className={`font-bold ${chk.passed ? "text-emerald-400" : "text-slate-500"}`}>
+                        <span className={`font-bold ${chk.passed ? "text-[#047857]" : "text-[#57534E]"}`}>
                           {chk.passed ? `+${chk.pts} pts` : "0 pts"}
                         </span>
                       </div>
@@ -316,17 +316,17 @@ function ResumeCenterContent() {
 
                 {/* Suggestions */}
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase text-slate-400">Actionable ATS Suggestions</h4>
+                  <h4 className="text-xs font-bold uppercase text-[#57534E]">Actionable ATS Suggestions</h4>
                   {atsAnalysis.suggestions.length === 0 ? (
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-300 space-y-1">
+                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-[#047857] space-y-1">
                       <p className="font-bold flex items-center gap-1"><Check className="h-4 w-4" /> Outstanding ATS Optimization!</p>
-                      <p className="text-[11px] text-emerald-400/80">Your profile contains all core sections and keyword structures required by recruiter screening algorithms.</p>
+                      <p className="text-[11px] text-[#047857]">Your profile contains all core sections and keyword structures required by recruiter screening algorithms.</p>
                     </div>
                   ) : (
                     <div className="space-y-2">
                       {atsAnalysis.suggestions.map((sug, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs rounded-xl p-2.5 border border-amber-500/20 bg-amber-500/5 text-amber-300">
-                          <TrendingUp className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+                        <div key={idx} className="flex items-start gap-2 text-xs rounded-xl p-2.5 border border-amber-500/20 bg-amber-500/5 text-[#B45309]">
+                          <TrendingUp className="h-4 w-4 shrink-0 text-[#B45309] mt-0.5" />
                           <span>{sug}</span>
                         </div>
                       ))}
@@ -383,12 +383,12 @@ function ResumeCenterContent() {
                       <div key={idx} className="space-y-0.5">
                         <div className="flex justify-between items-baseline">
                           <h4 className="text-xs font-bold text-slate-900">{exp.designation || exp.title} — <span className="font-normal italic">{exp.companyName || exp.company}</span></h4>
-                          <span className="text-[10px] text-slate-500 font-mono">
+                          <span className="text-[10px] text-[#57534E] font-mono">
                             {exp.startDate ? new Date(exp.startDate).toLocaleDateString() : ""} - {exp.endDate ? new Date(exp.endDate).toLocaleDateString() : "Present"}
                           </span>
                         </div>
                         {exp.description && <p className="text-xs text-slate-600 leading-relaxed">{exp.description}</p>}
-                        {exp.technologies && <p className="text-[11px] text-slate-500">Technologies: {exp.technologies}</p>}
+                        {exp.technologies && <p className="text-[11px] text-[#57534E]">Technologies: {exp.technologies}</p>}
                       </div>
                     ))}
                   </div>
@@ -404,10 +404,10 @@ function ResumeCenterContent() {
                       <div key={idx} className="space-y-0.5">
                         <div className="flex justify-between items-baseline">
                           <h4 className="text-xs font-bold text-slate-900">{proj.name}</h4>
-                          {proj.liveUrl && <a href={proj.liveUrl} target="_blank" rel="noreferrer" className="text-[10px] text-indigo-600 hover:underline">{proj.liveUrl}</a>}
+                          {proj.liveUrl && <a href={proj.liveUrl} target="_blank" rel="noreferrer" className="text-[10px] text-[#C2410C] hover:underline">{proj.liveUrl}</a>}
                         </div>
                         {proj.description && <p className="text-xs text-slate-600 leading-relaxed">{proj.description}</p>}
-                        {proj.technologies && <p className="text-[11px] text-slate-500">Tech Stack: {proj.technologies}</p>}
+                        {proj.technologies && <p className="text-[11px] text-[#57534E]">Tech Stack: {proj.technologies}</p>}
                       </div>
                     ))}
                   </div>
@@ -425,7 +425,7 @@ function ResumeCenterContent() {
                           <span className="font-bold text-slate-900">{edu.degree} in {edu.fieldOfStudy || "Computer Science"}</span>
                           <span className="text-slate-600"> — {edu.institution}</span>
                         </div>
-                        <span className="text-[10px] text-slate-500 font-mono">{edu.startYear} - {edu.endYear || "Present"}</span>
+                        <span className="text-[10px] text-[#57534E] font-mono">{edu.startYear} - {edu.endYear || "Present"}</span>
                       </div>
                     ))}
                   </div>
@@ -440,7 +440,7 @@ function ResumeCenterContent() {
           <div className="space-y-6 print:hidden">
             <div className="rounded-3xl border p-8 shadow-sm space-y-6" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
               <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                <FileText className="h-5 w-5 text-indigo-600" /> Uploaded Custom Resume PDF
+                <FileText className="h-5 w-5 text-[#C2410C]" /> Uploaded Custom Resume PDF
               </h2>
 
               <input
@@ -454,14 +454,14 @@ function ResumeCenterContent() {
               {profile?.resumeUrl ? (
                 <div className="p-6 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
                   <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-xl bg-indigo-600/10 text-indigo-600 flex items-center justify-center font-bold shrink-0">
+                    <div className="h-12 w-12 rounded-xl bg-[#FFF7ED] text-[#C2410C] flex items-center justify-center font-bold shrink-0">
                       <FileText className="h-6 w-6" />
                     </div>
                     <div>
                       <h4 className="text-sm font-bold" style={{ color: "var(--color-text)" }}>
                         {profile.resumeOriginalName || "Uploaded Resume File"}
                       </h4>
-                      <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 mt-0.5">
+                      <p className="text-xs text-[#047857] font-semibold flex items-center gap-1 mt-0.5">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Active &amp; Attached to Job Applications
                       </p>
                     </div>
@@ -480,13 +480,13 @@ function ResumeCenterContent() {
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploading}
-                      className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition"
+                      className="px-4 py-2 rounded-xl bg-[#F97316] text-[#1F2937] text-xs font-semibold hover:bg-[#EA580C] transition"
                     >
                       {uploading ? "Uploading..." : "Replace"}
                     </button>
                     <button
                       onClick={handleDelete}
-                      className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl transition"
+                      className="p-2 text-[#B91C1C] hover:bg-red-50 rounded-xl transition"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -495,10 +495,10 @@ function ResumeCenterContent() {
               ) : (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-10 rounded-2xl border-2 border-dashed text-center cursor-pointer hover:border-indigo-500 transition space-y-3"
+                  className="p-10 rounded-2xl border-2 border-dashed text-center cursor-pointer hover:border-[#F97316] transition space-y-3"
                   style={{ borderColor: "var(--color-border)" }}
                 >
-                  <Upload className="h-10 w-10 mx-auto text-indigo-500" />
+                  <Upload className="h-10 w-10 mx-auto text-[#C2410C]" />
                   <div>
                     <h4 className="text-sm font-bold" style={{ color: "var(--color-text)" }}>Upload custom resume PDF</h4>
                     <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>Supports PDF, DOC, DOCX files up to 5MB</p>
@@ -506,7 +506,7 @@ function ResumeCenterContent() {
                   <button
                     type="button"
                     disabled={uploading}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm hover:bg-indigo-700 transition"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#F97316] text-[#1F2937] text-xs font-semibold shadow-sm hover:bg-[#EA580C] transition"
                   >
                     {uploading ? "Uploading File..." : "Select File"}
                   </button>

@@ -133,7 +133,7 @@ function AdminUsersContent() {
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Admin Console
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-              <Users className="h-7 w-7 text-indigo-500" /> User &amp; Admin Accounts
+              <Users className="h-7 w-7 text-[#C2410C]" /> User &amp; Admin Accounts
             </h1>
             <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>Manage candidates, employers, and administrator accounts with full superadmin powers</p>
           </div>
@@ -141,7 +141,7 @@ function AdminUsersContent() {
           <button
             type="button"
             onClick={() => setShowAddAdminModal(true)}
-            className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 transition shadow-md"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#F97316] px-4 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-md"
           >
             <UserPlus className="h-4 w-4" /> Create New Admin
           </button>
@@ -150,20 +150,20 @@ function AdminUsersContent() {
         {/* Filters */}
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[240px]">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-500" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search by name or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-2xl border pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-2xl border pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)", color: "var(--color-text)" }}
             />
           </div>
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="rounded-2xl border px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-2xl border px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
             style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)", color: "var(--color-text)" }}
           >
             <option value="">All Roles</option>
@@ -175,7 +175,7 @@ function AdminUsersContent() {
           {selectedIds.length > 0 && (
             <button
               onClick={handleBulkDelete}
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-red-600/10 border border-red-500/30 px-3.5 py-2 text-xs font-bold text-red-500 hover:bg-red-600 hover:text-white transition"
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-red-600/10 border border-red-500/30 px-3.5 py-2 text-xs font-bold text-[#B91C1C] hover:bg-red-600 hover:text-white transition"
             >
               <Trash2 className="h-3.5 w-3.5" /> Delete Selected ({selectedIds.length})
             </button>
@@ -185,20 +185,20 @@ function AdminUsersContent() {
         {/* Users Table */}
         <div className="overflow-hidden rounded-3xl border shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
           {loading ? (
-            <div className="p-12 text-center text-xs text-slate-400">Loading accounts...</div>
+            <div className="p-12 text-center text-xs text-[#57534E]">Loading accounts...</div>
           ) : users.length === 0 ? (
-            <div className="p-12 text-center text-xs text-slate-400">No user accounts found matching your search.</div>
+            <div className="p-12 text-center text-xs text-[#57534E]">No user accounts found matching your search.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b uppercase text-[10px] tracking-wider text-slate-400" style={{ borderColor: "var(--color-border)" }}>
+                  <tr className="border-b uppercase text-[10px] tracking-wider text-[#57534E]" style={{ borderColor: "var(--color-border)" }}>
                     <th className="p-4 w-10">
                       <input
                         type="checkbox"
                         checked={selectedIds.length === users.length && users.length > 0}
                         onChange={handleSelectAll}
-                        className="rounded border-slate-700"
+                        className="rounded border-[#D6D3D1]"
                       />
                     </th>
                     <th className="p-4 font-bold">User Name &amp; Email</th>
@@ -211,34 +211,34 @@ function AdminUsersContent() {
                   {users.map((u) => {
                     const isAdmin = u.role === "ADMIN";
                     return (
-                      <tr key={u.id} className="hover:bg-slate-800/30 transition">
+                      <tr key={u.id} className="hover:bg-[#FAF9F7] transition">
                         <td className="p-4">
                           <input
                             type="checkbox"
                             checked={selectedIds.includes(u.id)}
                             onChange={() => handleToggleSelect(u.id)}
-                            className="rounded border-slate-700"
+                            className="rounded border-[#D6D3D1]"
                           />
                         </td>
                         <td className="p-4">
-                          <div className="font-bold text-slate-200">{u.fullName}</div>
-                          <div className="text-[11px] text-slate-400">{u.email}</div>
+                          <div className="font-bold text-[#1F2937]">{u.fullName}</div>
+                          <div className="text-[11px] text-[#57534E]">{u.email}</div>
                         </td>
                         <td className="p-4">
                           <span
                             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
                               isAdmin
-                                ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/40"
+                                ? "bg-[#FFEDD5] text-[#C2410C] border border-[#FDBA74]"
                                 : u.role === "EMPLOYER"
                                 ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
-                                : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                                : "bg-emerald-500/20 text-[#047857] border border-emerald-500/40"
                             }`}
                           >
                             {isAdmin && <ShieldCheck className="h-3 w-3" />}
                             {u.role}
                           </span>
                         </td>
-                        <td className="p-4 text-slate-400">
+                        <td className="p-4 text-[#57534E]">
                           {new Date(u.createdAt).toLocaleDateString()}
                         </td>
                         <td className="p-4 text-right space-x-2">
@@ -248,7 +248,7 @@ function AdminUsersContent() {
                               setEditingUser(u);
                               setEditRole(u.role);
                             }}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-slate-800 transition"
+                            className="p-1.5 rounded-lg text-[#57534E] hover:text-[#C2410C] hover:bg-[#F3F0EB] transition"
                             title="Edit User Role"
                           >
                             <Edit className="h-4 w-4" />
@@ -256,7 +256,7 @@ function AdminUsersContent() {
                           <button
                             type="button"
                             onClick={() => handleDelete(u.id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition"
+                            className="p-1.5 rounded-lg text-[#57534E] hover:text-[#B91C1C] hover:bg-[#F3F0EB] transition"
                             title="Delete Account"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -275,49 +275,49 @@ function AdminUsersContent() {
       {/* Add Admin Modal */}
       {showAddAdminModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-3xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-indigo-500" /> Create Administrator
+              <h2 className="text-lg font-extrabold text-[#1F2937] flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-[#C2410C]" /> Create Administrator
               </h2>
-              <button onClick={() => setShowAddAdminModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowAddAdminModal(false)} className="text-[#57534E] hover:text-[#1F2937]">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateAdminSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">Admin Full Name</label>
+                <label className="block text-[#57534E] font-semibold mb-1">Admin Full Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Vikram Malhotra"
                   value={adminForm.fullName}
                   onChange={(e) => setAdminForm({ ...adminForm, fullName: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#F3F0EB] px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">Official Email Address</label>
+                <label className="block text-[#57534E] font-semibold mb-1">Official Email Address</label>
                 <input
                   type="email"
                   required
                   placeholder="e.g. admin2@skillflow.com"
                   value={adminForm.email}
                   onChange={(e) => setAdminForm({ ...adminForm, email: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#F3F0EB] px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">Initial Password</label>
+                <label className="block text-[#57534E] font-semibold mb-1">Initial Password</label>
                 <input
                   type="text"
                   required
                   value={adminForm.password}
                   onChange={(e) => setAdminForm({ ...adminForm, password: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#F3F0EB] px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
 
@@ -325,14 +325,14 @@ function AdminUsersContent() {
                 <button
                   type="button"
                   onClick={() => setShowAddAdminModal(false)}
-                  className="rounded-xl border border-slate-700 px-4 py-2 font-bold text-slate-300 hover:bg-slate-800"
+                  className="rounded-xl border border-[#D6D3D1] px-4 py-2 font-bold text-[#334155] hover:bg-[#F3F0EB]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAdmin}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500 shadow-md"
+                  className="rounded-xl bg-[#F97316] px-5 py-2 font-bold text-[#1F2937] hover:bg-[#EA580C] shadow-md"
                 >
                   {submittingAdmin ? "Creating..." : "Create Admin Account"}
                 </button>
@@ -345,21 +345,21 @@ function AdminUsersContent() {
       {/* Edit Role Modal */}
       {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-sm rounded-3xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-white">Edit Role: {editingUser.fullName}</h2>
-              <button onClick={() => setEditingUser(null)} className="text-slate-400 hover:text-white">
+              <h2 className="text-base font-extrabold text-[#1F2937]">Edit Role: {editingUser.fullName}</h2>
+              <button onClick={() => setEditingUser(null)} className="text-[#57534E] hover:text-[#1F2937]">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleEditRoleSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">Select Role</label>
+                <label className="block text-[#57534E] font-semibold mb-1">Select Role</label>
                 <select
                   value={editRole}
                   onChange={(e) => setEditRole(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#F3F0EB] px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 >
                   <option value="ADMIN">ADMIN (Full Superadmin Powers)</option>
                   <option value="EMPLOYER">EMPLOYER</option>
@@ -371,13 +371,13 @@ function AdminUsersContent() {
                 <button
                   type="button"
                   onClick={() => setEditingUser(null)}
-                  className="rounded-xl border border-slate-700 px-4 py-2 font-bold text-slate-300 hover:bg-slate-800"
+                  className="rounded-xl border border-[#D6D3D1] px-4 py-2 font-bold text-[#334155] hover:bg-[#F3F0EB]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500 shadow-md"
+                  className="rounded-xl bg-[#F97316] px-5 py-2 font-bold text-[#1F2937] hover:bg-[#EA580C] shadow-md"
                 >
                   Save Changes
                 </button>

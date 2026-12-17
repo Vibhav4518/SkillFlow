@@ -168,7 +168,7 @@ function JobsExploreContent() {
 
           <button
             type="submit"
-            className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition shadow-sm"
+            className="rounded-xl bg-[#F97316] px-6 py-2.5 text-sm font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-sm"
           >
             Filter
           </button>
@@ -178,19 +178,19 @@ function JobsExploreContent() {
         {loading ? (
           <div className="flex min-h-[400px] items-center justify-center">
             <div className="flex flex-col items-center gap-3">
-              <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-indigo-600 border-t-transparent" />
+              <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#F97316] border-t-transparent" />
               <p className="text-sm font-medium" style={{ color: "var(--color-text-muted)" }}>Searching active opportunities...</p>
             </div>
           </div>
         ) : fetchError ? (
-          <div className="rounded-2xl border border-red-200 dark:border-red-900/50 p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)" }}>
-            <Briefcase className="h-12 w-12 mx-auto mb-3 text-red-500" />
+          <div className="rounded-2xl border border-red-200 p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)" }}>
+            <Briefcase className="h-12 w-12 mx-auto mb-3 text-[#B91C1C]" />
             <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>Unable to load job listings</h3>
             <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>{fetchError}</p>
             <button
               type="button"
               onClick={fetchJobs}
-              className="mt-4 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition"
+              className="mt-4 rounded-xl bg-[#F97316] px-5 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
             >
               Retry
             </button>
@@ -209,18 +209,18 @@ function JobsExploreContent() {
               return (
                 <div
                   key={job.id}
-                  className="flex flex-col justify-between rounded-2xl border p-6 shadow-sm hover:shadow-md hover:border-indigo-200 transition"
+                  className="flex flex-col justify-between rounded-2xl border p-6 shadow-sm hover:shadow-md hover:border-[#FDBA74] transition"
                   style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="rounded-full bg-indigo-50 dark:bg-indigo-900/30 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                      <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-xs font-semibold text-[#C2410C]">
                         {job.workType || "Full-time"}
                       </span>
                       
                       <div className="flex items-center gap-2">
                         {job.salaryMin && (
-                          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                          <span className="text-xs font-bold text-[#047857]">
                             ₹{(job.salaryMin / 100000).toFixed(1)}L - ₹{(job.salaryMax / 100000).toFixed(1)}L
                           </span>
                         )}
@@ -260,7 +260,7 @@ function JobsExploreContent() {
                     </span>
                     <Link
                       href={`/jobs/${job.id}`}
-                      className="rounded-xl px-4 py-2 font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition"
+                      className="rounded-xl px-4 py-2 font-bold text-[#1F2937] bg-[#F97316] hover:bg-[#EA580C] transition"
                     >
                       View & Apply
                     </Link>
@@ -289,8 +289,8 @@ function JobsExploreContent() {
                 onClick={() => setFilters({ ...filters, page: pageNum })}
                 className={`h-9 min-w-9 px-3 rounded-2xl text-xs font-bold transition ${
                   (filters.page || 1) === pageNum
-                    ? "bg-indigo-600 text-white shadow-md"
-                    : "border hover:bg-indigo-600 hover:text-white"
+                    ? "bg-[#F97316] text-[#1F2937] shadow-md"
+                    : "border hover:bg-[#F97316] hover:text-[#1F2937]"
                 }`}
                 style={{
                   backgroundColor: (filters.page || 1) === pageNum ? undefined : "var(--color-bg-card)",
@@ -322,7 +322,7 @@ export default function JobsExplorePage() {
     <Suspense
       fallback={
         <div className="flex min-h-[60vh] items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
         </div>
       }
     >

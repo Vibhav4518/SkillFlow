@@ -17,13 +17,13 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  SELECTED: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800",
-  REJECTED: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800",
-  INTERVIEW: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800",
-  SHORTLISTED: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800",
-  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800",
-  APPLIED: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",
-  WITHDRAWN: "bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700",
+  SELECTED: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  REJECTED: "bg-red-50 text-red-700 border-red-200",
+  INTERVIEW: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
+  SHORTLISTED: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
+  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200",
+  APPLIED: "bg-blue-50 text-blue-700 border-blue-200",
+  WITHDRAWN: "bg-gray-100 text-[#334155] border-gray-200",
 };
 
 function EmployerApplicationsContent() {
@@ -250,7 +250,7 @@ function EmployerApplicationsContent() {
           <button
             onClick={() => setStatusFilter("ALL")}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
-              statusFilter === "ALL" ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+              statusFilter === "ALL" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
             }`}
             style={statusFilter !== "ALL" ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
           >
@@ -266,12 +266,12 @@ function EmployerApplicationsContent() {
                 key={key}
                 onClick={() => setStatusFilter(key)}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
-                  isActive ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+                  isActive ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
                 }`}
                 style={!isActive ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
               >
                 <span>{label}</span>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400"}`}>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-[#FFF7ED] text-[#C2410C]"}`}>
                   {count}
                 </span>
               </button>
@@ -282,7 +282,7 @@ function EmployerApplicationsContent() {
         {/* Search & Multi-Select Toolbar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search by candidate name, skill, position, or location..."
@@ -300,7 +300,7 @@ function EmployerApplicationsContent() {
                   type="checkbox"
                   checked={selectedIds.length === filteredApplications.length && filteredApplications.length > 0}
                   onChange={handleSelectAll}
-                  className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                 />
                 <span>Select All ({selectedIds.length} / {filteredApplications.length})</span>
               </label>
@@ -343,7 +343,7 @@ function EmployerApplicationsContent() {
           </div>
         ) : filteredApplications.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <Users className="h-10 w-10 mx-auto mb-3 text-slate-400" />
+            <Users className="h-10 w-10 mx-auto mb-3 text-[#57534E]" />
             <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>
               {searchQuery || statusFilter !== "ALL" ? "No applications match your filter criteria" : "No applications found"}
             </h3>
@@ -362,7 +362,7 @@ function EmployerApplicationsContent() {
                 <div
                   key={app.id}
                   className={`rounded-3xl border p-6 sm:p-7 shadow-sm flex flex-col lg:flex-row lg:items-start justify-between gap-6 transition ${
-                    isSelected ? "border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20" : ""
+                    isSelected ? "border-[#F97316] bg-[#FFF7ED]" : ""
                   }`}
                   style={{ backgroundColor: isSelected ? undefined : "var(--color-bg-card)", borderColor: isSelected ? undefined : "var(--color-border)" }}
                 >
@@ -371,11 +371,11 @@ function EmployerApplicationsContent() {
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => handleToggleSelect(app.id)}
-                      className="mt-3 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="mt-3 h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                     />
 
                     {/* Candidate Avatar */}
-                    <div className="h-12 w-12 rounded-full overflow-hidden shrink-0 border border-slate-700 bg-slate-800 flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-full overflow-hidden shrink-0 border border-[#D6D3D1] bg-[#F3F0EB] flex items-center justify-center">
                       {app.candidate?.profilePhotoUrl ? (
                         <img
                           src={app.candidate.profilePhotoUrl}
@@ -384,7 +384,7 @@ function EmployerApplicationsContent() {
                           onError={(e) => { (e.target as any).onerror = null; (e.target as any).src = '/images/profileIcon.png'; }}
                         />
                       ) : (
-                        <User className="h-6 w-6 text-slate-400" />
+                        <User className="h-6 w-6 text-[#57534E]" />
                       )}
                     </div>
 
@@ -397,7 +397,7 @@ function EmployerApplicationsContent() {
                           Applied {new Date(app.appliedAt || app.appliedDate || Date.now()).toLocaleDateString()}
                         </span>
                         {app.job?.title && (
-                          <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+                          <span className="text-xs font-semibold text-[#C2410C] bg-[#FFF7ED] px-2.5 py-0.5 rounded-full border border-[#FDBA74]">
                             Job: {app.job.title}
                           </span>
                         )}
@@ -421,7 +421,7 @@ function EmployerApplicationsContent() {
                             href={app.resumeUrl || app.resume || app.candidate?.resumeUrl || app.candidate?.resume?.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition shadow-sm"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg bg-[#F97316] text-[#1F2937] hover:bg-[#EA580C] transition shadow-sm"
                           >
                             <FileText className="h-3.5 w-3.5" /> View Resume
                           </a>
@@ -468,7 +468,7 @@ function EmployerApplicationsContent() {
 
                     <button
                       onClick={() => handleDeleteApp(app.id, candName)}
-                      className="p-2 text-slate-400 hover:text-red-500 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 transition mt-5"
+                      className="p-2 text-[#57534E] hover:text-[#B91C1C] rounded-xl hover:bg-red-50 transition mt-5"
                       title="Delete application"
                     >
                       <Trash2 className="h-4 w-4" />

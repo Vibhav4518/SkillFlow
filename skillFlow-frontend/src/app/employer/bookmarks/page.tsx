@@ -83,7 +83,7 @@ function EmployerBookmarksContent() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
       </div>
     );
   }
@@ -96,12 +96,12 @@ function EmployerBookmarksContent() {
         <div className="rounded-3xl border p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-full px-3 py-1 text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+              <span className="rounded-full px-3 py-1 text-xs font-bold bg-[#FFF7ED] text-[#C2410C]">
                 Employer Hub
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-              <Bookmark className="h-7 w-7 text-indigo-600" /> Bookmarked Applications ({bookmarks.length})
+              <Bookmark className="h-7 w-7 text-[#C2410C]" /> Bookmarked Applications ({bookmarks.length})
             </h1>
             <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>
               Shortlisted &amp; saved candidate application profiles for active positions.
@@ -110,7 +110,7 @@ function EmployerBookmarksContent() {
 
           <Link
             href="/employer/applications"
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition shadow-sm"
+            className="flex items-center gap-2 rounded-xl bg-[#F97316] px-5 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-sm"
           >
             All Applications <ArrowRight className="h-4 w-4" />
           </Link>
@@ -124,7 +124,7 @@ function EmployerBookmarksContent() {
                 type="checkbox"
                 checked={selectedIds.length === bookmarks.length && bookmarks.length > 0}
                 onChange={handleSelectAll}
-                className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
               />
               <span>Select All ({selectedIds.length} / {bookmarks.length} selected)</span>
             </label>
@@ -143,14 +143,14 @@ function EmployerBookmarksContent() {
         {/* Bookmarks List */}
         {bookmarks.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <Bookmark className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+            <Bookmark className="h-12 w-12 mx-auto mb-4 text-[#57534E]" />
             <h3 className="font-bold text-base" style={{ color: "var(--color-text)" }}>No bookmarked applications yet</h3>
             <p className="text-xs mt-1 mb-6" style={{ color: "var(--color-text-muted)" }}>
               Click the bookmark icon on any candidate application to save it here for evaluation.
             </p>
             <Link
               href="/employer/applications"
-              className="rounded-xl bg-indigo-600 px-6 py-3 text-xs font-semibold text-white hover:bg-indigo-700 transition inline-flex items-center gap-2"
+              className="rounded-xl bg-[#F97316] px-6 py-3 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition inline-flex items-center gap-2"
             >
               View Application Pipeline
             </Link>
@@ -169,7 +169,7 @@ function EmployerBookmarksContent() {
                 <div
                   key={b.id}
                   className={`rounded-3xl border p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition space-y-4 ${
-                    isSelected ? "border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20" : ""
+                    isSelected ? "border-[#F97316] bg-[#FFF7ED]" : ""
                   }`}
                   style={{ backgroundColor: isSelected ? undefined : "var(--color-bg-card)", borderColor: isSelected ? undefined : "var(--color-border)" }}
                 >
@@ -180,14 +180,14 @@ function EmployerBookmarksContent() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleToggleSelect(b.id)}
-                          className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                         />
-                        <div className="h-12 w-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-lg">
+                        <div className="h-12 w-12 rounded-2xl bg-[#F97316] flex items-center justify-center text-[#1F2937] font-extrabold text-lg">
                           {(candName || "C")[0]}
                         </div>
                         <div>
                           <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>{candName}</h3>
-                          <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                          <p className="text-xs font-semibold text-[#C2410C]">
                             {cand.headline || "Candidate"}
                           </p>
                         </div>
@@ -196,7 +196,7 @@ function EmployerBookmarksContent() {
                       <div className="flex items-center gap-2">
                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase ${
                           app.status === "SELECTED" ? "bg-emerald-100 text-emerald-800" :
-                          app.status === "SHORTLISTED" ? "bg-indigo-100 text-indigo-800" :
+                          app.status === "SHORTLISTED" ? "bg-[#FFEDD5] text-[#9A3412]" :
                           app.status === "INTERVIEW" ? "bg-purple-100 text-purple-800" :
                           app.status === "REJECTED" ? "bg-red-100 text-red-800" :
                           "bg-blue-100 text-blue-800"
@@ -205,7 +205,7 @@ function EmployerBookmarksContent() {
                         </span>
                         <button
                           onClick={() => handleRemoveBookmark(b.id, candName)}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
+                          className="p-1.5 rounded-lg text-[#57534E] hover:text-[#B91C1C] hover:bg-red-50 transition"
                           title="Remove bookmark"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -214,19 +214,19 @@ function EmployerBookmarksContent() {
                     </div>
 
                     <div className="p-3.5 rounded-2xl border space-y-1 text-xs" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
-                      <p className="font-bold text-gray-500 text-[10px] uppercase">Applied Position</p>
+                      <p className="font-bold text-[#57534E] text-[10px] uppercase">Applied Position</p>
                       <p className="font-bold text-sm" style={{ color: "var(--color-text)" }}>{job.title || "Job Opening"}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 text-xs" style={{ color: "var(--color-text-muted)" }}>
                       {candUser.email && (
                         <span className="flex items-center gap-1">
-                          <Mail className="h-3.5 w-3.5 text-indigo-500" /> {candUser.email}
+                          <Mail className="h-3.5 w-3.5 text-[#C2410C]" /> {candUser.email}
                         </span>
                       )}
                       {cand.phone && (
                         <span className="flex items-center gap-1">
-                          <Phone className="h-3.5 w-3.5 text-emerald-500" /> {cand.phone}
+                          <Phone className="h-3.5 w-3.5 text-[#047857]" /> {cand.phone}
                         </span>
                       )}
                     </div>
@@ -239,7 +239,7 @@ function EmployerBookmarksContent() {
 
                     <Link
                       href="/employer/applications"
-                      className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition"
+                      className="flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
                     >
                       <Eye className="h-3.5 w-3.5" /> View Applications Pipeline
                     </Link>

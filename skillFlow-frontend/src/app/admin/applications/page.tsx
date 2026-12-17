@@ -15,13 +15,13 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  SELECTED: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800",
-  REJECTED: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800",
-  INTERVIEW: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800",
-  SHORTLISTED: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800",
-  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800",
-  APPLIED: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",
-  WITHDRAWN: "bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700",
+  SELECTED: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  REJECTED: "bg-red-50 text-red-700 border-red-200",
+  INTERVIEW: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
+  SHORTLISTED: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
+  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200",
+  APPLIED: "bg-blue-50 text-blue-700 border-blue-200",
+  WITHDRAWN: "bg-gray-100 text-[#334155] border-gray-200",
 };
 
 function AdminApplicationsContent() {
@@ -179,7 +179,7 @@ function AdminApplicationsContent() {
           <button
             onClick={() => setStatusFilter("ALL")}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
-              statusFilter === "ALL" ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+              statusFilter === "ALL" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
             }`}
             style={statusFilter !== "ALL" ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
           >
@@ -195,12 +195,12 @@ function AdminApplicationsContent() {
                 key={key}
                 onClick={() => setStatusFilter(key)}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
-                  isActive ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+                  isActive ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
                 }`}
                 style={!isActive ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
               >
                 <span>{label}</span>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400"}`}>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-[#FFF7ED] text-[#C2410C]"}`}>
                   {count}
                 </span>
               </button>
@@ -211,7 +211,7 @@ function AdminApplicationsContent() {
         {/* Controls Bar: Search + Multi-select Actions */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search by Candidate Name, Job Position, or Company Name..."
@@ -248,14 +248,14 @@ function AdminApplicationsContent() {
 
         {loading ? (
           <div className="flex min-h-[300px] items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
           </div>
         ) : filteredApps.length === 0 ? (
           <div
             className="rounded-3xl border p-12 text-center"
             style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
           >
-            <Users className="h-10 w-10 text-gray-400 mx-auto mb-3" />
+            <Users className="h-10 w-10 text-[#57534E] mx-auto mb-3" />
             <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>
               {searchQuery || statusFilter !== "ALL" ? "No applications match your search or filter" : "No applications found"}
             </h3>
@@ -277,7 +277,7 @@ function AdminApplicationsContent() {
                         type="checkbox"
                         checked={selectedIds.length === filteredApps.length && filteredApps.length > 0}
                         onChange={handleToggleSelectAll}
-                        className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                       />
                     </th>
                     <th className="px-6 py-3.5 font-bold uppercase">Candidate</th>
@@ -297,14 +297,14 @@ function AdminApplicationsContent() {
                     return (
                       <tr
                         key={app.id}
-                        className={`transition ${isSelected ? "bg-indigo-50/20 dark:bg-indigo-950/20" : "hover:bg-gray-50/50 dark:hover:bg-gray-800/30"}`}
+                        className={`transition ${isSelected ? "bg-[#FFF7ED]" : "hover:bg-gray-50/50"}`}
                       >
                         <td className="px-4 py-4 text-center">
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleToggleSelectRow(app.id)}
-                            className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                            className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                           />
                         </td>
                         <td className="px-6 py-4 font-bold" style={{ color: "var(--color-text)" }}>
@@ -322,12 +322,12 @@ function AdminApplicationsContent() {
                               href={resume}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-bold text-[11px] hover:bg-indigo-100 transition"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF7ED] text-[#C2410C] font-bold text-[11px] hover:bg-[#FFEDD5] transition"
                             >
                               <FileText className="h-3 w-3" /> View Resume
                             </a>
                           ) : (
-                            <span className="text-gray-400 text-[11px]">None</span>
+                            <span className="text-[#57534E] text-[11px]">None</span>
                           )}
                         </td>
                         <td className="px-6 py-4">
@@ -335,7 +335,7 @@ function AdminApplicationsContent() {
                             {STATUS_LABELS[app.status] || app.status}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-gray-500">
+                        <td className="px-6 py-4 text-[#57534E]">
                           {new Date(app.appliedAt || app.createdAt || Date.now()).toLocaleDateString()}
                         </td>
                         <td className="px-6 py-4 text-right">
@@ -352,7 +352,7 @@ function AdminApplicationsContent() {
                             </select>
                             <button
                               onClick={() => handleDeleteApp(app.id)}
-                              className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition"
+                              className="p-1.5 text-[#57534E] hover:text-[#B91C1C] hover:bg-red-50 rounded-lg transition"
                               title="Delete application"
                             >
                               <Trash2 className="h-3.5 w-3.5" />

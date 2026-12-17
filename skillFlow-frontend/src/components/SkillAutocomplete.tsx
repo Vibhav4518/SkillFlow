@@ -96,14 +96,14 @@ export default function SkillAutocomplete({
         {selectedSkills.map((skill, index) => (
           <span
             key={index}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 px-3 py-1 text-xs font-bold shadow-xs transition hover:bg-indigo-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFF7ED] text-[#C2410C] border border-[#FDBA74] px-3 py-1 text-xs font-bold shadow-xs transition hover:bg-[#FFEDD5]"
           >
-            <Code2 className="h-3.5 w-3.5 text-indigo-500" />
+            <Code2 className="h-3.5 w-3.5 text-[#C2410C]" />
             {skill}
             <button
               type="button"
               onClick={() => onRemoveSkill(skill)}
-              className="ml-0.5 text-slate-400 hover:text-red-500 transition"
+              className="ml-0.5 text-[#57534E] hover:text-[#B91C1C] transition"
               title={`Remove ${skill}`}
             >
               <X className="h-3.5 w-3.5" />
@@ -125,7 +125,7 @@ export default function SkillAutocomplete({
             onFocus={() => setIsOpen(true)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full rounded-2xl border px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+            className="w-full rounded-2xl border px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316] transition"
             style={{
               backgroundColor: "var(--color-bg-input)",
               borderColor: "var(--color-border)",
@@ -136,7 +136,7 @@ export default function SkillAutocomplete({
             <button
               type="button"
               onClick={() => handleSelect(query)}
-              className="shrink-0 inline-flex items-center gap-1 rounded-2xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 transition shadow-sm"
+              className="shrink-0 inline-flex items-center gap-1 rounded-2xl bg-[#F97316] px-4 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-xs"
             >
               <Plus className="h-3.5 w-3.5" /> Add
             </button>
@@ -145,15 +145,15 @@ export default function SkillAutocomplete({
 
         {/* Dropdown Suggestions */}
         {isOpen && filteredSuggestions.length > 0 && (
-          <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-56 overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl text-xs space-y-0.5">
+          <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-56 overflow-y-auto rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-2 shadow-xl text-xs space-y-0.5">
             {filteredSuggestions.map((skill, idx) => (
               <div
                 key={idx}
                 onClick={() => handleSelect(skill)}
-                className="flex items-center justify-between rounded-xl px-3.5 py-2 text-slate-200 hover:bg-indigo-600 hover:text-white cursor-pointer transition"
+                className="flex items-center justify-between rounded-xl px-3.5 py-2 text-[#1F2937] hover:bg-[#FFF7ED] hover:text-[#C2410C] cursor-pointer transition"
               >
                 <span className="font-semibold">{skill}</span>
-                <span className="text-[10px] text-slate-400 group-hover:text-white">+ Add</span>
+                <span className="text-[10px] text-[#57534E]">+ Add</span>
               </div>
             ))}
           </div>

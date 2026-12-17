@@ -1,99 +1,62 @@
 @import 'tailwindcss';
 
 /* ====================================================
-   LIGHT MODE VARIABLES (default)
-==================================================== */
+   CENTRAL 60-30-10 SINGLE LIGHT THEME TOKENS
+   60% Crisp White (#FFFFFF) & Soft Off-White (#FAF9F7)
+   30% Warm Slate / Charcoal (#1F2937, #334155, #57534E)
+   10% Vibrant Orange (#F97316 with #1F2937 / #C2410C with #FFFFFF)
+   ==================================================== */
 :root {
-  /* Brand Colors */
-  --color-primary: #4F46E5;
-  --color-primary-hover: #4338CA;
-  --color-secondary: #06B6D4;
-  --color-light: #F8FAFC;
-
-  /* Backgrounds */
-  --color-bg: #F8FAFC;
+  /* 60% Backgrounds & Surfaces */
+  --color-bg: #FAF9F7;
   --color-bg-card: #FFFFFF;
-  --color-bg-muted: #F1F5F9;
+  --color-bg-muted: #F3F0EB;
   --color-bg-input: #FFFFFF;
+  --color-nav-bg: rgba(255, 255, 255, 0.96);
+  --color-nav-border: #E7E5E4;
 
-  /* Text */
-  --color-text: #0F172A;
-  --color-text-muted: #64748B;
-  --color-text-subtle: #94A3B8;
+  /* 30% Text, Ink & Borders (WCAG AA >= 4.5:1 on white/off-white) */
+  --color-text: #1F2937;
+  --color-text-secondary: #334155;
+  --color-text-muted: #57534E;
+  --color-text-subtle: #57534E;
+  --color-border: #E7E5E4;
+  --color-border-strong: #D6D3D1;
 
-  /* Borders */
-  --color-border: #E2E8F0;
-  --color-border-focus: #6366F1;
+  /* 10% Brand Accent — Vibrant Orange */
+  --color-primary: #F97316;
+  --color-primary-hover: #EA580C;
+  --color-on-primary: #1F2937;
+  --color-primary-strong: #C2410C;
+  --color-primary-strong-hover: #9A3412;
+  --color-primary-soft: #FFF7ED;
+  --color-primary-border: #FDBA74;
+  --color-primary-text: #C2410C;
+  --color-secondary: #C2410C;
+  --color-light: #FAF9F7;
+  --color-border-focus: #F97316;
 
-  /* Status */
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-info: #6366F1;
-
-  /* Navbar */
-  --color-nav-bg: rgba(255,255,255,0.95);
-  --color-nav-border: #E2E8F0;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-  --shadow-lg: 0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
-}
-
-/* ====================================================
-   DARK MODE VARIABLES
-==================================================== */
-.dark {
-  /* Brand Colors */
-  --color-primary: #6366F1;
-  --color-primary-hover: #818CF8;
-  --color-secondary: #22D3EE;
-
-  /* Backgrounds */
-  --color-bg: #0F172A;
-  --color-bg-card: #1E293B;
-  --color-bg-muted: #1E293B;
-  --color-bg-input: #1E293B;
-
-  /* Text */
-  --color-text: #F1F5F9;
-  --color-text-muted: #94A3B8;
-  --color-text-subtle: #64748B;
-
-  /* Borders */
-  --color-border: #334155;
-  --color-border-focus: #818CF8;
-
-  /* Status */
-  --color-success: #34D399;
-  --color-warning: #FCD34D;
-  --color-error: #F87171;
-  --color-info: #818CF8;
-
-  /* Navbar */
-  --color-nav-bg: rgba(15,23,42,0.95);
-  --color-nav-border: #334155;
+  /* Status Colors (WCAG AA readable on white/soft-tint surfaces) */
+  --color-success: #047857;
+  --color-warning: #B45309;
+  --color-error: #B91C1C;
+  --color-info: #C2410C;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
-  --shadow-lg: 0 10px 30px rgba(0,0,0,0.5);
+  --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06), 0 1px 2px rgba(31, 41, 55, 0.04);
+  --shadow-md: 0 4px 12px rgba(31, 41, 55, 0.08), 0 2px 4px rgba(31, 41, 55, 0.04);
+  --shadow-lg: 0 10px 30px rgba(31, 41, 55, 0.10), 0 4px 8px rgba(31, 41, 55, 0.04);
 }
 
 /* ====================================================
    RESET & BASE
-==================================================== */
+   ==================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
 }
 
 body {
@@ -103,23 +66,22 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--color-light);
+  color: inherit;
   text-decoration: none;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, color 0.2s;
 }
 
 a:hover {
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 /* ====================================================
    TOAST ANIMATION
-==================================================== */
+   ==================================================== */
 @keyframes slide-in {
   from {
     opacity: 0;
@@ -137,7 +99,7 @@ a:hover {
 
 /* ====================================================
    FOCUS RING
-==================================================== */
+   ==================================================== */
 :focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
@@ -145,7 +107,7 @@ a:hover {
 
 /* ====================================================
    SCROLLBAR (subtle)
-==================================================== */
+   ==================================================== */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -156,6 +118,6 @@ a:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: var(--color-border-strong);
   border-radius: 3px;
 }

@@ -96,11 +96,11 @@ function CreateJobContent() {
         </p>
 
         {unverifiedNotice && (
-          <div className="mb-6 rounded-2xl border border-amber-500/40 bg-amber-950/40 p-5 text-amber-300 flex items-start gap-3 shadow-lg">
-            <ShieldAlert className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="mb-6 rounded-2xl border border-amber-500/40 bg-amber-950/40 p-5 text-[#B45309] flex items-start gap-3 shadow-lg">
+            <ShieldAlert className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5" />
             <div>
               <h4 className="font-bold text-sm text-amber-200">Employer Verification Pending</h4>
-              <p className="text-xs text-amber-300/90 mt-1 leading-relaxed">
+              <p className="text-xs text-[#B45309]/90 mt-1 leading-relaxed">
                 Your employer account is currently pending admin verification. You can post jobs once verified by an admin.
               </p>
             </div>
@@ -258,7 +258,7 @@ function CreateJobContent() {
               type="button"
               disabled={loading}
               onClick={(e) => handleSubmit(e, "DRAFT")}
-              className="rounded-xl border px-4 py-2.5 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition disabled:opacity-50"
+              className="rounded-xl border px-4 py-2.5 text-xs font-semibold hover:bg-gray-50 transition disabled:opacity-50"
               style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
             >
               Save Draft
@@ -267,7 +267,7 @@ function CreateJobContent() {
               type="button"
               disabled={loading}
               onClick={(e) => handleSubmit(e, "PUBLISHED")}
-              className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 transition disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-5 py-2.5 text-xs font-bold text-[#1F2937] shadow-sm hover:bg-[#EA580C] transition disabled:opacity-50"
             >
               <PlusCircle className="h-4 w-4" />
               {loading ? "Publishing..." : "Publish Job Opening"}

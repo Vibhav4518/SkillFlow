@@ -14,9 +14,9 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  RESOLVED: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800",
-  READ: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",
-  NEW: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800",
+  RESOLVED: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  READ: "bg-blue-50 text-blue-700 border-blue-200",
+  NEW: "bg-amber-50 text-amber-700 border-amber-200",
 };
 
 function AdminContactContent() {
@@ -157,7 +157,7 @@ function AdminContactContent() {
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Dashboard
           </Link>
           <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-            <MessageSquare className="h-7 w-7 text-indigo-600 dark:text-indigo-400" /> Support &amp; Inquiries Management
+            <MessageSquare className="h-7 w-7 text-[#C2410C]" /> Support &amp; Inquiries Management
           </h1>
           <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>
             Review, process, and resolve user inquiries submitted via the SkillFlow contact portal
@@ -169,7 +169,7 @@ function AdminContactContent() {
           <button
             onClick={() => setStatusFilter("ALL")}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
-              statusFilter === "ALL" ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+              statusFilter === "ALL" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
             }`}
             style={statusFilter !== "ALL" ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
           >
@@ -185,12 +185,12 @@ function AdminContactContent() {
                 key={key}
                 onClick={() => setStatusFilter(key)}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
-                  isActive ? "bg-indigo-600 text-white shadow-sm" : "border hover:opacity-80"
+                  isActive ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
                 }`}
                 style={!isActive ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
               >
                 <span>{label}</span>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400"}`}>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-[#FFF7ED] text-[#C2410C]"}`}>
                   {count}
                 </span>
               </button>
@@ -201,7 +201,7 @@ function AdminContactContent() {
         {/* Search & Multi-Select Toolbar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search by sender name, email, subject, or message..."
@@ -219,7 +219,7 @@ function AdminContactContent() {
                   type="checkbox"
                   checked={selectedIds.length === filteredMessages.length && filteredMessages.length > 0}
                   onChange={handleSelectAll}
-                  className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                 />
                 <span>Select All ({selectedIds.length} / {filteredMessages.length})</span>
               </label>
@@ -262,7 +262,7 @@ function AdminContactContent() {
           </div>
         ) : filteredMessages.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <MessageSquare className="h-10 w-10 mx-auto mb-3 text-slate-400" />
+            <MessageSquare className="h-10 w-10 mx-auto mb-3 text-[#57534E]" />
             <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>
               {searchQuery || statusFilter !== "ALL" ? "No support inquiries match your filter criteria" : "No contact inquiries received yet"}
             </h3>
@@ -285,7 +285,7 @@ function AdminContactContent() {
                     }
                   }}
                   className={`rounded-3xl border p-6 sm:p-7 shadow-sm flex flex-col lg:flex-row lg:items-start justify-between gap-6 transition cursor-pointer ${
-                    isSelected ? "border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20" : ""
+                    isSelected ? "border-[#F97316] bg-[#FFF7ED]" : ""
                   }`}
                   style={{ backgroundColor: isSelected ? undefined : "var(--color-bg-card)", borderColor: isSelected ? undefined : "var(--color-border)" }}
                 >
@@ -294,7 +294,7 @@ function AdminContactContent() {
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => handleToggleSelect(m.id)}
-                      className="mt-1.5 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="mt-1.5 h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                     />
 
                     <div className="flex-1 space-y-3">
@@ -310,8 +310,8 @@ function AdminContactContent() {
                       <div>
                         <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>{m.subject}</h3>
                         <p className="text-xs font-semibold mt-0.5 flex items-center gap-1.5" style={{ color: "var(--color-text-muted)" }}>
-                          <User className="h-3.5 w-3.5 text-indigo-500" /> {senderName}
-                          <span className="text-slate-400">•</span>
+                          <User className="h-3.5 w-3.5 text-[#C2410C]" /> {senderName}
+                          <span className="text-[#57534E]">•</span>
                           <Mail className="h-3.5 w-3.5 text-blue-500" /> {m.email}
                         </p>
                       </div>
@@ -339,7 +339,7 @@ function AdminContactContent() {
 
                     <button
                       onClick={() => handleDelete(m.id, senderName)}
-                      className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-xl transition mt-5"
+                      className="p-2 text-[#57534E] hover:text-[#B91C1C] hover:bg-red-50 rounded-xl transition mt-5"
                       title="Delete inquiry"
                     >
                       <Trash2 className="h-4 w-4" />

@@ -60,12 +60,12 @@ export default function NotificationDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative p-2 rounded-lg bg-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800 dark:hover:bg-slate-800 transition focus:outline-none"
+        className="relative p-2 rounded-lg bg-transparent text-[#334155] hover:text-[#1F2937] hover:bg-[#F3F0EB] transition focus:outline-none"
         aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[9px] font-bold text-white shadow">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#F97316] text-[9px] font-bold text-[#1F2937] shadow">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -89,7 +89,7 @@ export default function NotificationDropdown() {
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 transition"
+                className="flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:text-[#9A3412] transition"
               >
                 <CheckCheck className="h-3.5 w-3.5" /> Mark all read
               </button>
@@ -106,12 +106,9 @@ export default function NotificationDropdown() {
                 <div
                   key={notif.id}
                   onClick={() => handleMarkSingle(notif.id)}
-                  className="p-3 text-sm rounded-xl cursor-pointer transition hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40"
-                  style={{
-                    backgroundColor: "rgba(99,102,241,0.05)",
-                  }}
+                  className="p-3 text-sm rounded-xl cursor-pointer transition bg-[#FAF9F7] hover:bg-[#FFF7ED]"
                 >
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-indigo-600 mr-1.5 align-middle" />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F97316] mr-1.5 align-middle" />
                   <p className="font-semibold inline" style={{ color: "var(--color-text)" }}>{notif.title}</p>
                   <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>{notif.message}</p>
                   <span className="text-[10px] mt-1.5 block" style={{ color: "var(--color-text-subtle)" }}>

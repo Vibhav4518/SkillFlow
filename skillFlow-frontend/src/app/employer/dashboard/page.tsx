@@ -209,9 +209,9 @@ function EmployerDashboardContent() {
 
         {/* Verification Status Banners */}
         {company && (company.verificationStatus === "PENDING" || !company.verificationStatus) && (
-          <div className="rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-900 dark:text-amber-200 text-xs flex items-center justify-between gap-3 shadow-sm">
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 text-xs flex items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[#B45309]" />
               <div>
                 <span className="font-bold block text-sm">Company Verification Pending</span>
                 Our admin team is reviewing your company details. Employer management and job posting will become available after approval.
@@ -224,9 +224,9 @@ function EmployerDashboardContent() {
         )}
 
         {company && company.verificationStatus === "REJECTED" && (
-          <div className="rounded-2xl border border-red-300 bg-red-50 dark:bg-red-950/40 p-4 text-red-900 dark:text-red-200 text-xs flex items-center justify-between gap-3 shadow-sm">
+          <div className="rounded-2xl border border-red-300 bg-red-50 p-4 text-red-900 text-xs flex items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[#B91C1C]" />
               <div>
                 <span className="font-bold block text-sm">Company Verification Rejected</span>
                 Reason: {company.rejectionReason || "Verification documents/details provided did not meet criteria."} Please update your company profile or upload valid registration documents for re-review.
@@ -239,8 +239,8 @@ function EmployerDashboardContent() {
         )}
 
         {company && company.verificationStatus === "SUSPENDED" && (
-          <div className="rounded-2xl border border-purple-300 bg-purple-50 dark:bg-purple-950/40 p-4 text-purple-900 dark:text-purple-200 text-xs flex items-center gap-3 shadow-sm">
-            <AlertTriangle className="h-5 w-5 shrink-0 text-purple-600 dark:text-purple-400" />
+          <div className="rounded-2xl border border-purple-300 bg-[#FFF7ED] p-4 text-purple-900 text-xs flex items-center gap-3 shadow-sm">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-[#C2410C]" />
             <div>
               <span className="font-bold block text-sm">Company Account Suspended</span>
               Your company account has been suspended by an administrator. Job posting is disabled.
@@ -270,7 +270,7 @@ function EmployerDashboardContent() {
               className="flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition hover:opacity-80 shadow-sm"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text)" }}
             >
-              <Building2 className="h-4 w-4 text-indigo-600" /> Company Profile
+              <Building2 className="h-4 w-4 text-[#C2410C]" /> Company Profile
             </button>
 
             <button
@@ -281,17 +281,17 @@ function EmployerDashboardContent() {
               className="flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition hover:opacity-80 shadow-sm"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text)" }}
             >
-              <Users className="h-4 w-4 text-indigo-600" /> Manage Team
+              <Users className="h-4 w-4 text-[#C2410C]" /> Manage Team
             </button>
 
             {isCompanyApproved ? (
-              <Link href="/employer/jobs/create" className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 shadow-sm transition">
+              <Link href="/employer/jobs/create" className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-4 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] shadow-sm transition">
                 <PlusCircle className="h-4 w-4" /> Post New Job
               </Link>
             ) : (
               <button
                 onClick={() => toast.warning("Job posting is unavailable until your company is verified by an administrator.")}
-                className="flex items-center gap-1.5 rounded-xl bg-gray-400 dark:bg-gray-700 cursor-not-allowed px-4 py-2.5 text-xs font-semibold text-white shadow-sm"
+                className="flex items-center gap-1.5 rounded-xl bg-gray-400 cursor-not-allowed px-4 py-2.5 text-xs font-semibold text-[#1F2937] shadow-sm"
                 title="Company verification required to post jobs"
               >
                 <PlusCircle className="h-4 w-4" /> Post New Job
@@ -311,7 +311,7 @@ function EmployerDashboardContent() {
                 {company.logoUrl ? (
                   <Image src={company.logoUrl} alt={company.name} width={56} height={56} className="h-14 w-14 rounded-2xl object-cover border" unoptimized />
                 ) : (
-                  <div className="h-14 w-14 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-xl shadow-inner">
+                  <div className="h-14 w-14 rounded-2xl bg-[#F97316] flex items-center justify-center text-[#1F2937] font-extrabold text-xl shadow-inner">
                     {(company.name || "C")[0]}
                   </div>
                 )}
@@ -319,9 +319,9 @@ function EmployerDashboardContent() {
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-bold" style={{ color: "var(--color-text)" }}>{company.name}</h2>
                     <span className={`rounded-full px-3 py-0.5 text-[11px] font-extrabold uppercase flex items-center gap-1 ${
-                      company.verificationStatus === "VERIFIED" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300" :
-                      company.verificationStatus === "REJECTED" ? "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300" :
-                      "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                      company.verificationStatus === "VERIFIED" ? "bg-emerald-100 text-emerald-800" :
+                      company.verificationStatus === "REJECTED" ? "bg-red-100 text-red-800" :
+                      "bg-amber-100 text-amber-800"
                     }`}>
                       {company.verificationStatus === "VERIFIED" && <CheckCircle2 className="h-3 w-3" />}
                       {company.verificationStatus === "REJECTED" && <AlertTriangle className="h-3 w-3" />}
@@ -336,7 +336,7 @@ function EmployerDashboardContent() {
 
               <button
                 onClick={() => setShowCompanyModal(true)}
-                className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+                className="flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:underline"
               >
                 <Edit2 className="h-3.5 w-3.5" /> Manage Company Details &amp; Verification
               </button>
@@ -344,29 +344,29 @@ function EmployerDashboardContent() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="p-4 rounded-2xl border space-y-1" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
-                <span className="block font-semibold uppercase text-[10px] text-gray-500">Website</span>
+                <span className="block font-semibold uppercase text-[10px] text-[#57534E]">Website</span>
                 {company.websiteUrl ? (
-                  <a href={company.websiteUrl} target="_blank" rel="noreferrer" className="font-semibold text-indigo-600 hover:underline flex items-center gap-1 truncate">
+                  <a href={company.websiteUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#C2410C] hover:underline flex items-center gap-1 truncate">
                     <Globe className="h-3.5 w-3.5 shrink-0" /> {company.websiteUrl}
                   </a>
                 ) : (
-                  <span className="text-gray-400">Not specified</span>
+                  <span className="text-[#57534E]">Not specified</span>
                 )}
               </div>
 
               <div className="p-4 rounded-2xl border space-y-1" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
-                <span className="block font-semibold uppercase text-[10px] text-gray-500">Verification Credentials</span>
+                <span className="block font-semibold uppercase text-[10px] text-[#57534E]">Verification Credentials</span>
                 {company.verificationDocumentsUrl ? (
-                  <a href={company.verificationDocumentsUrl} target="_blank" rel="noreferrer" className="font-semibold text-emerald-600 hover:underline flex items-center gap-1 truncate">
+                  <a href={company.verificationDocumentsUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#047857] hover:underline flex items-center gap-1 truncate">
                     <FileCheck className="h-3.5 w-3.5 shrink-0" /> View Uploaded Credentials
                   </a>
                 ) : (
-                  <span className="text-amber-600 font-semibold">No credentials submitted yet</span>
+                  <span className="text-[#B45309] font-semibold">No credentials submitted yet</span>
                 )}
               </div>
 
               <div className="p-4 rounded-2xl border space-y-1" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
-                <span className="block font-semibold uppercase text-[10px] text-gray-500">Company Overview</span>
+                <span className="block font-semibold uppercase text-[10px] text-[#57534E]">Company Overview</span>
                 <p className="line-clamp-2 text-xs" style={{ color: "var(--color-text)" }}>
                   {company.description || "No company description provided."}
                 </p>
@@ -377,13 +377,13 @@ function EmployerDashboardContent() {
 
         {/* 3. Stats Row 1 */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <StatCard label="Active Postings" value={activeJobs} icon={Briefcase} iconColor="text-indigo-600" loading={loading}
-            sub={<Link href="/employer/jobs" className="text-xs font-semibold text-indigo-600 hover:underline">Manage positions →</Link>}
+          <StatCard label="Active Postings" value={activeJobs} icon={Briefcase} iconColor="text-[#C2410C]" loading={loading}
+            sub={<Link href="/employer/jobs" className="text-xs font-semibold text-[#C2410C] hover:underline">Manage positions →</Link>}
           />
-          <StatCard label="Total Applicants" value={totalApplicants} icon={Users} iconColor="text-blue-600" loading={loading}
-            sub={<Link href="/employer/applications" className="text-xs font-semibold text-blue-600 hover:underline">Review pipeline →</Link>}
+          <StatCard label="Total Applicants" value={totalApplicants} icon={Users} iconColor="text-[#1D4ED8]" loading={loading}
+            sub={<Link href="/employer/applications" className="text-xs font-semibold text-[#1D4ED8] hover:underline">Review pipeline →</Link>}
           />
-          <StatCard label="Hired / Selected" value={selectedCount} icon={CheckCircle} iconColor="text-emerald-600" loading={loading}
+          <StatCard label="Hired / Selected" value={selectedCount} icon={CheckCircle} iconColor="text-[#047857]" loading={loading}
             sub={<span className="text-xs" style={{ color: "var(--color-text-muted)" }}>{rejectedCount} rejected · {draftJobs} draft jobs</span>}
           />
         </div>
@@ -391,15 +391,15 @@ function EmployerDashboardContent() {
         {/* 4. Application Pipeline Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: "Applied", value: appliedCount, color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-950/30" },
-            { label: "Shortlisted", value: shortlistedCount, color: "text-indigo-600", bg: "bg-indigo-50 dark:bg-indigo-950/30" },
-            { label: "Interview", value: interviewCount, color: "text-purple-600", bg: "bg-purple-50 dark:bg-purple-950/30" },
-            { label: "Selected", value: selectedCount, color: "text-emerald-600", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
+            { label: "Applied", value: appliedCount, color: "text-[#1D4ED8]", bg: "bg-blue-50" },
+            { label: "Shortlisted", value: shortlistedCount, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
+            { label: "Interview", value: interviewCount, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
+            { label: "Selected", value: selectedCount, color: "text-[#047857]", bg: "bg-emerald-50" },
           ].map(({ label, value, color, bg }) => (
             <div key={label} className={`rounded-2xl p-4 ${bg}`}>
               <p className={`text-xs font-semibold ${color}`}>{label}</p>
               {loading ? (
-                <div className="mt-1.5 h-6 w-10 rounded animate-pulse bg-gray-200 dark:bg-gray-700" />
+                <div className="mt-1.5 h-6 w-10 rounded animate-pulse bg-gray-200" />
               ) : (
                 <p className={`text-2xl font-extrabold mt-1 ${color}`}>{value ?? 0}</p>
               )}
@@ -411,7 +411,7 @@ function EmployerDashboardContent() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>Your Posted Jobs</h2>
-            <Link href="/employer/jobs" className="text-xs font-semibold text-indigo-600 hover:underline">View all</Link>
+            <Link href="/employer/jobs" className="text-xs font-semibold text-[#C2410C] hover:underline">View all</Link>
           </div>
 
           {loading ? (
@@ -428,7 +428,7 @@ function EmployerDashboardContent() {
               <Briefcase className="h-10 w-10 mx-auto mb-3" style={{ color: "var(--color-text-subtle)" }} />
               <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>No job postings yet</h3>
               <p className="text-xs mt-1 mb-4" style={{ color: "var(--color-text-muted)" }}>Create your first job listing to start receiving candidates.</p>
-              <Link href="/employer/jobs/create" className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition">
+              <Link href="/employer/jobs/create" className="rounded-xl bg-[#F97316] px-5 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition">
                 Post a Job Opening
               </Link>
             </div>
@@ -441,7 +441,7 @@ function EmployerDashboardContent() {
                       <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                         job.status === "PUBLISHED" ? "bg-emerald-50 text-emerald-700" :
                         job.status === "DRAFT" ? "bg-amber-50 text-amber-700" :
-                        "bg-gray-100 text-gray-600"
+                        "bg-gray-100 text-[#334155]"
                       }`}>{job.status}</span>
                       <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>{job.workType}</span>
                     </div>
@@ -455,13 +455,13 @@ function EmployerDashboardContent() {
                     <div className="flex items-center gap-2">
                       <Link
                         href="/employer/applications"
-                        className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition"
+                        className="flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:text-[#C2410C] transition"
                       >
                         <Eye className="h-3.5 w-3.5" /> View
                       </Link>
                       <button
                         onClick={() => handleDeleteJob(job.id, job.title)}
-                        className="flex items-center gap-1 text-xs font-semibold text-red-500 hover:text-red-600 transition"
+                        className="flex items-center gap-1 text-xs font-semibold text-[#B91C1C] hover:text-[#B91C1C] transition"
                       >
                         <Trash2 className="h-3.5 w-3.5" /> Delete
                       </button>
@@ -481,14 +481,14 @@ function EmployerDashboardContent() {
             <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: "var(--color-border)" }}>
               <div>
                 <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <Building2 className="h-5 w-5 text-indigo-600" /> Edit Company Profile &amp; Credentials
+                  <Building2 className="h-5 w-5 text-[#C2410C]" /> Edit Company Profile &amp; Credentials
                 </h3>
                 <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                   Update organization details and submit credentials for admin verification.
                 </p>
               </div>
-              <button onClick={() => setShowCompanyModal(false)} className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-                <X className="h-5 w-5 text-gray-500" />
+              <button onClick={() => setShowCompanyModal(false)} className="p-1 rounded-lg hover:bg-gray-100">
+                <X className="h-5 w-5 text-[#57534E]" />
               </button>
             </div>
 
@@ -585,7 +585,7 @@ function EmployerDashboardContent() {
                   className="w-full rounded-xl border px-3.5 py-2.5 text-xs focus:outline-none"
                   style={inputStyle}
                 />
-                <p className="text-[10px] mt-1 text-gray-500">
+                <p className="text-[10px] mt-1 text-[#57534E]">
                   Submitting credentials will automatically trigger an admin verification notification.
                 </p>
               </div>
@@ -606,7 +606,7 @@ function EmployerDashboardContent() {
                 <button
                   type="button"
                   onClick={() => setShowCompanyModal(false)}
-                  className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-gray-800"
+                  className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-50"
                   style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
                 >
                   Cancel
@@ -614,7 +614,7 @@ function EmployerDashboardContent() {
                 <button
                   type="submit"
                   disabled={savingCompany}
-                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 transition"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-5 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] disabled:opacity-50 transition"
                 >
                   <Save className="h-4 w-4" />
                   {savingCompany ? "Saving..." : "Save Details & Submit Verification"}
@@ -632,14 +632,14 @@ function EmployerDashboardContent() {
             <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: "var(--color-border)" }}>
               <div>
                 <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <Users className="h-5 w-5 text-indigo-600" /> Manage Team &amp; Employers — {company?.name || "Company"}
+                  <Users className="h-5 w-5 text-[#C2410C]" /> Manage Team &amp; Employers — {company?.name || "Company"}
                 </h3>
                 <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                   Add recruiters to your company workspace, manage designations, and activate or deactivate access.
                 </p>
               </div>
-              <button onClick={() => setShowEmployersModal(false)} className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-                <X className="h-5 w-5 text-gray-500" />
+              <button onClick={() => setShowEmployersModal(false)} className="p-1 rounded-lg hover:bg-gray-100">
+                <X className="h-5 w-5 text-[#57534E]" />
               </button>
             </div>
 
@@ -703,14 +703,14 @@ function EmployerDashboardContent() {
                   <button
                     type="submit"
                     disabled={addingEmployer || !isCompanyApproved}
-                    className="w-full rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50 transition"
+                    className="w-full rounded-xl bg-[#F97316] px-4 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] disabled:opacity-50 transition"
                   >
                     {addingEmployer ? "Adding..." : "Add Employer"}
                   </button>
                 </div>
               </form>
               {!isCompanyApproved && (
-                <p className="text-[11px] text-amber-600 font-semibold">
+                <p className="text-[11px] text-[#B45309] font-semibold">
                   ⚠️ Company verification is required before adding team members.
                 </p>
               )}
@@ -721,9 +721,9 @@ function EmployerDashboardContent() {
               <h4 className="font-bold text-xs" style={{ color: "var(--color-text)" }}>Existing Team Members ({employersList.length})</h4>
 
               {loadingEmployers ? (
-                <div className="py-6 text-center text-xs text-gray-500">Loading team members...</div>
+                <div className="py-6 text-center text-xs text-[#57534E]">Loading team members...</div>
               ) : employersList.length === 0 ? (
-                <div className="py-6 text-center text-xs text-gray-500">No additional team members added yet.</div>
+                <div className="py-6 text-center text-xs text-[#57534E]">No additional team members added yet.</div>
               ) : (
                 <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
                   <table className="w-full text-left text-xs">
@@ -740,14 +740,14 @@ function EmployerDashboardContent() {
                         <tr key={emp.id} className="border-b" style={{ borderColor: "var(--color-border)" }}>
                           <td className="px-4 py-3">
                             <p className="font-bold" style={{ color: "var(--color-text)" }}>{emp.user?.fullName || "Employer"}</p>
-                            <p className="text-gray-500 text-[11px]">{emp.user?.email}</p>
+                            <p className="text-[#57534E] text-[11px]">{emp.user?.email}</p>
                           </td>
                           <td className="px-4 py-3" style={{ color: "var(--color-text-muted)" }}>
                             <p className="font-semibold">{emp.designation || "Recruiter"}</p>
                             <p className="text-[11px]">{emp.department || "HR"}</p>
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${emp.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-700"}`}>
+                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${emp.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-[#334155]"}`}>
                               {emp.isActive !== false ? "ACTIVE" : "INACTIVE"}
                             </span>
                           </td>
@@ -770,7 +770,7 @@ function EmployerDashboardContent() {
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setShowEmployersModal(false)}
-                className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-gray-800"
+                className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-50"
                 style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
               >
                 Close

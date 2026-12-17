@@ -55,7 +55,7 @@ export default function ProtectedRoute({
         style={{ backgroundColor: "var(--color-bg)" }}
       >
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-indigo-600 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#F97316] border-t-transparent" />
           <p className="text-sm font-medium" style={{ color: "var(--color-text-muted)" }}>Authenticating session...</p>
         </div>
       </div>

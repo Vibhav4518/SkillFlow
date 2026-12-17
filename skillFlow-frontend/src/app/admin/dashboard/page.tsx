@@ -43,13 +43,13 @@ function AdminDashboardContent() {
   }, []);
 
   const navCards = [
-    { href: "/admin/users", label: "User Management", Icon: Users, color: "text-purple-600", bg: "bg-purple-50" },
+    { href: "/admin/users", label: "User Management", Icon: Users, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
     { href: "/admin/skills", label: "Skills Directory", Icon: Code2, color: "text-violet-600", bg: "bg-violet-50" },
-    { href: "/admin/companies", label: "Company Verifications", Icon: Building2, color: "text-indigo-600", bg: "bg-indigo-50" },
-    { href: "/admin/jobs", label: "Jobs Moderation", Icon: Briefcase, color: "text-blue-600", bg: "bg-blue-50" },
-    { href: "/admin/applications", label: "Applications", Icon: FileCheck2, color: "text-cyan-600", bg: "bg-cyan-50" },
-    { href: "/admin/contact-messages", label: "Support Inquiries", Icon: MessageSquare, color: "text-emerald-600", bg: "bg-emerald-50" },
-    { href: "/admin/audit-logs", label: "Audit Logs", Icon: ListCheck, color: "text-amber-600", bg: "bg-amber-50" },
+    { href: "/admin/companies", label: "Company Verifications", Icon: Building2, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
+    { href: "/admin/jobs", label: "Jobs Moderation", Icon: Briefcase, color: "text-[#1D4ED8]", bg: "bg-blue-50" },
+    { href: "/admin/applications", label: "Applications", Icon: FileCheck2, color: "text-[#C2410C]", bg: "bg-cyan-50" },
+    { href: "/admin/contact-messages", label: "Support Inquiries", Icon: MessageSquare, color: "text-[#047857]", bg: "bg-emerald-50" },
+    { href: "/admin/audit-logs", label: "Audit Logs", Icon: ListCheck, color: "text-[#B45309]", bg: "bg-amber-50" },
   ];
 
   return (
@@ -58,8 +58,8 @@ function AdminDashboardContent() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-2">
-            <ShieldCheck className="h-5 w-5 text-purple-600" />
-            <span className="rounded-full px-3 py-1 text-xs font-bold bg-purple-50 text-purple-700">Platform Superadmin</span>
+            <ShieldCheck className="h-5 w-5 text-[#C2410C]" />
+            <span className="rounded-full px-3 py-1 text-xs font-bold bg-[#FFF7ED] text-[#C2410C]">Platform Superadmin</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ color: "var(--color-text)" }}>SkillFlow Administration</h1>
           <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>Platform oversight, enterprise verification, and resource management</p>
@@ -84,34 +84,34 @@ function AdminDashboardContent() {
 
         {/* Metrics Row 1 */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-          <StatCard label="Total Accounts" value={stats.totalUsers} icon={Users} iconColor="text-purple-600" loading={loading}
+          <StatCard label="Total Accounts" value={stats.totalUsers} icon={Users} iconColor="text-[#C2410C]" loading={loading}
             sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{stats.totalCandidates ?? 0} candidates · {stats.totalEmployers ?? 0} employers · {stats.totalAdmins ?? 0} admins</p>}
           />
-          <StatCard label="Organizations" value={stats.totalCompanies} icon={Building2} iconColor="text-indigo-600" loading={loading}
-            sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-emerald-600 font-semibold">{stats.verifiedCompanies ?? 0} verified</span> · <span className="text-amber-600">{stats.pendingCompanies ?? 0} pending</span></p>}
+          <StatCard label="Organizations" value={stats.totalCompanies} icon={Building2} iconColor="text-[#C2410C]" loading={loading}
+            sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-[#047857] font-semibold">{stats.verifiedCompanies ?? 0} verified</span> · <span className="text-[#B45309]">{stats.pendingCompanies ?? 0} pending</span></p>}
           />
-          <StatCard label="Job Listings" value={stats.totalJobs} icon={Briefcase} iconColor="text-blue-600" loading={loading}
-            sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-emerald-600 font-semibold">{stats.publishedJobs ?? 0} live</span> · {stats.draftJobs ?? 0} draft · {stats.closedJobs ?? 0} closed</p>}
+          <StatCard label="Job Listings" value={stats.totalJobs} icon={Briefcase} iconColor="text-[#1D4ED8]" loading={loading}
+            sub={<p className="text-xs" style={{ color: "var(--color-text-muted)" }}><span className="text-[#047857] font-semibold">{stats.publishedJobs ?? 0} live</span> · {stats.draftJobs ?? 0} draft · {stats.closedJobs ?? 0} closed</p>}
           />
-          <StatCard label="Total Applications" value={stats.totalApplications} icon={FileCheck2} iconColor="text-cyan-600" loading={loading}
-            sub={<p className="text-xs text-emerald-600 font-semibold">{stats.selected ?? stats.selectedCandidates ?? 0} hired</p>}
+          <StatCard label="Total Applications" value={stats.totalApplications} icon={FileCheck2} iconColor="text-[#C2410C]" loading={loading}
+            sub={<p className="text-xs text-[#047857] font-semibold">{stats.selected ?? stats.selectedCandidates ?? 0} hired</p>}
           />
         </div>
 
         {/* Metrics Row 2 - Application pipeline */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
           {[
-            { label: "Applied", value: stats.applied, color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-950/30" },
-            { label: "In Progress", value: stats.inProgress, color: "text-amber-600", bg: "bg-amber-50 dark:bg-amber-950/30" },
-            { label: "Shortlisted", value: stats.shortlisted, color: "text-indigo-600", bg: "bg-indigo-50 dark:bg-indigo-950/30" },
-            { label: "Interview", value: stats.interview, color: "text-purple-600", bg: "bg-purple-50 dark:bg-purple-950/30" },
-            { label: "Selected", value: stats.selected, color: "text-emerald-600", bg: "bg-emerald-50 dark:bg-emerald-950/30" },
-            { label: "Rejected", value: stats.rejected, color: "text-red-600", bg: "bg-red-50 dark:bg-red-950/30" },
+            { label: "Applied", value: stats.applied, color: "text-[#1D4ED8]", bg: "bg-blue-50" },
+            { label: "In Progress", value: stats.inProgress, color: "text-[#B45309]", bg: "bg-amber-50" },
+            { label: "Shortlisted", value: stats.shortlisted, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
+            { label: "Interview", value: stats.interview, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
+            { label: "Selected", value: stats.selected, color: "text-[#047857]", bg: "bg-emerald-50" },
+            { label: "Rejected", value: stats.rejected, color: "text-[#B91C1C]", bg: "bg-red-50" },
           ].map(({ label, value, color, bg }) => (
             <div key={label} className={`rounded-2xl p-4 ${bg}`}>
               <p className={`text-xs font-semibold ${color}`}>{label}</p>
               {loading ? (
-                <div className="mt-1.5 h-7 w-12 rounded animate-pulse bg-gray-200 dark:bg-gray-700" />
+                <div className="mt-1.5 h-7 w-12 rounded animate-pulse bg-gray-200" />
               ) : (
                 <p className={`text-2xl font-extrabold mt-1 ${color}`}>{value ?? 0}</p>
               )}
@@ -124,7 +124,7 @@ function AdminDashboardContent() {
           <div className="rounded-3xl border p-6 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>Recent Users</h3>
-              <Link href="/admin/users" className="text-xs text-indigo-600 font-semibold hover:underline">View all</Link>
+              <Link href="/admin/users" className="text-xs text-[#C2410C] font-semibold hover:underline">View all</Link>
             </div>
             {loading ? (
               Array.from({ length: 3 }).map((_, i) => (
@@ -153,7 +153,7 @@ function AdminDashboardContent() {
           <div className="rounded-3xl border p-6 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>Recent Job Submissions</h3>
-              <Link href="/admin/jobs" className="text-xs text-indigo-600 font-semibold hover:underline">View all</Link>
+              <Link href="/admin/jobs" className="text-xs text-[#C2410C] font-semibold hover:underline">View all</Link>
             </div>
             {loading ? (
               Array.from({ length: 3 }).map((_, i) => (

@@ -2,11 +2,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import React from "react";
 
-// Mock theme context
-vi.mock("@/context/ThemeContext", () => ({
-  useTheme: () => ({ theme: "light", toggleTheme: vi.fn() }),
-}));
-
 // Mock AuthContext
 vi.mock("@/context/AuthContext", () => ({
   useAuth: () => ({

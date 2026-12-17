@@ -58,12 +58,12 @@ function calculateProfileCompleteness(profile: any): number {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  SELECTED: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30",
-  REJECTED: "bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/30",
-  INTERVIEW: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-400 dark:border-purple-500/30",
-  SHORTLISTED: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-400 dark:border-indigo-500/30",
-  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30",
-  APPLIED: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/30",
+  SELECTED: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  REJECTED: "bg-red-50 text-red-700 border-red-200",
+  INTERVIEW: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
+  SHORTLISTED: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
+  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200",
+  APPLIED: "bg-blue-50 text-blue-700 border-blue-200",
 };
 
 export default function CandidateProfileContent() {
@@ -574,7 +574,7 @@ export default function CandidateProfileContent() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
       </div>
     );
   }
@@ -596,7 +596,7 @@ export default function CandidateProfileContent() {
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative group shrink-0">
                 <svg className="w-32 h-32 transform -rotate-90">
-                  <circle cx="64" cy="64" r="58" stroke="currentColor" strokeWidth="6" className="text-gray-200 dark:text-gray-800" fill="transparent" />
+                  <circle cx="64" cy="64" r="58" stroke="currentColor" strokeWidth="6" className="text-gray-200" fill="transparent" />
                   <circle
                     cx="64"
                     cy="64"
@@ -613,12 +613,12 @@ export default function CandidateProfileContent() {
 
                 <div
                   onClick={() => photoInputRef.current?.click()}
-                  className="absolute inset-2 rounded-full overflow-hidden border-2 border-white dark:border-gray-900 flex items-center justify-center cursor-pointer bg-slate-100 dark:bg-slate-800"
+                  className="absolute inset-2 rounded-full overflow-hidden border-2 border-white flex items-center justify-center cursor-pointer bg-slate-100"
                 >
                   {basic.profilePhotoUrl ? (
                     <img src={basic.profilePhotoUrl} alt="User Avatar" className="object-cover h-full w-full rounded-full" onError={(e) => { (e.target as any).onerror = null; (e.target as any).src = '/images/profileIcon.png'; }} />
                   ) : (
-                    <div className="flex flex-col items-center justify-center text-slate-500 hover:text-indigo-600">
+                    <div className="flex flex-col items-center justify-center text-[#57534E] hover:text-[#C2410C]">
                       <User className="h-12 w-12" />
                     </div>
                   )}
@@ -627,7 +627,7 @@ export default function CandidateProfileContent() {
                   </div>
                 </div>
 
-                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-indigo-600 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-md">
+                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#F97316] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1F2937] shadow-md">
                   {completeness}%
                 </div>
               </div>
@@ -638,12 +638,12 @@ export default function CandidateProfileContent() {
                   <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ color: "var(--color-text)" }}>
                     {basic.fullName || user?.fullName || "Candidate"}
                   </h1>
-                  <button onClick={() => setShowBasicModal(true)} className="p-1 text-gray-400 hover:text-indigo-600 transition">
+                  <button onClick={() => setShowBasicModal(true)} className="p-1 text-[#57534E] hover:text-[#C2410C] transition">
                     <Edit2 className="h-4 w-4" />
                   </button>
                 </div>
 
-                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                <p className="text-sm font-semibold text-[#C2410C]">
                   {basic.headline || "Software Engineer / Professional Candidate"}
                 </p>
 
@@ -655,18 +655,18 @@ export default function CandidateProfileContent() {
 
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs pt-1" style={{ color: "var(--color-text-muted)" }}>
                   <span className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-indigo-500" />
+                    <MapPin className="h-3.5 w-3.5 text-[#C2410C]" />
                     {basic.location || "Add Location"}
                   </span>
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="flex items-center gap-1 text-[#047857] font-semibold">
                     <Phone className="h-3.5 w-3.5" />
                     {basic.phone || "Add Phone"}
-                    {basic.phone && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />}
+                    {basic.phone && <CheckCircle2 className="h-3.5 w-3.5 text-[#047857]" />}
                   </span>
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="flex items-center gap-1 text-[#047857] font-semibold">
                     <Mail className="h-3.5 w-3.5" />
                     {basic.email || user?.email}
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#047857]" />
                   </span>
                 </div>
               </div>
@@ -678,7 +678,7 @@ export default function CandidateProfileContent() {
             <button
               onClick={() => setActiveTab("profile")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition ${
-                activeTab === "profile" ? "bg-indigo-600 text-white shadow-sm" : "hover:bg-indigo-50 dark:hover:bg-indigo-950/40"
+                activeTab === "profile" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "hover:bg-[#FFF7ED]"
               }`}
               style={activeTab !== "profile" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -687,7 +687,7 @@ export default function CandidateProfileContent() {
             <button
               onClick={() => setActiveTab("activity")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition ${
-                activeTab === "activity" ? "bg-indigo-600 text-white shadow-sm" : "hover:bg-indigo-50 dark:hover:bg-indigo-950/40"
+                activeTab === "activity" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "hover:bg-[#FFF7ED]"
               }`}
               style={activeTab !== "activity" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -696,7 +696,7 @@ export default function CandidateProfileContent() {
             <button
               onClick={() => setActiveTab("resume")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition ${
-                activeTab === "resume" ? "bg-indigo-600 text-white shadow-sm" : "hover:bg-indigo-50 dark:hover:bg-indigo-950/40"
+                activeTab === "resume" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "hover:bg-[#FFF7ED]"
               }`}
               style={activeTab !== "resume" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -735,10 +735,10 @@ export default function CandidateProfileContent() {
                       setTimeout(() => scrollToSection(id), 100);
                     }
                   }}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-600 transition"
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left hover:bg-[#FFF7ED] hover:text-[#C2410C] transition"
                   style={{ color: "var(--color-text)" }}
                 >
-                  <Icon className="h-3.5 w-3.5 text-indigo-500" />
+                  <Icon className="h-3.5 w-3.5 text-[#C2410C]" />
                   <span>{label}</span>
                 </button>
               ))}
@@ -755,11 +755,11 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <FileText className="h-5 w-5 text-indigo-600" /> Profile Summary
+                  <FileText className="h-5 w-5 text-[#C2410C]" /> Profile Summary
                 </h2>
                 <button
                   onClick={() => setShowBasicModal(true)}
-                  className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+                  className="flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:underline"
                 >
                   <Edit2 className="h-3.5 w-3.5" /> Edit Summary
                 </button>
@@ -770,15 +770,15 @@ export default function CandidateProfileContent() {
               </p>
 
               <div className="flex items-center justify-between pt-2 border-t text-[11px]" style={{ borderColor: "var(--color-border)" }}>
-                <span className="text-slate-400">
-                  Length: <strong className="text-indigo-400">{(basic.summary || "").length} characters</strong>
+                <span className="text-[#57534E]">
+                  Length: <strong className="text-[#C2410C]">{(basic.summary || "").length} characters</strong>
                 </span>
                 {(basic.summary || "").length >= 50 ? (
-                  <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                  <span className="text-[#047857] font-semibold flex items-center gap-1">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Recommended length (&gt;50 chars)
                   </span>
                 ) : (
-                  <span className="text-amber-400 font-semibold">
+                  <span className="text-[#B45309] font-semibold">
                     Recommendation: Add &gt;50 characters for higher recruiter visibility
                   </span>
                 )}
@@ -793,11 +793,11 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <Briefcase className="h-5 w-5 text-indigo-600" /> Career Preferences
+                  <Briefcase className="h-5 w-5 text-[#C2410C]" /> Career Preferences
                 </h2>
                 <button
                   onClick={() => setShowBasicModal(true)}
-                  className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+                  className="flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:underline"
                 >
                   <Edit2 className="h-3.5 w-3.5" /> Edit Preferences
                 </button>
@@ -805,16 +805,16 @@ export default function CandidateProfileContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs" style={{ color: "var(--color-text-muted)" }}>
                 <div>
-                  <span className="block font-semibold uppercase text-[10px] text-slate-400">Preferred Work Type</span>
-                  <span className="font-bold text-sm text-indigo-400">{basic.preferredWorkType || "HYBRID"}</span>
+                  <span className="block font-semibold uppercase text-[10px] text-[#57534E]">Preferred Work Type</span>
+                  <span className="font-bold text-sm text-[#C2410C]">{basic.preferredWorkType || "HYBRID"}</span>
                 </div>
                 <div>
-                  <span className="block font-semibold uppercase text-[10px] text-slate-400">Target Role / Designation</span>
-                  <span className="font-semibold text-slate-200">{basic.headline || "Software Engineer"}</span>
+                  <span className="block font-semibold uppercase text-[10px] text-[#57534E]">Target Role / Designation</span>
+                  <span className="font-semibold text-[#1F2937]">{basic.headline || "Software Engineer"}</span>
                 </div>
                 <div>
-                  <span className="block font-semibold uppercase text-[10px] text-slate-400">Preferred Location</span>
-                  <span className="font-semibold text-slate-200">{basic.location || "Flexible / Remote"}</span>
+                  <span className="block font-semibold uppercase text-[10px] text-[#57534E]">Preferred Location</span>
+                  <span className="font-semibold text-[#1F2937]">{basic.location || "Flexible / Remote"}</span>
                 </div>
               </div>
             </div>
@@ -827,7 +827,7 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <Code2 className="h-5 w-5 text-indigo-600" /> Key Skills ({profileData.skills.length})
+                  <Code2 className="h-5 w-5 text-[#C2410C]" /> Key Skills ({profileData.skills.length})
                 </h2>
               </div>
 
@@ -852,32 +852,32 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <Briefcase className="h-5 w-5 text-indigo-600" /> Employment &amp; Work Experience
+                  <Briefcase className="h-5 w-5 text-[#C2410C]" /> Employment &amp; Work Experience
                 </h2>
                 <button
                   onClick={() => setShowExpForm(!showExpForm)}
-                  className="flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500 transition"
+                  className="flex items-center gap-1 rounded-xl bg-[#F97316] px-3 py-1.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
                 >
                   <Plus className="h-4 w-4" /> Add Experience
                 </button>
               </div>
 
               {showExpForm && (
-                <form onSubmit={handleAddExperience} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 space-y-3">
+                <form onSubmit={handleAddExperience} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                       type="text"
                       placeholder="Company Name *"
                       value={newExp.company}
                       onChange={(e) => setNewExp({ ...newExp, company: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                     <input
                       type="text"
                       placeholder="Designation / Title *"
                       value={newExp.title}
                       onChange={(e) => setNewExp({ ...newExp, title: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -885,41 +885,41 @@ export default function CandidateProfileContent() {
                       type="date"
                       value={newExp.startDate}
                       onChange={(e) => setNewExp({ ...newExp, startDate: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                     <input
                       type="date"
                       value={newExp.endDate}
                       onChange={(e) => setNewExp({ ...newExp, endDate: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                   </div>
                   <textarea
                     placeholder="Responsibilities and key contributions..."
                     value={newExp.description}
                     onChange={(e) => setNewExp({ ...newExp, description: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white resize-none"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937] resize-none"
                   />
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setShowExpForm(false)} className="px-3 py-1.5 text-xs text-slate-400">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">Save</button>
+                    <button type="button" onClick={() => setShowExpForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
+                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
                   </div>
                 </form>
               )}
 
               {profileData.experience.length === 0 ? (
-                <p className="text-xs italic text-slate-400">No employment records added yet.</p>
+                <p className="text-xs italic text-[#57534E]">No employment records added yet.</p>
               ) : (
                 <div className="space-y-3">
                   {profileData.experience.map((exp: any) => (
-                    <div key={exp.id} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 flex items-start justify-between">
+                    <div key={exp.id} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] flex items-start justify-between">
                       <div>
-                        <h4 className="font-bold text-sm text-white">{exp.title}</h4>
-                        <p className="text-xs text-indigo-400 font-semibold">{exp.company}</p>
-                        <p className="text-[11px] text-slate-400 mt-1">{new Date(exp.startDate).toLocaleDateString()} - {exp.endDate ? new Date(exp.endDate).toLocaleDateString() : "Present"}</p>
-                        {exp.description && <p className="text-xs text-slate-300 mt-2">{exp.description}</p>}
+                        <h4 className="font-bold text-sm text-[#1F2937]">{exp.title}</h4>
+                        <p className="text-xs text-[#C2410C] font-semibold">{exp.company}</p>
+                        <p className="text-[11px] text-[#57534E] mt-1">{new Date(exp.startDate).toLocaleDateString()} - {exp.endDate ? new Date(exp.endDate).toLocaleDateString() : "Present"}</p>
+                        {exp.description && <p className="text-xs text-[#334155] mt-2">{exp.description}</p>}
                       </div>
-                      <button onClick={() => handleDeleteExperience(exp.id)} className="p-1.5 text-slate-400 hover:text-red-400">
+                      <button onClick={() => handleDeleteExperience(exp.id)} className="p-1.5 text-[#57534E] hover:text-[#B91C1C]">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -936,32 +936,32 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <GraduationCap className="h-5 w-5 text-indigo-600" /> Education &amp; Academic Achievements
+                  <GraduationCap className="h-5 w-5 text-[#C2410C]" /> Education &amp; Academic Achievements
                 </h2>
                 <button
                   onClick={() => setShowEduForm(!showEduForm)}
-                  className="flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500 transition"
+                  className="flex items-center gap-1 rounded-xl bg-[#F97316] px-3 py-1.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
                 >
                   <Plus className="h-4 w-4" /> Add Education
                 </button>
               </div>
 
               {showEduForm && (
-                <form onSubmit={handleAddEducation} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 space-y-3">
+                <form onSubmit={handleAddEducation} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                       type="text"
                       placeholder="Institution / University *"
                       value={newEdu.institution}
                       onChange={(e) => setNewEdu({ ...newEdu, institution: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                     <input
                       type="text"
                       placeholder="Degree (e.g., B.Tech / Class XII / Class X) *"
                       value={newEdu.degree}
                       onChange={(e) => setNewEdu({ ...newEdu, degree: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -970,26 +970,26 @@ export default function CandidateProfileContent() {
                       placeholder="Field of Study (e.g. Computer Science)"
                       value={newEdu.fieldOfStudy}
                       onChange={(e) => setNewEdu({ ...newEdu, fieldOfStudy: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                     <input
                       type="number"
                       placeholder="End / Passing Year"
                       value={newEdu.endYear}
                       onChange={(e) => setNewEdu({ ...newEdu, endYear: Number(e.target.value) })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                     <input
                       type="text"
                       placeholder="Grade / CGPA / %"
                       value={newEdu.grade}
                       onChange={(e) => setNewEdu({ ...newEdu, grade: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                   </div>
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setShowEduForm(false)} className="px-3 py-1.5 text-xs text-slate-400">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">Save</button>
+                    <button type="button" onClick={() => setShowEduForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
+                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
                   </div>
                 </form>
               )}
@@ -1000,7 +1000,7 @@ export default function CandidateProfileContent() {
                     setNewEdu({ institution: "Central Board", degree: "Class XII (Senior Secondary)", fieldOfStudy: "Science (PCM)", startYear: 2018, endYear: 2020, grade: "88%" });
                     setShowEduForm(true);
                   }}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-indigo-300 hover:bg-slate-800"
+                  className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1 text-[11px] font-semibold text-[#C2410C] hover:bg-[#F3F0EB]"
                 >
                   + Add Class XII Details
                 </button>
@@ -1009,24 +1009,24 @@ export default function CandidateProfileContent() {
                     setNewEdu({ institution: "Secondary Board", degree: "Class X (High School)", fieldOfStudy: "General Subjects", startYear: 2016, endYear: 2018, grade: "90%" });
                     setShowEduForm(true);
                   }}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-indigo-300 hover:bg-slate-800"
+                  className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1 text-[11px] font-semibold text-[#C2410C] hover:bg-[#F3F0EB]"
                 >
                   + Add Class X Details
                 </button>
               </div>
 
               {profileData.education.length === 0 ? (
-                <p className="text-xs italic text-slate-400">No education records added yet.</p>
+                <p className="text-xs italic text-[#57534E]">No education records added yet.</p>
               ) : (
                 <div className="space-y-3">
                   {profileData.education.map((edu: any) => (
-                    <div key={edu.id} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 flex items-start justify-between">
+                    <div key={edu.id} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] flex items-start justify-between">
                       <div>
-                        <h4 className="font-bold text-sm text-white">{edu.degree} {edu.fieldOfStudy ? `in ${edu.fieldOfStudy}` : ""}</h4>
-                        <p className="text-xs text-indigo-400 font-semibold">{edu.institution}</p>
-                        <p className="text-[11px] text-slate-400 mt-1">Passing Year: {edu.endYear} {edu.grade ? `• Grade: ${edu.grade}` : ""}</p>
+                        <h4 className="font-bold text-sm text-[#1F2937]">{edu.degree} {edu.fieldOfStudy ? `in ${edu.fieldOfStudy}` : ""}</h4>
+                        <p className="text-xs text-[#C2410C] font-semibold">{edu.institution}</p>
+                        <p className="text-[11px] text-[#57534E] mt-1">Passing Year: {edu.endYear} {edu.grade ? `• Grade: ${edu.grade}` : ""}</p>
                       </div>
-                      <button onClick={() => handleDeleteEducation(edu.id)} className="p-1.5 text-slate-400 hover:text-red-400">
+                      <button onClick={() => handleDeleteEducation(edu.id)} className="p-1.5 text-[#57534E] hover:text-[#B91C1C]">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -1043,37 +1043,37 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <FolderGit2 className="h-5 w-5 text-indigo-600" /> Projects &amp; Internships
+                  <FolderGit2 className="h-5 w-5 text-[#C2410C]" /> Projects &amp; Internships
                 </h2>
                 <button
                   onClick={() => setShowProjForm(!showProjForm)}
-                  className="flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500 transition"
+                  className="flex items-center gap-1 rounded-xl bg-[#F97316] px-3 py-1.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
                 >
                   <Plus className="h-4 w-4" /> Add Project / Internship
                 </button>
               </div>
 
               {showProjForm && (
-                <form onSubmit={handleAddProject} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 space-y-3">
+                <form onSubmit={handleAddProject} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] space-y-3">
                   <input
                     type="text"
                     placeholder="Project Title / Role Name *"
                     value={newProj.name}
                     onChange={(e) => setNewProj({ ...newProj, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                   />
                   <textarea
                     placeholder="Project description, responsibilities, impact..."
                     value={newProj.description}
                     onChange={(e) => setNewProj({ ...newProj, description: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white resize-none"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937] resize-none"
                   />
                   <input
                     type="text"
                     placeholder="Technologies Used (e.g. React, Next.js, Node.js)"
                     value={newProj.technologies}
                     onChange={(e) => setNewProj({ ...newProj, technologies: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -1081,47 +1081,47 @@ export default function CandidateProfileContent() {
                       placeholder="Project URL / Live Demo Link (Optional)"
                       value={newProj.liveUrl}
                       onChange={(e) => setNewProj({ ...newProj, liveUrl: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                     <input
                       type="url"
                       placeholder="GitHub / Repository Link (Optional)"
                       value={newProj.githubUrl}
                       onChange={(e) => setNewProj({ ...newProj, githubUrl: e.target.value })}
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                     />
                   </div>
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setShowProjForm(false)} className="px-3 py-1.5 text-xs text-slate-400">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">Save</button>
+                    <button type="button" onClick={() => setShowProjForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
+                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
                   </div>
                 </form>
               )}
 
               {profileData.projects.length === 0 ? (
-                <p className="text-xs italic text-slate-400">No project/internship records added yet.</p>
+                <p className="text-xs italic text-[#57534E]">No project/internship records added yet.</p>
               ) : (
                 <div className="space-y-3">
                   {profileData.projects.map((proj: any) => (
-                    <div key={proj.id} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 flex items-start justify-between">
+                    <div key={proj.id} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] flex items-start justify-between">
                       <div>
-                        <h4 className="font-bold text-sm text-white flex items-center gap-2">
+                        <h4 className="font-bold text-sm text-[#1F2937] flex items-center gap-2">
                           {proj.name}
                           {proj.liveUrl && (
-                            <a href={proj.liveUrl.startsWith("http") ? proj.liveUrl : `https://${proj.liveUrl}`} target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300">
+                            <a href={proj.liveUrl.startsWith("http") ? proj.liveUrl : `https://${proj.liveUrl}`} target="_blank" rel="noreferrer" className="text-[#C2410C] hover:text-[#C2410C]">
                               <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                           )}
                           {proj.githubUrl && (
-                            <a href={proj.githubUrl.startsWith("http") ? proj.githubUrl : `https://${proj.githubUrl}`} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white">
+                            <a href={proj.githubUrl.startsWith("http") ? proj.githubUrl : `https://${proj.githubUrl}`} target="_blank" rel="noreferrer" className="text-[#57534E] hover:text-[#1F2937]">
                               <FolderGit2 className="h-3.5 w-3.5" />
                             </a>
                           )}
                         </h4>
-                        {proj.technologies && <p className="text-xs text-indigo-400 mt-0.5">Tech: {proj.technologies}</p>}
-                        {proj.description && <p className="text-xs text-slate-300 mt-1">{proj.description}</p>}
+                        {proj.technologies && <p className="text-xs text-[#C2410C] mt-0.5">Tech: {proj.technologies}</p>}
+                        {proj.description && <p className="text-xs text-[#334155] mt-1">{proj.description}</p>}
                       </div>
-                      <button onClick={() => handleDeleteProject(proj.id)} className="p-1.5 text-slate-400 hover:text-red-400">
+                      <button onClick={() => handleDeleteProject(proj.id)} className="p-1.5 text-[#57534E] hover:text-[#B91C1C]">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -1138,64 +1138,64 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <Award className="h-5 w-5 text-indigo-600" /> Accomplishments &amp; Certifications
+                  <Award className="h-5 w-5 text-[#C2410C]" /> Accomplishments &amp; Certifications
                 </h2>
                 <button
                   onClick={() => setShowCertForm(!showCertForm)}
-                  className="flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500 transition"
+                  className="flex items-center gap-1 rounded-xl bg-[#F97316] px-3 py-1.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
                 >
                   <Plus className="h-4 w-4" /> Add Accomplishment
                 </button>
               </div>
 
               {showCertForm && (
-                <form onSubmit={handleAddCertification} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 space-y-3">
+                <form onSubmit={handleAddCertification} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] space-y-3">
                   <input
                     type="text"
                     placeholder="Certification / Award / Exam Name *"
                     value={newCert.name}
                     onChange={(e) => setNewCert({ ...newCert, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                   />
                   <input
                     type="text"
                     placeholder="Issuing Organization / Body"
                     value={newCert.issuingOrganization}
                     onChange={(e) => setNewCert({ ...newCert, issuingOrganization: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                   />
                   <input
                     type="url"
                     placeholder="Credential / Certificate Verification Link (Optional)"
                     value={newCert.credentialUrl}
                     onChange={(e) => setNewCert({ ...newCert, credentialUrl: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                   />
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setShowCertForm(false)} className="px-3 py-1.5 text-xs text-slate-400">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">Save</button>
+                    <button type="button" onClick={() => setShowCertForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
+                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
                   </div>
                 </form>
               )}
 
               {profileData.certifications.length === 0 ? (
-                <p className="text-xs italic text-slate-400">No accomplishments added yet.</p>
+                <p className="text-xs italic text-[#57534E]">No accomplishments added yet.</p>
               ) : (
                 <div className="space-y-3">
                   {profileData.certifications.map((cert: any) => (
-                    <div key={cert.id} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 flex items-start justify-between">
+                    <div key={cert.id} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] flex items-start justify-between">
                       <div>
-                        <h4 className="font-bold text-sm text-white flex items-center gap-2">
+                        <h4 className="font-bold text-sm text-[#1F2937] flex items-center gap-2">
                           {cert.name}
                           {cert.credentialUrl && (
-                            <a href={cert.credentialUrl.startsWith("http") ? cert.credentialUrl : `https://${cert.credentialUrl}`} target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300">
+                            <a href={cert.credentialUrl.startsWith("http") ? cert.credentialUrl : `https://${cert.credentialUrl}`} target="_blank" rel="noreferrer" className="text-[#C2410C] hover:text-[#C2410C]">
                               <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                           )}
                         </h4>
-                        <p className="text-xs text-indigo-400 font-semibold">{cert.issuingOrganization}</p>
+                        <p className="text-xs text-[#C2410C] font-semibold">{cert.issuingOrganization}</p>
                       </div>
-                      <button onClick={() => handleDeleteCertification(cert.id)} className="p-1.5 text-slate-400 hover:text-red-400">
+                      <button onClick={() => handleDeleteCertification(cert.id)} className="p-1.5 text-[#57534E] hover:text-[#B91C1C]">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -1212,26 +1212,26 @@ export default function CandidateProfileContent() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                  <LanguagesIcon className="h-5 w-5 text-indigo-600" /> Languages Known
+                  <LanguagesIcon className="h-5 w-5 text-[#C2410C]" /> Languages Known
                 </h2>
                 <button
                   onClick={() => setShowLangForm(!showLangForm)}
-                  className="flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-500 transition"
+                  className="flex items-center gap-1 rounded-xl bg-[#F97316] px-3 py-1.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
                 >
                   <Plus className="h-4 w-4" /> Add Language
                 </button>
               </div>
 
               {showLangForm && (
-                <form onSubmit={handleAddLanguage} className="p-4 rounded-2xl border border-slate-800 bg-slate-950 space-y-3">
+                <form onSubmit={handleAddLanguage} className="p-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] space-y-3">
                   <input
                     type="text"
                     placeholder="Language Name (e.g., English, Hindi) *"
                     value={newLang.language}
                     onChange={(e) => setNewLang({ ...newLang, language: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-xs text-[#1F2937]"
                   />
-                  <div className="flex items-center gap-4 text-xs text-slate-300">
+                  <div className="flex items-center gap-4 text-xs text-[#334155]">
                     <label className="flex items-center gap-1">
                       <input type="checkbox" checked={newLang.canRead} onChange={(e) => setNewLang({ ...newLang, canRead: e.target.checked })} /> Read
                     </label>
@@ -1243,20 +1243,20 @@ export default function CandidateProfileContent() {
                     </label>
                   </div>
                   <div className="flex justify-end gap-2">
-                    <button type="button" onClick={() => setShowLangForm(false)} className="px-3 py-1.5 text-xs text-slate-400">Cancel</button>
-                    <button type="submit" className="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white">Save</button>
+                    <button type="button" onClick={() => setShowLangForm(false)} className="px-3 py-1.5 text-xs text-[#57534E]">Cancel</button>
+                    <button type="submit" className="rounded-xl bg-[#F97316] px-4 py-1.5 text-xs font-bold text-[#1F2937]">Save</button>
                   </div>
                 </form>
               )}
 
               {profileData.languages.length === 0 ? (
-                <p className="text-xs italic text-slate-400">No languages added yet.</p>
+                <p className="text-xs italic text-[#57534E]">No languages added yet.</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {profileData.languages.map((lang: any) => (
-                    <span key={lang.id} className="rounded-xl px-3 py-1 text-xs border border-slate-800 bg-slate-950 text-slate-200 flex items-center gap-2">
+                    <span key={lang.id} className="rounded-xl px-3 py-1 text-xs border border-[#E7E5E4] bg-[#FFFFFF] text-[#1F2937] flex items-center gap-2">
                       {lang.language} ({[lang.canRead && "Read", lang.canWrite && "Write", lang.canSpeak && "Speak"].filter(Boolean).join(", ")})
-                      <button onClick={() => handleDeleteLanguage(lang.id)} className="text-slate-500 hover:text-red-400">
+                      <button onClick={() => handleDeleteLanguage(lang.id)} className="text-[#57534E] hover:text-[#B91C1C]">
                         <X className="h-3 w-3" />
                       </button>
                     </span>
@@ -1275,9 +1275,9 @@ export default function CandidateProfileContent() {
             <h2 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>My Job Applications ({applications.length})</h2>
             {applications.length === 0 ? (
               <div className="text-center py-8">
-                <Briefcase className="h-10 w-10 mx-auto text-gray-400 mb-2" />
+                <Briefcase className="h-10 w-10 mx-auto text-[#57534E] mb-2" />
                 <p className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>No job applications yet.</p>
-                <Link href="/jobs" className="text-xs text-indigo-600 hover:underline mt-1 block font-semibold">
+                <Link href="/jobs" className="text-xs text-[#C2410C] hover:underline mt-1 block font-semibold">
                   Browse open roles &amp; apply now →
                 </Link>
               </div>
@@ -1287,7 +1287,7 @@ export default function CandidateProfileContent() {
                   <div key={app.id} className="p-4 rounded-2xl border flex items-center justify-between gap-4" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
                     <div>
                       <h4 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>{app.job?.title || "Applied Job"}</h4>
-                      <p className="text-xs text-gray-500">{app.job?.company?.name || "Company"}</p>
+                      <p className="text-xs text-[#57534E]">{app.job?.company?.name || "Company"}</p>
                     </div>
                     <span className={`px-3 py-1 rounded-full text-xs font-bold border ${STATUS_STYLES[app.status] || STATUS_STYLES.APPLIED}`}>
                       {app.status}
@@ -1306,7 +1306,7 @@ export default function CandidateProfileContent() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                <FileText className="h-5 w-5 text-indigo-600" /> Resume Document &amp; ATS Center
+                <FileText className="h-5 w-5 text-[#C2410C]" /> Resume Document &amp; ATS Center
               </h2>
               <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                 Upload your latest resume (PDF/DOCX up to 2MB) or build a formatted resume dynamically.
@@ -1316,14 +1316,14 @@ export default function CandidateProfileContent() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => window.print()}
-                className="flex items-center gap-1.5 rounded-xl border border-indigo-500/50 bg-indigo-950/60 px-4 py-2.5 text-xs font-bold text-indigo-300 hover:bg-indigo-900/60 transition"
+                className="flex items-center gap-1.5 rounded-xl border border-[#FDBA74] bg-[#FFF7ED] px-4 py-2.5 text-xs font-bold text-[#C2410C] hover:bg-[#FFEDD5] transition"
               >
                 <Sparkles className="h-4 w-4" /> Print / Export PDF Resume
               </button>
               <button
                 onClick={() => resumeInputRef.current?.click()}
                 disabled={uploadingResume}
-                className="flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition"
+                className="flex items-center gap-2 rounded-xl bg-[#F97316] px-5 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
               >
                 <Upload className="h-4 w-4" />
                 {uploadingResume ? "Uploading..." : "Upload Resume"}
@@ -1334,12 +1334,12 @@ export default function CandidateProfileContent() {
           {profileData.resume?.url || profileData.resumeUrl ? (
             <div className="p-4 rounded-2xl border flex items-center justify-between" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
               <div className="flex items-center gap-3">
-                <FileText className="h-8 w-8 text-indigo-600" />
+                <FileText className="h-8 w-8 text-[#C2410C]" />
                 <div>
                   <p className="font-bold text-xs" style={{ color: "var(--color-text)" }}>
                     {profileData.resume?.originalName || profileData.resumeOriginalName || "Candidate_Resume.pdf"}
                   </p>
-                  <p className="text-[10px] text-gray-500">Resume attached &amp; active (Max 2MB supported)</p>
+                  <p className="text-[10px] text-[#57534E]">Resume attached &amp; active (Max 2MB supported)</p>
                 </div>
               </div>
 
@@ -1348,14 +1348,14 @@ export default function CandidateProfileContent() {
                   href={profileData.resume?.url || profileData.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-xl transition"
+                  className="p-2 text-[#C2410C] hover:bg-[#FFF7ED] rounded-xl transition"
                   title="Download / View"
                 >
                   <Download className="h-4 w-4" />
                 </a>
                 <button
                   onClick={handleResumeDelete}
-                  className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-xl transition"
+                  className="p-2 text-[#B91C1C] hover:bg-red-50 rounded-xl transition"
                   title="Remove Resume"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -1364,12 +1364,12 @@ export default function CandidateProfileContent() {
             </div>
           ) : (
             <div className="border-2 border-dashed rounded-3xl p-10 text-center space-y-3" style={{ borderColor: "var(--color-border)" }}>
-              <Upload className="h-10 w-10 text-indigo-600 mx-auto" />
+              <Upload className="h-10 w-10 text-[#C2410C] mx-auto" />
               <p className="font-bold text-sm" style={{ color: "var(--color-text)" }}>No resume uploaded yet</p>
-              <p className="text-xs text-gray-500 max-w-sm mx-auto">Upload PDF, DOC, or DOCX format (up to 2MB) to boost your profile score.</p>
+              <p className="text-xs text-[#57534E] max-w-sm mx-auto">Upload PDF, DOC, or DOCX format (up to 2MB) to boost your profile score.</p>
               <button
                 onClick={() => resumeInputRef.current?.click()}
-                className="rounded-xl bg-indigo-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition inline-block"
+                className="rounded-xl bg-[#F97316] px-6 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition inline-block"
               >
                 Upload File
               </button>
@@ -1377,40 +1377,40 @@ export default function CandidateProfileContent() {
           )}
 
           {/* Generated Formatted Resume Builder View */}
-          <div className="pt-6 border-t border-slate-800 space-y-4 print:p-0 print:border-none">
+          <div className="pt-6 border-t border-[#E7E5E4] space-y-4 print:p-0 print:border-none">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-indigo-400" /> Formatted Profile Resume Preview
+              <h3 className="text-sm font-bold text-[#1F2937] flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#C2410C]" /> Formatted Profile Resume Preview
               </h3>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-500 transition shadow-sm"
+                className="rounded-xl bg-[#F97316] px-4 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-sm"
               >
                 Print / Export PDF
               </button>
             </div>
 
-            <div className="p-8 rounded-2xl border border-slate-800 bg-slate-950 text-slate-200 space-y-6 shadow-xl print:bg-white print:text-black print:border-none print:shadow-none">
-              <div className="border-b border-slate-800 pb-4 print:border-black">
-                <h1 className="text-2xl font-extrabold text-white print:text-black">{basic.fullName || user?.fullName}</h1>
-                <p className="text-sm font-bold text-indigo-400 print:text-gray-800 mt-0.5">{basic.headline || "Professional Candidate"}</p>
-                <p className="text-xs text-slate-400 print:text-gray-600 mt-1">
+            <div className="p-8 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] text-[#1F2937] space-y-6 shadow-xl print:bg-white print:text-black print:border-none print:shadow-none">
+              <div className="border-b border-[#E7E5E4] pb-4 print:border-black">
+                <h1 className="text-2xl font-extrabold text-[#1F2937] print:text-black">{basic.fullName || user?.fullName}</h1>
+                <p className="text-sm font-bold text-[#C2410C] print:text-[#1F2937] mt-0.5">{basic.headline || "Professional Candidate"}</p>
+                <p className="text-xs text-[#57534E] print:text-[#334155] mt-1">
                   {basic.email || user?.email} • {basic.phone || "Phone N/A"} • {basic.location || "Location N/A"}
                 </p>
               </div>
 
               {basic.summary && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400 print:text-gray-700 mb-1">Profile Summary</h4>
-                  <p className="text-xs leading-relaxed text-slate-300 print:text-black">{basic.summary}</p>
+                  <h4 className="text-xs font-bold uppercase text-[#57534E] print:text-[#334155] mb-1">Profile Summary</h4>
+                  <p className="text-xs leading-relaxed text-[#334155] print:text-black">{basic.summary}</p>
                 </div>
               )}
 
               {profileData.skills.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400 print:text-gray-700 mb-1">Technical &amp; Key Skills</h4>
-                  <p className="text-xs text-indigo-300 print:text-black font-semibold">
+                  <h4 className="text-xs font-bold uppercase text-[#57534E] print:text-[#334155] mb-1">Technical &amp; Key Skills</h4>
+                  <p className="text-xs text-[#C2410C] print:text-black font-semibold">
                     {profileData.skills.map((s: any) => s.name || s).join(" • ")}
                   </p>
                 </div>
@@ -1418,17 +1418,17 @@ export default function CandidateProfileContent() {
 
               {profileData.experience?.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400 print:text-gray-700 mb-2">Work Experience</h4>
+                  <h4 className="text-xs font-bold uppercase text-[#57534E] print:text-[#334155] mb-2">Work Experience</h4>
                   <div className="space-y-3">
                     {profileData.experience.map((exp: any) => (
                       <div key={exp.id}>
-                        <div className="flex justify-between text-xs font-bold text-white print:text-black">
+                        <div className="flex justify-between text-xs font-bold text-[#1F2937] print:text-black">
                           <span>{exp.title} - {exp.company}</span>
-                          <span className="text-slate-400 print:text-gray-600 font-normal">
+                          <span className="text-[#57534E] print:text-[#334155] font-normal">
                             {new Date(exp.startDate).toLocaleDateString()} - {exp.endDate ? new Date(exp.endDate).toLocaleDateString() : "Present"}
                           </span>
                         </div>
-                        {exp.description && <p className="text-xs text-slate-300 print:text-gray-800 mt-1">{exp.description}</p>}
+                        {exp.description && <p className="text-xs text-[#334155] print:text-[#1F2937] mt-1">{exp.description}</p>}
                       </div>
                     ))}
                   </div>
@@ -1437,14 +1437,14 @@ export default function CandidateProfileContent() {
 
               {profileData.education?.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400 print:text-gray-700 mb-2">Education</h4>
+                  <h4 className="text-xs font-bold uppercase text-[#57534E] print:text-[#334155] mb-2">Education</h4>
                   <div className="space-y-2">
                     {profileData.education.map((edu: any) => (
-                      <div key={edu.id} className="flex justify-between text-xs text-slate-300 print:text-black">
+                      <div key={edu.id} className="flex justify-between text-xs text-[#334155] print:text-black">
                         <div>
-                          <span className="font-bold text-white print:text-black">{edu.degree}</span> - {edu.institution}
+                          <span className="font-bold text-[#1F2937] print:text-black">{edu.degree}</span> - {edu.institution}
                         </div>
-                        <span className="text-slate-400 print:text-gray-600">Year: {edu.endYear}</span>
+                        <span className="text-[#57534E] print:text-[#334155]">Year: {edu.endYear}</span>
                       </div>
                     ))}
                   </div>
@@ -1453,12 +1453,12 @@ export default function CandidateProfileContent() {
 
               {profileData.projects?.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400 print:text-gray-700 mb-2">Projects &amp; Internships</h4>
+                  <h4 className="text-xs font-bold uppercase text-[#57534E] print:text-[#334155] mb-2">Projects &amp; Internships</h4>
                   <div className="space-y-2">
                     {profileData.projects.map((proj: any) => (
                       <div key={proj.id} className="text-xs">
-                        <div className="font-bold text-white print:text-black">{proj.name}</div>
-                        {proj.description && <p className="text-slate-300 print:text-gray-800 mt-0.5">{proj.description}</p>}
+                        <div className="font-bold text-[#1F2937] print:text-black">{proj.name}</div>
+                        {proj.description && <p className="text-[#334155] print:text-[#1F2937] mt-0.5">{proj.description}</p>}
                       </div>
                     ))}
                   </div>
@@ -1472,12 +1472,12 @@ export default function CandidateProfileContent() {
       {/* EDIT BASIC PROFILE / SUMMARY / PREFERENCES MODAL */}
       {showBasicModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-xl rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8 space-y-6 text-slate-100 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <Edit2 className="h-5 w-5 text-indigo-500" /> Edit Candidate Profile Details
+          <div className="w-full max-w-xl rounded-3xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 sm:p-8 space-y-6 text-[#1F2937] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-4">
+              <h3 className="text-lg font-bold text-[#1F2937] flex items-center gap-2">
+                <Edit2 className="h-5 w-5 text-[#C2410C]" /> Edit Candidate Profile Details
               </h3>
-              <button onClick={() => setShowBasicModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowBasicModal(false)} className="text-[#57534E] hover:text-[#1F2937]">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -1485,56 +1485,56 @@ export default function CandidateProfileContent() {
             <form onSubmit={handleSaveBasic} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Full Name</label>
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Full Name</label>
                   <input
                     type="text"
                     value={basicForm.fullName}
                     onChange={(e) => setBasicForm({ ...basicForm, fullName: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Headline / Target Role</label>
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Headline / Target Role</label>
                   <input
                     type="text"
                     value={basicForm.headline}
                     onChange={(e) => setBasicForm({ ...basicForm, headline: e.target.value })}
                     placeholder="e.g. Full Stack Developer"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Phone Number</label>
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Phone Number</label>
                   <input
                     type="text"
                     value={basicForm.phone}
                     onChange={(e) => setBasicForm({ ...basicForm, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Current Location</label>
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Current Location</label>
                   <input
                     type="text"
                     value={basicForm.location}
                     onChange={(e) => setBasicForm({ ...basicForm, location: e.target.value })}
                     placeholder="Bangalore, India"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Preferred Work Type</label>
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Preferred Work Type</label>
                   <select
                     value={basicForm.preferredWorkType}
                     onChange={(e) => setBasicForm({ ...basicForm, preferredWorkType: e.target.value })}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                   >
                     <option value="REMOTE">Remote</option>
                     <option value="ONSITE">Onsite</option>
@@ -1542,54 +1542,54 @@ export default function CandidateProfileContent() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Profile Photo / Image URL</label>
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Profile Photo / Image URL</label>
                   <input
                     type="text"
                     value={basicForm.profilePhotoUrl || ""}
                     onChange={(e) => setBasicForm({ ...basicForm, profilePhotoUrl: e.target.value })}
                     placeholder="https://example.com/avatar.jpg"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Resume URL / Link</label>
+                <label className="block text-xs font-semibold text-[#57534E] mb-1">Resume URL / Link</label>
                 <input
                   type="text"
                   value={basicForm.resumeUrl || ""}
                   onChange={(e) => setBasicForm({ ...basicForm, resumeUrl: e.target.value })}
                   placeholder="https://example.com/resume.pdf"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-semibold text-slate-400">Profile Summary</label>
-                  <span className="text-[11px] text-indigo-400">{(basicForm.summary || "").length} characters</span>
+                  <label className="block text-xs font-semibold text-[#57534E]">Profile Summary</label>
+                  <span className="text-[11px] text-[#C2410C]">{(basicForm.summary || "").length} characters</span>
                 </div>
                 <textarea
                   rows={4}
                   value={basicForm.summary}
                   onChange={(e) => setBasicForm({ ...basicForm, summary: e.target.value })}
                   placeholder="Highlight your background, core technical strengths, key accomplishments, and career goals..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white resize-none"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937] resize-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[#E7E5E4]">
                 <button
                   type="button"
                   onClick={() => setShowBasicModal(false)}
-                  className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800"
+                  className="rounded-xl border border-[#D6D3D1] px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-[#F3F0EB]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingBasic}
-                  className="rounded-xl bg-indigo-600 px-6 py-2 text-xs font-bold text-white hover:bg-indigo-500 transition disabled:opacity-50"
+                  className="rounded-xl bg-[#F97316] px-6 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition disabled:opacity-50"
                 >
                   {savingBasic ? "Saving..." : "Save Profile Details"}
                 </button>

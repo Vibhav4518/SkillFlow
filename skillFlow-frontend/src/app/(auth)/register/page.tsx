@@ -104,7 +104,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setRole("CANDIDATE")}
               className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition ${
-                role === "CANDIDATE" ? "bg-indigo-600 text-white shadow-sm" : ""
+                role === "CANDIDATE" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : ""
               }`}
               style={role !== "CANDIDATE" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -114,7 +114,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setRole("EMPLOYER")}
               className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition ${
-                role === "EMPLOYER" ? "bg-indigo-600 text-white shadow-sm" : ""
+                role === "EMPLOYER" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : ""
               }`}
               style={role !== "EMPLOYER" ? { color: "var(--color-text-muted)" } : {}}
             >
@@ -137,7 +137,7 @@ export default function RegisterPage() {
                 className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                 style={inputStyle}
               />
-              {fieldErrors.fullName && <p className="text-xs text-red-500 mt-1">{fieldErrors.fullName}</p>}
+              {fieldErrors.fullName && <p className="text-xs text-[#B91C1C] mt-1">{fieldErrors.fullName}</p>}
             </div>
 
             {/* Email */}
@@ -152,7 +152,7 @@ export default function RegisterPage() {
                 className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                 style={inputStyle}
               />
-              {fieldErrors.email && <p className="text-xs text-red-500 mt-1">{fieldErrors.email}</p>}
+              {fieldErrors.email && <p className="text-xs text-[#B91C1C] mt-1">{fieldErrors.email}</p>}
             </div>
 
             {/* Employer / Organization Specific Fields */}
@@ -169,7 +169,7 @@ export default function RegisterPage() {
                     className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                     style={inputStyle}
                   />
-                  {fieldErrors.companyName && <p className="text-xs text-red-500 mt-1">{fieldErrors.companyName}</p>}
+                  {fieldErrors.companyName && <p className="text-xs text-[#B91C1C] mt-1">{fieldErrors.companyName}</p>}
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -228,7 +228,7 @@ export default function RegisterPage() {
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              {fieldErrors.password && <p className="text-xs text-red-500 mt-1">{fieldErrors.password}</p>}
+              {fieldErrors.password && <p className="text-xs text-[#B91C1C] mt-1">{fieldErrors.password}</p>}
             </div>
 
             {/* Confirm Password */}
@@ -248,13 +248,13 @@ export default function RegisterPage() {
                   {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              {fieldErrors.confirmPassword && <p className="text-xs text-red-500 mt-1">{fieldErrors.confirmPassword}</p>}
+              {fieldErrors.confirmPassword && <p className="text-xs text-[#B91C1C] mt-1">{fieldErrors.confirmPassword}</p>}
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#F97316] py-3 text-sm font-bold text-[#1F2937] shadow-sm hover:bg-[#EA580C] transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> Creating Account...</>
@@ -265,10 +265,10 @@ export default function RegisterPage() {
           </form>
 
           {/* Divider */}
-          <div className="my-6 flex items-center gap-3 text-xs text-gray-400">
-            <div className="flex-1 border-t border-gray-200 dark:border-gray-800" />
+          <div className="my-6 flex items-center gap-3 text-xs text-[#57534E]">
+            <div className="flex-1 border-t border-gray-200" />
             <span>OR CONTINUE WITH</span>
-            <div className="flex-1 border-t border-gray-200 dark:border-gray-800" />
+            <div className="flex-1 border-t border-gray-200" />
           </div>
 
           {/* Google Sign-Up */}
@@ -277,7 +277,7 @@ export default function RegisterPage() {
             onClick={() => {
               toast.info("Google Sign-In will be integrated in a future release.");
             }}
-            className="w-full flex items-center justify-center gap-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-800 py-2.5 px-4 text-xs font-bold text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700 transition shadow-sm"
+            className="w-full flex items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white py-2.5 px-4 text-xs font-bold text-[#334155] hover:bg-gray-50 transition shadow-sm"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -290,7 +290,7 @@ export default function RegisterPage() {
 
           <div className="mt-6 text-center text-xs" style={{ color: "var(--color-text-muted)" }}>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">Sign In</Link>
+            <Link href="/login" className="font-semibold text-[#C2410C] hover:text-[#C2410C]">Sign In</Link>
           </div>
         </div>
       </div>

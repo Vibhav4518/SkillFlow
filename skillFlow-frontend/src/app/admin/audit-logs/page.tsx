@@ -9,18 +9,18 @@ import { ArrowLeft, ShieldCheck, RefreshCw, Search, ChevronLeft, ChevronRight, I
 function getActionBadgeStyle(action: string) {
   const act = (action || "").toUpperCase();
   if (act.includes("DELETE") || act.includes("REJECT") || act.includes("SUSPEND")) {
-    return "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800";
+    return "bg-red-50 text-red-700 border-red-200";
   }
   if (act.includes("CREATE") || act.includes("REGISTER") || act.includes("POST")) {
-    return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800";
+    return "bg-blue-50 text-blue-700 border-blue-200";
   }
   if (act.includes("VERIFY") || act.includes("APPROVE") || act.includes("SELECT")) {
-    return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800";
+    return "bg-emerald-50 text-emerald-700 border-emerald-200";
   }
   if (act.includes("UPDATE") || act.includes("EDIT")) {
-    return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800";
+    return "bg-amber-50 text-amber-700 border-amber-200";
   }
-  return "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800";
+  return "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]";
 }
 
 function AdminAuditLogsContent() {
@@ -81,7 +81,7 @@ function AdminAuditLogsContent() {
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Dashboard
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-              <ShieldCheck className="h-7 w-7 text-indigo-600 dark:text-indigo-400" /> Platform Audit Logs
+              <ShieldCheck className="h-7 w-7 text-[#C2410C]" /> Platform Audit Logs
             </h1>
             <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>
               Immutable record of security events, administrative decisions, and data mutations ({total} total logs)
@@ -100,7 +100,7 @@ function AdminAuditLogsContent() {
         {/* Filter Controls */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search audit trail by action, entity ID, or actor..."
@@ -129,11 +129,11 @@ function AdminAuditLogsContent() {
         {/* Main Content */}
         {loading ? (
           <div className="flex min-h-[300px] items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
           </div>
         ) : logs.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <ShieldCheck className="h-10 w-10 text-indigo-400 mx-auto mb-3" />
+            <ShieldCheck className="h-10 w-10 text-[#C2410C] mx-auto mb-3" />
             <h3 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>No audit records found</h3>
             <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>Administrative and security events will automatically appear here.</p>
           </div>
@@ -241,7 +241,7 @@ function AdminAuditLogsContent() {
               <div className="flex justify-end pt-2">
                 <button
                   onClick={() => setSelectedMeta(null)}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition"
+                  className="px-4 py-2 rounded-xl bg-[#F97316] text-[#1F2937] text-xs font-semibold hover:bg-[#EA580C] transition"
                 >
                   Close
                 </button>

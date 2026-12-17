@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";
-import { ThemeProvider } from "@/context/ThemeContext";
 import { ToastProvider } from "@/context/ToastContext";
 
 const geistSans = Geist({
@@ -39,37 +38,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        {/* Flash-free theme initialization */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('skillflow-theme') || 'system';
-                  var resolved = theme === 'dark' ? 'dark' :
-                    theme === 'light' ? 'light' :
-                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-                  document.documentElement.classList.add(resolved);
-                  document.documentElement.setAttribute('data-theme', resolved);
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-          <AuthProvider>
-            <ToastProvider>
-              <Navbar />
-              <div className="flex-1 flex flex-col">{children}</div>
-              <Footer />
-            </ToastProvider>
-          </AuthProvider>
-        </ThemeProvider>
+      <body className="min-h-full flex flex-col bg-[#FAF9F7] text-[#1F2937]">
+        <AuthProvider>
+          <ToastProvider>
+            <Navbar />
+            <div className="flex-1 flex flex-col">{children}</div>
+            <Footer />
+          </ToastProvider>
+        </AuthProvider>
       </body>
     </html>
   );

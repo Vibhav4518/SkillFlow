@@ -14,7 +14,7 @@ export default function EmployerCompanyPage() {
   return (
     <ProtectedRoute allowedRoles={["EMPLOYER"]}>
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#F97316] border-t-transparent" />
       </div>
     </ProtectedRoute>
   );

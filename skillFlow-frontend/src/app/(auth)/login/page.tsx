@@ -64,7 +64,7 @@ export default function LoginPage() {
           }}
         >
           <div className="text-center mb-8">
-            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-white mb-4">
+            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F97316] text-[#1F2937] mb-4">
               <LogIn className="h-7 w-7" />
             </div>
             <h1 className="text-2xl font-extrabold" style={{ color: "var(--color-text)" }}>
@@ -108,7 +108,7 @@ export default function LoginPage() {
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                  className="text-xs font-semibold text-[#C2410C] hover:text-[#C2410C]"
                 >
                   Forgot Password?
                 </Link>
@@ -140,13 +140,13 @@ export default function LoginPage() {
             </div>
 
             {fieldError && (
-              <p className="text-xs font-medium text-red-500">{fieldError}</p>
+              <p className="text-xs font-medium text-[#B91C1C]">{fieldError}</p>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#F97316] py-3 text-sm font-bold text-[#1F2937] shadow-sm hover:bg-[#EA580C] transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> Signing in...</>
@@ -157,10 +157,10 @@ export default function LoginPage() {
           </form>
 
           {/* Divider */}
-          <div className="my-6 flex items-center gap-3 text-xs text-gray-400">
-            <div className="flex-1 border-t border-gray-200 dark:border-gray-800" />
+          <div className="my-6 flex items-center gap-3 text-xs text-[#57534E]">
+            <div className="flex-1 border-t border-gray-200" />
             <span>OR CONTINUE WITH</span>
-            <div className="flex-1 border-t border-gray-200 dark:border-gray-800" />
+            <div className="flex-1 border-t border-gray-200" />
           </div>
 
           {/* Google Sign-In */}
@@ -169,7 +169,7 @@ export default function LoginPage() {
             onClick={() => {
               toast.info("Google Sign-In will be integrated in a future release.");
             }}
-            className="w-full flex items-center justify-center gap-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-800 py-2.5 px-4 text-xs font-bold text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700 transition shadow-sm"
+            className="w-full flex items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white py-2.5 px-4 text-xs font-bold text-[#334155] hover:bg-gray-50 transition shadow-sm"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -182,7 +182,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center text-xs" style={{ color: "var(--color-text-muted)" }}>
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
+            <Link href="/register" className="font-semibold text-[#C2410C] hover:text-[#C2410C]">
               Create an account
             </Link>
           </div>

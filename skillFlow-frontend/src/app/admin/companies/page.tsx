@@ -130,7 +130,7 @@ function AdminCompaniesContent() {
                 type="checkbox"
                 checked={selectedIds.length === companies.length && companies.length > 0}
                 onChange={handleSelectAll}
-                className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
               />
               <span>Select All ({selectedIds.length} / {companies.length} selected)</span>
             </label>
@@ -162,11 +162,11 @@ function AdminCompaniesContent() {
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-indigo-600 border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#F97316] border-t-transparent" />
           </div>
         ) : companies.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <Building2 className="h-10 w-10 mx-auto mb-3 text-slate-400" />
+            <Building2 className="h-10 w-10 mx-auto mb-3 text-[#57534E]" />
             <p className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>No companies found.</p>
           </div>
         ) : (
@@ -187,19 +187,19 @@ function AdminCompaniesContent() {
                   const status = c.verificationStatus === "APPROVED" ? "VERIFIED" : (c.verificationStatus || "PENDING");
 
                   return (
-                    <tr key={c.id} className={`border-b transition ${isSelected ? "bg-indigo-50/20 dark:bg-indigo-950/20" : "hover:opacity-80"}`} style={{ borderColor: "var(--color-border)" }}>
+                    <tr key={c.id} className={`border-b transition ${isSelected ? "bg-[#FFF7ED]" : "hover:opacity-80"}`} style={{ borderColor: "var(--color-border)" }}>
                       <td className="px-4 py-4">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleToggleSelect(c.id)}
-                          className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                         />
                       </td>
                       <td className="px-6 py-4">
                         <Link
                           href={`/companies/${c.id}`}
-                          className="font-bold text-sm text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5"
+                          className="font-bold text-sm text-[#C2410C] hover:underline flex items-center gap-1.5"
                           title="Click to view company profile & applications"
                         >
                           <span>{c.name}</span>
@@ -214,16 +214,16 @@ function AdminCompaniesContent() {
                       <td className="px-6 py-4" style={{ color: "var(--color-text-muted)" }}>
                         <p className="font-medium">{c.location || "Location not specified"}</p>
                         {c.websiteUrl && (
-                          <a href={c.websiteUrl} target="_blank" rel="noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline truncate block">
+                          <a href={c.websiteUrl} target="_blank" rel="noreferrer" className="text-[#1D4ED8] hover:underline truncate block">
                             {c.websiteUrl}
                           </a>
                         )}
                       </td>
                       <td className="px-6 py-4">
                         <span className={`rounded-full px-2.5 py-0.5 font-bold text-xs uppercase ${
-                          status === "VERIFIED" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800" :
-                          status === "REJECTED" ? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400 border border-red-200 dark:border-red-800" :
-                          "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border border-amber-200 dark:border-amber-800"
+                          status === "VERIFIED" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" :
+                          status === "REJECTED" ? "bg-red-50 text-red-700 border border-red-200" :
+                          "bg-amber-50 text-amber-700 border border-amber-200"
                         }`}>
                           {status}
                         </span>
@@ -231,19 +231,19 @@ function AdminCompaniesContent() {
                       <td className="px-6 py-4 text-right space-x-1.5">
                         <button
                           onClick={() => handleVerify(c.id, "VERIFIED")}
-                          className="rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 font-bold hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-900 transition text-[11px]"
+                          className="rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 font-bold hover:bg-emerald-100 transition text-[11px]"
                         >
                           Verify
                         </button>
                         <button
                           onClick={() => handleVerify(c.id, "REJECTED")}
-                          className="rounded-lg bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 font-bold hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-900 transition text-[11px]"
+                          className="rounded-lg bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 font-bold hover:bg-amber-100 transition text-[11px]"
                         >
                           Reject
                         </button>
                         <button
                           onClick={() => handleDelete(c.id, c.name)}
-                          className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition inline-flex items-center"
+                          className="p-1.5 text-[#57534E] hover:text-[#B91C1C] hover:bg-red-50 rounded-lg transition inline-flex items-center"
                           title="Delete company"
                         >
                           <Trash2 className="h-4 w-4" />

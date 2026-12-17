@@ -118,7 +118,7 @@ function AdminJobsContent() {
         {/* Controls Bar: Search + Multi-select Delete */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search by Job Title, Employer Name, or Work Type..."
@@ -141,7 +141,7 @@ function AdminJobsContent() {
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-indigo-600 border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#F97316] border-t-transparent" />
           </div>
         ) : filteredJobs.length === 0 ? (
           <div className="rounded-3xl border p-12 text-center" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
@@ -160,7 +160,7 @@ function AdminJobsContent() {
                       type="checkbox"
                       checked={selectedIds.length === filteredJobs.length && filteredJobs.length > 0}
                       onChange={handleToggleSelectAll}
-                      className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                     />
                   </th>
                   <th className="px-6 py-4">Title &amp; Employer</th>
@@ -175,7 +175,7 @@ function AdminJobsContent() {
                   return (
                     <tr
                       key={j.id}
-                      className={`border-b transition ${isSelected ? "bg-indigo-50/20 dark:bg-indigo-950/20" : "hover:bg-gray-50/50 dark:hover:bg-gray-800/30"}`}
+                      className={`border-b transition ${isSelected ? "bg-[#FFF7ED]" : "hover:bg-gray-50/50"}`}
                       style={{ borderColor: "var(--color-border)" }}
                     >
                       <td className="px-4 py-4 text-center">
@@ -183,7 +183,7 @@ function AdminJobsContent() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleToggleSelectRow(j.id)}
-                          className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                          className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                         />
                       </td>
                       <td className="px-6 py-4">
@@ -195,11 +195,11 @@ function AdminJobsContent() {
                       </td>
                       <td className="px-6 py-4">
                         <span className={`rounded-full px-2.5 py-0.5 font-bold ${
-                          j.status === "PUBLISHED" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400" :
-                          j.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400" :
-                          j.status === "REJECTED" ? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400" :
-                          j.status === "CLOSED" ? "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400" :
-                          "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                          j.status === "PUBLISHED" ? "bg-emerald-50 text-emerald-700" :
+                          j.status === "UNDER_REVIEW" ? "bg-amber-50 text-amber-700" :
+                          j.status === "REJECTED" ? "bg-red-50 text-red-700" :
+                          j.status === "CLOSED" ? "bg-gray-100 text-[#334155]" :
+                          "bg-slate-100 text-slate-700"
                         }`}>
                           {j.status}
                         </span>
@@ -219,7 +219,7 @@ function AdminJobsContent() {
                         </select>
                         <button
                           onClick={() => handleDelete(j.id, j.title)}
-                          className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 transition"
+                          className="p-1.5 rounded-lg hover:bg-red-50 hover:text-[#B91C1C] transition"
                           style={{ color: "var(--color-text-muted)" }}
                           aria-label="Delete job"
                         >

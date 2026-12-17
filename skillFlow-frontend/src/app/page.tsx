@@ -37,16 +37,16 @@ export default function HomePage() {
   return (
     <div className="flex flex-col" style={{ backgroundColor: "var(--color-bg)" }}>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-indigo-600/10 via-indigo-600/5 to-transparent py-20 lg:py-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFF7ED] via-[#FAF9F7] to-transparent py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50 px-3.5 py-1 text-xs font-bold text-gray-900 shadow-sm mb-6 dark:bg-indigo-900/30 dark:border-indigo-800 dark:text-indigo-300">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FDBA74] bg-[#FFF7ED] px-3.5 py-1 text-xs font-bold text-[#1F2937] shadow-sm mb-6">
+              <Sparkles className="h-3.5 w-3.5 text-[#C2410C]" />
               <span>The Next-Gen Career & Hiring Ecosystem</span>
             </div>
 
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-tight" style={{ color: "var(--color-text)" }}>
-              Where verified skills meet <span className="bg-gradient-to-r from-indigo-600 to-indigo-500 bg-clip-text text-transparent">boundless opportunity.</span>
+              Where verified skills meet <span className="text-[#C2410C]">boundless opportunity.</span>
             </h1>
 
             <p className="mt-6 text-lg leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
@@ -63,11 +63,11 @@ export default function HomePage() {
                 const query = params.toString();
                 router.push(`/jobs${query ? `?${query}` : ""}`);
               }}
-              className="mt-8 flex flex-col sm:flex-row items-center gap-2 rounded-2xl border p-2 shadow-xl shadow-indigo-900/5"
+              className="mt-8 flex flex-col sm:flex-row items-center gap-2 rounded-2xl border p-2 shadow-xl shadow-stone-900/5"
               style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
             >
               <div className="flex flex-1 items-center gap-2 px-3 py-2 w-full">
-                <Search className="h-5 w-5 text-gray-400 shrink-0" />
+                <Search className="h-5 w-5 text-[#57534E] shrink-0" />
                 <input
                   type="text"
                   placeholder="Job title, keywords, or skills..."
@@ -81,7 +81,7 @@ export default function HomePage() {
               <div className="hidden sm:block h-6 w-px" style={{ backgroundColor: "var(--color-border)" }} />
 
               <div className="flex flex-1 items-center gap-2 px-3 py-2 w-full">
-                <MapPin className="h-5 w-5 text-gray-400 shrink-0" />
+                <MapPin className="h-5 w-5 text-[#57534E] shrink-0" />
                 <input
                   type="text"
                   placeholder="City, state, or Remote"
@@ -94,7 +94,7 @@ export default function HomePage() {
 
               <button
                 type="submit"
-                className="w-full sm:w-auto rounded-xl bg-indigo-600 px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-700"
+                className="w-full sm:w-auto rounded-xl bg-[#F97316] px-7 py-3 text-sm font-bold text-[#1F2937] shadow-md transition hover:bg-[#EA580C]"
               >
                 Find Jobs
               </button>
@@ -110,7 +110,7 @@ export default function HomePage() {
               <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: "var(--color-text)" }}>Featured Opportunities</h2>
               <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>Explore recently opened positions from verified organizations</p>
             </div>
-            <Link href="/jobs" className="mt-4 sm:mt-0 flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+            <Link href="/jobs" className="mt-4 sm:mt-0 flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] hover:text-[#C2410C]">
               View all jobs <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -130,7 +130,7 @@ export default function HomePage() {
               className="rounded-2xl border p-10 text-center"
               style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
             >
-              <Briefcase className="mx-auto h-10 w-10 text-indigo-500 mb-3 opacity-80" />
+              <Briefcase className="mx-auto h-10 w-10 text-[#C2410C] mb-3 opacity-80" />
               <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>
                 {jobsError ? "Unable to load opportunities right now" : "No featured opportunities posted yet"}
               </h3>
@@ -141,7 +141,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/jobs"
-                className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[#F97316] px-5 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
               >
                 Explore All Jobs <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -151,22 +151,22 @@ export default function HomePage() {
               {featuredJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md"
+                  className="group relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#FDBA74] hover:shadow-md"
                   style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="rounded-full bg-indigo-50 dark:bg-indigo-900/30 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                      <span className="rounded-full bg-[#FFF7ED] px-3 py-1 text-xs font-semibold text-[#C2410C]">
                         {job.workType || "Full-time"}
                       </span>
                       {job.salaryMin && (
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="text-xs font-bold text-[#047857]">
                           ₹{(job.salaryMin / 100000).toFixed(1)}L - ₹{(job.salaryMax / 100000).toFixed(1)}L
                         </span>
                       )}
                     </div>
 
-                    <h3 className="font-bold text-lg group-hover:text-indigo-600 transition" style={{ color: "var(--color-text)" }}>
+                    <h3 className="font-bold text-lg group-hover:text-[#C2410C] transition" style={{ color: "var(--color-text)" }}>
                       {job.title}
                     </h3>
 
@@ -186,7 +186,7 @@ export default function HomePage() {
                     </span>
                     <Link
                       href={`/jobs/${job.id}`}
-                      className="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition bg-indigo-600 hover:bg-indigo-700"
+                      className="rounded-lg px-3.5 py-1.5 text-xs font-bold text-[#1F2937] transition bg-[#F97316] hover:bg-[#EA580C]"
                     >
                       View Details
                     </Link>
@@ -209,18 +209,18 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Candidate Card */}
             <div className="rounded-3xl border p-8 sm:p-10 shadow-sm relative overflow-hidden" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 mb-6">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF7ED] text-[#C2410C] mb-6">
                 <Briefcase className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold" style={{ color: "var(--color-text)" }}>For Candidates</h3>
               <p className="text-sm mt-2" style={{ color: "var(--color-text-muted)" }}>Create an authenticated skill profile, apply seamlessly, and track pipeline progress in real-time.</p>
               <ul className="mt-6 space-y-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" /> Verified skills & portfolio highlights</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" /> Live status updates from employers</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" /> One-click tailored job applications</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#047857] shrink-0" /> Verified skills & portfolio highlights</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#047857] shrink-0" /> Live status updates from employers</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#047857] shrink-0" /> One-click tailored job applications</li>
               </ul>
               <div className="mt-8">
-                <Link href="/register" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
+                <Link href="/register" className="inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-5 py-2.5 text-sm font-bold text-[#1F2937] shadow-sm hover:bg-[#EA580C]">
                   Join as Candidate <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -228,15 +228,15 @@ export default function HomePage() {
 
             {/* Employer Card */}
             <div className="rounded-3xl border p-8 sm:p-10 shadow-sm relative overflow-hidden" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 mb-6">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF7ED] text-[#C2410C] mb-6">
                 <Building2 className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold" style={{ color: "var(--color-text)" }}>For Employers</h3>
               <p className="text-sm mt-2" style={{ color: "var(--color-text-muted)" }}>Publish roles, review candidate dossiers, and collaborate with structured status pipelines.</p>
               <ul className="mt-6 space-y-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-indigo-500 shrink-0" /> Post and manage job requirements</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-indigo-500 shrink-0" /> Integrated candidate review pipeline</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-indigo-500 shrink-0" /> Verified company badge & trust rating</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#C2410C] shrink-0" /> Post and manage job requirements</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#C2410C] shrink-0" /> Integrated candidate review pipeline</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#C2410C] shrink-0" /> Verified company badge & trust rating</li>
               </ul>
               <div className="mt-8">
                 <Link href="/register" className="inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold hover:opacity-80" style={{ backgroundColor: "var(--color-text)", color: "var(--color-bg)" }}>

@@ -159,7 +159,7 @@ function AdminSkillsContent() {
               <ArrowLeft className="h-3.5 w-3.5" /> Back to Dashboard
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-              <Code2 className="h-7 w-7 text-indigo-600 dark:text-indigo-400" /> Skills Directory Management
+              <Code2 className="h-7 w-7 text-[#C2410C]" /> Skills Directory Management
             </h1>
             <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>
               Manage global skills catalog used by candidates and job postings
@@ -168,7 +168,7 @@ function AdminSkillsContent() {
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 shadow-md transition self-start sm:self-auto"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#F97316] text-[#1F2937] text-xs font-bold hover:bg-[#EA580C] shadow-md transition self-start sm:self-auto"
           >
             <Plus className="h-4 w-4" /> Add New Skill
           </button>
@@ -177,13 +177,13 @@ function AdminSkillsContent() {
         {/* Search & Bulk Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="relative flex-1 min-w-[280px]">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#57534E]" />
             <input
               type="text"
               placeholder="Search skills by name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-2xl border pl-10 pr-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-2xl border pl-10 pr-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               style={inputStyle}
             />
           </div>
@@ -191,7 +191,7 @@ function AdminSkillsContent() {
           {selectedIds.length > 0 && (
             <button
               onClick={handleBulkDelete}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-red-600/10 border border-red-500/30 text-red-500 text-xs font-bold hover:bg-red-600 hover:text-white transition"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-red-600/10 border border-red-500/30 text-[#B91C1C] text-xs font-bold hover:bg-red-600 hover:text-white transition"
             >
               <Trash2 className="h-4 w-4" /> Delete Selected ({selectedIds.length})
             </button>
@@ -201,20 +201,20 @@ function AdminSkillsContent() {
         {/* Table View */}
         <div className="rounded-3xl border overflow-hidden shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
           {loading ? (
-            <div className="p-12 text-center text-xs text-slate-400">Loading skills directory...</div>
+            <div className="p-12 text-center text-xs text-[#57534E]">Loading skills directory...</div>
           ) : skills.length === 0 ? (
-            <div className="p-12 text-center text-xs text-slate-400">No skills found. Click &quot;Add New Skill&quot; to create one.</div>
+            <div className="p-12 text-center text-xs text-[#57534E]">No skills found. Click &quot;Add New Skill&quot; to create one.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b uppercase text-[10px] tracking-wider text-slate-400" style={{ borderColor: "var(--color-border)" }}>
+                  <tr className="border-b uppercase text-[10px] tracking-wider text-[#57534E]" style={{ borderColor: "var(--color-border)" }}>
                     <th className="p-4 w-10">
                       <input
                         type="checkbox"
                         checked={selectedIds.length === skills.length && skills.length > 0}
                         onChange={handleSelectAll}
-                        className="rounded border-slate-700"
+                        className="rounded border-[#D6D3D1]"
                       />
                     </th>
                     <th className="p-4 font-bold">Skill Name</th>
@@ -224,17 +224,17 @@ function AdminSkillsContent() {
                 </thead>
                 <tbody className="divide-y" style={{ borderColor: "var(--color-border)" }}>
                   {skills.map((skill) => (
-                    <tr key={skill.id} className="hover:bg-slate-800/30 transition">
+                    <tr key={skill.id} className="hover:bg-[#FAF9F7] transition">
                       <td className="p-4">
                         <input
                           type="checkbox"
                           checked={selectedIds.includes(skill.id)}
                           onChange={() => handleToggleSelect(skill.id)}
-                          className="rounded border-slate-700"
+                          className="rounded border-[#D6D3D1]"
                         />
                       </td>
-                      <td className="p-4 font-bold text-slate-200">{skill.name}</td>
-                      <td className="p-4 font-mono text-[10px] text-slate-500">{skill.id}</td>
+                      <td className="p-4 font-bold text-[#1F2937]">{skill.name}</td>
+                      <td className="p-4 font-mono text-[10px] text-[#57534E]">{skill.id}</td>
                       <td className="p-4 text-right space-x-2">
                         <button
                           type="button"
@@ -242,7 +242,7 @@ function AdminSkillsContent() {
                             setEditingSkill(skill);
                             setEditSkillName(skill.name);
                           }}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-slate-800 transition"
+                          className="p-1.5 rounded-lg text-[#57534E] hover:text-[#C2410C] hover:bg-[#F3F0EB] transition"
                           title="Edit Skill"
                         >
                           <Edit2 className="h-4 w-4" />
@@ -250,7 +250,7 @@ function AdminSkillsContent() {
                         <button
                           type="button"
                           onClick={() => handleDeleteSkill(skill.id, skill.name)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition"
+                          className="p-1.5 rounded-lg text-[#57534E] hover:text-[#B91C1C] hover:bg-[#F3F0EB] transition"
                           title="Delete Skill"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -268,26 +268,26 @@ function AdminSkillsContent() {
       {/* Add Skill Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-3xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-indigo-500" /> Add New Skill
+              <h2 className="text-base font-extrabold text-[#1F2937] flex items-center gap-2">
+                <Code2 className="h-5 w-5 text-[#C2410C]" /> Add New Skill
               </h2>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowAddModal(false)} className="text-[#57534E] hover:text-[#1F2937]">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateSkill} className="space-y-4 text-xs">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">Skill Name</label>
+                <label className="block text-[#57534E] font-semibold mb-1">Skill Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. PyTorch, GraphQL, Kubernetes"
                   value={newSkillName}
                   onChange={(e) => setNewSkillName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#F3F0EB] px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
 
@@ -295,14 +295,14 @@ function AdminSkillsContent() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="rounded-xl border border-slate-700 px-4 py-2 font-bold text-slate-300 hover:bg-slate-800"
+                  className="rounded-xl border border-[#D6D3D1] px-4 py-2 font-bold text-[#334155] hover:bg-[#F3F0EB]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAdd}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500 shadow-md"
+                  className="rounded-xl bg-[#F97316] px-5 py-2 font-bold text-[#1F2937] hover:bg-[#EA580C] shadow-md"
                 >
                   {submittingAdd ? "Saving..." : "Create Skill"}
                 </button>
@@ -315,23 +315,23 @@ function AdminSkillsContent() {
       {/* Edit Skill Modal */}
       {editingSkill && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-3xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-white">Edit Skill</h2>
-              <button onClick={() => setEditingSkill(null)} className="text-slate-400 hover:text-white">
+              <h2 className="text-base font-extrabold text-[#1F2937]">Edit Skill</h2>
+              <button onClick={() => setEditingSkill(null)} className="text-[#57534E] hover:text-[#1F2937]">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleUpdateSkill} className="space-y-4 text-xs">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">Skill Name</label>
+                <label className="block text-[#57534E] font-semibold mb-1">Skill Name</label>
                 <input
                   type="text"
                   required
                   value={editSkillName}
                   onChange={(e) => setEditSkillName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#F3F0EB] px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#F97316]"
                 />
               </div>
 
@@ -339,14 +339,14 @@ function AdminSkillsContent() {
                 <button
                   type="button"
                   onClick={() => setEditingSkill(null)}
-                  className="rounded-xl border border-slate-700 px-4 py-2 font-bold text-slate-300 hover:bg-slate-800"
+                  className="rounded-xl border border-[#D6D3D1] px-4 py-2 font-bold text-[#334155] hover:bg-[#F3F0EB]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingEdit}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500 shadow-md"
+                  className="rounded-xl bg-[#F97316] px-5 py-2 font-bold text-[#1F2937] hover:bg-[#EA580C] shadow-md"
                 >
                   {submittingEdit ? "Updating..." : "Save Changes"}
                 </button>

@@ -37,20 +37,20 @@ const ICONS: Record<ToastVariant, React.ElementType> = {
 
 const STYLES: Record<ToastVariant, string> = {
   success:
-    "bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 border-l-4 border-l-emerald-500 text-gray-900 dark:text-slate-100",
+    "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#047857] text-[#1F2937]",
   error:
-    "bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 border-l-4 border-l-red-500 text-gray-900 dark:text-slate-100",
+    "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#B91C1C] text-[#1F2937]",
   warning:
-    "bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 border-l-4 border-l-amber-500 text-gray-900 dark:text-slate-100",
+    "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#B45309] text-[#1F2937]",
   info:
-    "bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 border-l-4 border-l-indigo-500 text-gray-900 dark:text-slate-100",
+    "bg-[#FFFFFF] border border-[#E7E5E4] border-l-4 border-l-[#F97316] text-[#1F2937]",
 };
 
 const ICON_STYLES: Record<ToastVariant, string> = {
-  success: "text-emerald-500",
-  error: "text-red-500",
-  warning: "text-amber-500",
-  info: "text-indigo-500",
+  success: "text-[#047857]",
+  error: "text-[#B91C1C]",
+  warning: "text-[#B45309]",
+  info: "text-[#C2410C]",
 };
 
 function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string) => void }) {
@@ -71,7 +71,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string)
       <p className="text-sm font-medium flex-1 leading-relaxed">{toast.message}</p>
       <button
         onClick={() => onDismiss(toast.id)}
-        className="shrink-0 text-gray-400 hover:text-gray-600 transition"
+        className="shrink-0 text-[#57534E] hover:text-[#1F2937] transition"
         aria-label="Dismiss notification"
       >
         <X className="h-4 w-4" />

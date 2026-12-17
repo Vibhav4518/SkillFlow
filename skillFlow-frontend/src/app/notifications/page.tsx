@@ -107,7 +107,7 @@ function NotificationsContent() {
                 type="checkbox"
                 checked={selectedIds.length === notifications.length && notifications.length > 0}
                 onChange={handleSelectAll}
-                className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
               />
               <span>Select All ({selectedIds.length} / {notifications.length} selected)</span>
             </label>
@@ -148,7 +148,7 @@ function NotificationsContent() {
                 <div
                   key={n.id}
                   className={`flex items-start justify-between rounded-2xl border p-5 shadow-sm transition ${
-                    isSelected ? "border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20" : ""
+                    isSelected ? "border-[#F97316] bg-[#FFF7ED]" : ""
                   }`}
                   style={{
                     backgroundColor: isSelected ? undefined : isUnread ? "rgba(99,102,241,0.04)" : "var(--color-bg-card)",
@@ -160,11 +160,11 @@ function NotificationsContent() {
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => handleToggleSelect(n.id)}
-                      className="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      className="mt-1 h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                     />
                     <div className="flex-1">
                       {isUnread && (
-                        <span className="inline-block w-2 h-2 rounded-full bg-indigo-600 mb-2" />
+                        <span className="inline-block w-2 h-2 rounded-full bg-[#F97316] mb-2" />
                       )}
                       <h3 className="text-sm font-bold" style={{ color: "var(--color-text)" }}>{n.title}</h3>
                       <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>{n.message}</p>
@@ -185,7 +185,7 @@ function NotificationsContent() {
                     )}
                   <button
                     onClick={() => handleDelete(n.id)}
-                    className="p-1.5 rounded-lg transition text-red-400 hover:text-red-600"
+                    className="p-1.5 rounded-lg transition text-[#B91C1C] hover:text-[#B91C1C]"
                     aria-label="Delete notification"
                   >
                     <Trash2 className="h-4 w-4" />

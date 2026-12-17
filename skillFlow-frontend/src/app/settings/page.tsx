@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { Monitor, Bell, ShieldCheck, Briefcase, UserCheck } from "lucide-react";
+import { Bell } from "lucide-react";
 
 function ToggleRow({ label, desc, defaultOn }: { label: string; desc: string; defaultOn: boolean }) {
   const [enabled, setEnabled] = useState(defaultOn);
@@ -18,7 +17,7 @@ function ToggleRow({ label, desc, defaultOn }: { label: string; desc: string; de
       <button
         onClick={() => setEnabled(!enabled)}
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-          enabled ? "bg-indigo-600" : "bg-gray-300 dark:bg-gray-700"
+          enabled ? "bg-[#F97316]" : "bg-[#D6D3D1]"
         }`}
         role="switch"
         aria-checked={enabled}
@@ -78,36 +77,22 @@ function SettingsContent() {
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ color: "var(--color-text)" }}>Settings</h1>
             <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>
-              Customize your SkillFlow experience for <span className="font-semibold text-indigo-600">{role}</span>
+              Customize your SkillFlow preferences for <span className="font-semibold text-[#C2410C]">{role}</span>
             </p>
           </div>
           <button
             onClick={handleSavePreferences}
-            className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition"
+            className="rounded-xl bg-[#F97316] px-5 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-xs"
           >
             Save Preferences
           </button>
         </div>
 
-        {/* Appearance */}
-        <div className="rounded-3xl border p-6 sm:p-8 shadow-sm mb-6" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 rounded-xl" style={{ backgroundColor: "rgba(99,102,241,0.1)" }}>
-              <Monitor className="h-4 w-4 text-indigo-600" />
-            </div>
-            <div>
-              <h2 className="font-bold" style={{ color: "var(--color-text)" }}>Appearance</h2>
-              <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>Choose how SkillFlow looks on your device</p>
-            </div>
-          </div>
-          <ThemeToggle />
-        </div>
-
         {/* Role Customized Notifications */}
         <div className="rounded-3xl border p-6 sm:p-8 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 rounded-xl" style={{ backgroundColor: "rgba(6,182,212,0.1)" }}>
-              <Bell className="h-4 w-4 text-cyan-600" />
+            <div className="p-2 rounded-xl bg-[#FFF7ED] border border-[#FDBA74]">
+              <Bell className="h-4 w-4 text-[#C2410C]" />
             </div>
             <div>
               <h2 className="font-bold" style={{ color: "var(--color-text)" }}>
