@@ -84,7 +84,7 @@ export class JobService {
       throw new NotFoundError("Job not found");
     }
 
-    if (job.status !== "PUBLISHED" && userRole?.toUpperCase() !== "ADMIN") {
+    if (job.status !== "PUBLISHED" && job.status !== "CLOSED" && userRole?.toUpperCase() !== "ADMIN") {
       if (userId) {
         const employerProfile = await prisma.employerProfile.findUnique({ where: { userId } });
         if (!employerProfile || (job as any).createdByEmployerId !== employerProfile.id) {
