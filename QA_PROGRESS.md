@@ -301,3 +301,28 @@
   - **Admin (`/admin/dashboard`)**: `Total Accounts: 105`, `Organizations: 52`, `Job Listings: 102`, `Total Applications: 77`, `Selected/Hired: 26`, all 7 quick-nav links, `Recent Users`, and `Recent Job Submissions` verified against `/api/v1/admin/dashboard`.
 
 **PART 6 COMPLETE**
+
+---
+
+## PART 7: LINKS, CRUD AND UX
+
+### Bugs Found & Fixes Deployed (`889f914`)
+1. **Missing Legal & Security pages & misdirected Footer links** ([privacy/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/privacy/page.tsx), [terms/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/terms/page.tsx), [security/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/security/page.tsx), [Footer.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/components/Footer.tsx#L88-L90)) -> Created dedicated light-theme Privacy Policy (`/privacy`), Terms of Service (`/terms`), and Security (`/security`) pages and updated Footer links from `/about` & `/contact` to their proper routes.
+2. **Missing delete confirmation dialogs** ([CandidateProfileContent.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/components/CandidateProfileContent.tsx), [notifications/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/notifications/page.tsx), [candidate/bookmarks/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/candidate/bookmarks/page.tsx), [employer/bookmarks/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/employer/bookmarks/page.tsx)) -> Added `confirm(...)` prompts before removing skills, education, experience, projects, certifications, languages, single notifications, and bookmarks.
+3. **Missing double-submit protection & loading states on modals/subforms** ([CandidateProfileContent.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/components/CandidateProfileContent.tsx), [admin/users/page.tsx](file:///d:/code/Major%20Projects/SkillFlow/skillFlow-frontend/src/app/admin/users/page.tsx)) -> Added `savingSection` (`disabled={savingSection}`) across Experience, Education, Project, Certification, and Language forms, and `submittingRole` (`disabled={submittingRole}`) on the Admin Edit Role modal.
+
+### Live Verification Summary
+- [x] **Legal pages & Footer links**: Verified `/privacy`, `/terms`, and `/security` load (`200`), reload directly without 404, and Footer links match `/privacy`, `/terms`, and `/security`.
+- [x] **All role routes & links (`41` route direct opens + hard browser refreshes)**:
+  - Guest (`13` routes, `16` unique discovered links): `routeFailures: []`, `linkErrors: []`
+  - Candidate (`7` routes, `14` unique discovered links): `routeFailures: []`, `linkErrors: []`
+  - Employer (`9` routes, `14` unique discovered links): `routeFailures: []`, `linkErrors: []`
+  - Admin (`12` routes, `14` unique discovered links): `routeFailures: []`, `linkErrors: []`
+- [x] **In-place CRUD & zero full-document reload network audit**:
+  - Candidate Education CRUD (`POST` `201` → `DELETE` `200`, `confirmTriggered: true`, `removedInPlace: true`, `documentReloadsDuringCrud: 0`).
+  - Candidate Bookmark CRUD (`POST` → `/candidate/bookmarks` delete with `confirmTriggered: true`, `documentReloadsDuringCrud: 0`).
+  - Employer Job CRUD (`POST` `201` → `PUT` `200` → `DELETE` `200`, `confirmTriggered: true`, `jobH3CountAfterDelete: 0`, `toastConfirmedJobDelete: true`, `documentReloadsDuringCrud: 0`, clean `totalEmp1JobCards: 6`).
+  - Admin Skill CRUD (`POST` `201` → `PATCH`/`PUT` `200` → `DELETE` `200`, `confirmTriggered: true`, `skillTrCountAfterDelete: 0`, `documentReloadsDuringCrud: 0`).
+- [x] **Zero `window.location.reload` calls** confirmed across the entire frontend codebase (`0` occurrences).
+
+**PART 7 COMPLETE**
