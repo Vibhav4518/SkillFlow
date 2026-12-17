@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { jobApi, JobFilterParams } from "@/services/job.api";
 import { bookmarkApi } from "@/services/bookmark.api";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { Search, MapPin, Briefcase, Filter, ArrowRight, Building, Clock, ChevronLeft, ChevronRight, Bookmark } from "lucide-react";
@@ -96,7 +97,7 @@ function JobsExploreContent() {
   const [bookmarkedJobIds, setBookmarkedJobIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && user?.role === "CANDIDATE") {
       bookmarkApi.getBookmarks().then((res) => {
         if (res?.success && Array.isArray(res.data)) {
           const map: Record<string, boolean> = {};
@@ -106,8 +107,10 @@ function JobsExploreContent() {
           setBookmarkedJobIds(map);
         }
       }).catch(() => {});
+    } else {
+      setBookmarkedJobIds({});
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, user?.role]);
 
   const handleToggleJobBookmark = async (jobId: string, jobTitle: string) => {
     if (!isAuthenticated) {
@@ -290,19 +293,32 @@ function JobsExploreContent() {
                             ₹{(job.salaryMin / 100000).toFixed(1)}L - ₹{(job.salaryMax / 100000).toFixed(1)}L
                           </span>
                         )}
-                        <button
-                          onClick={() => handleToggleJobBookmark(job.id, job.title)}
-                          className="p-1 rounded-lg transition hover:opacity-80"
-                          style={{ color: isSaved ? "rgb(234, 179, 8)" : "var(--color-text-muted)" }}
-                          title={isSaved ? "Remove from bookmarks" : "Save to bookmarks"}
-                        >
-                          <Bookmark className="h-4 w-4" fill={isSaved ? "currentColor" : "none"} />
-                        </button>
+                        {(!isAuthenticated || user?.role === "CANDIDATE") && (
+                          <button
+                            onClick={() => handleToggleJobBookmark(job.id, job.title)}
+                            className="p-1 rounded-lg transition hover:opacity-80"
+                            style={{ color: isSaved ? "rgb(234, 179, 8)" : "var(--color-text-muted)" }}
+                            title={isSaved ? "Remove from bookmarks" : "Save to bookmarks"}
+                          >
+                            <Bookmark className="h-4 w-4" fill={isSaved ? "currentColor" : "none"} />
+                          </button>
+                        )}
                       </div>
                     </div>
 
-                    <h2 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>{job.title}</h2>
-                    <p className="text-sm font-medium mt-0.5" style={{ color: "var(--color-text-muted)" }}>{job.company?.name || "SkillFlow Verified Partner"}</p>
+                    <div className="flex items-start gap-3">
+                      <SafeAvatar
+                        src={job.company?.logoUrl || job.companyLogo}
+                        alt={job.company?.name || "SkillFlow Verified Partner"}
+                        sizeClass="h-10 w-10"
+                        kind="company"
+                        roundedClass="rounded-xl"
+                      />
+                      <div className="min-w-0">
+                        <h2 className="text-lg font-bold truncate" style={{ color: "var(--color-text)" }}>{job.title}</h2>
+                        <p className="text-sm font-medium mt-0.5 truncate" style={{ color: "var(--color-text-muted)" }}>{job.company?.name || "SkillFlow Verified Partner"}</p>
+                      </div>
+                    </div>
 
                     <p className="text-xs line-clamp-3 mt-3 leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
                       {job.description}

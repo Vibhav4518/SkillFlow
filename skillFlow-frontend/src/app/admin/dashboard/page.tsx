@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { adminApi } from "@/services/admin.api";
 import {
   Users, Briefcase, Building2, MessageSquare,
@@ -136,11 +137,19 @@ function AdminDashboardContent() {
               <div className="divide-y" style={{ borderColor: "var(--color-border)" }}>
                 {(stats.recentUsers || []).slice(0, 5).map((u: any) => (
                   <div key={u.id} className="py-3 flex items-center justify-between text-xs">
-                    <div>
-                      <p className="font-bold" style={{ color: "var(--color-text)" }}>{u.fullName}</p>
-                      <p style={{ color: "var(--color-text-muted)" }}>{u.email}</p>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <SafeAvatar
+                        src={u.profilePhotoUrl || u.candidateProfile?.profilePhotoUrl || u.employerProfile?.profilePhotoUrl}
+                        alt={u.fullName || "User"}
+                        sizeClass="h-8 w-8"
+                        kind="user"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-bold truncate" style={{ color: "var(--color-text)" }}>{u.fullName}</p>
+                        <p className="truncate" style={{ color: "var(--color-text-muted)" }}>{u.email}</p>
+                      </div>
                     </div>
-                    <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: "var(--color-bg-muted)", color: "var(--color-text-muted)" }}>{u.role}</span>
+                    <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0" style={{ backgroundColor: "var(--color-bg-muted)", color: "var(--color-text-muted)" }}>{u.role}</span>
                   </div>
                 ))}
                 {(!stats.recentUsers || stats.recentUsers.length === 0) && (
@@ -165,11 +174,20 @@ function AdminDashboardContent() {
               <div className="divide-y" style={{ borderColor: "var(--color-border)" }}>
                 {(stats.recentJobs || []).slice(0, 5).map((j: any) => (
                   <div key={j.id} className="py-3 flex items-center justify-between text-xs">
-                    <div>
-                      <p className="font-bold" style={{ color: "var(--color-text)" }}>{j.title}</p>
-                      <p style={{ color: "var(--color-text-muted)" }}>{j.company?.name || "Company"}</p>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <SafeAvatar
+                        src={j.company?.logoUrl}
+                        alt={j.company?.name || "Company"}
+                        sizeClass="h-8 w-8"
+                        kind="company"
+                        roundedClass="rounded-lg"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-bold truncate" style={{ color: "var(--color-text)" }}>{j.title}</p>
+                        <p className="truncate" style={{ color: "var(--color-text-muted)" }}>{j.company?.name || "Company"}</p>
+                      </div>
                     </div>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0 ${
                       j.status === "PUBLISHED" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"
                     }`}>{j.status}</span>
                   </div>

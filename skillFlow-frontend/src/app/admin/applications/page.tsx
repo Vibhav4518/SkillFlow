@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { adminApi } from "@/services/admin.api";
 import { useToast } from "@/context/ToastContext";
 import { ArrowLeft, Users, Search, Trash2, FileText } from "lucide-react";
@@ -33,15 +34,24 @@ function AdminApplicationsContent() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  const fetchApps = async () => {
+  const fetchApps = async (targetPage = page, status = statusFilter) => {
     try {
       setLoading(true);
-      const res = await adminApi.getApplications({ limit: 100 });
+      const res = await adminApi.getApplications({
+        page: targetPage,
+        limit: 15,
+        status: status !== "ALL" ? status : undefined,
+      });
       if (res?.success && res?.data) {
         const list = Array.isArray(res.data) ? res.data : res.data.items || res.data.applications || [];
         setApplications(list.map((a: any) => ({ ...a, status: String(a.status || "APPLIED").toUpperCase() })));
+        setTotal(res.data.total ?? list.length);
+        setTotalPages(Math.max(1, res.data.totalPages || 1));
         setSelectedIds([]);
       }
     } finally {
@@ -50,8 +60,8 @@ function AdminApplicationsContent() {
   };
 
   useEffect(() => {
-    fetchApps();
-  }, []);
+    fetchApps(page, statusFilter);
+  }, [page, statusFilter]);
 
   const filteredApps = useMemo(() => {
     return applications.filter((app) => {
@@ -181,7 +191,7 @@ function AdminApplicationsContent() {
         {/* Status Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2 border-b pb-4 overflow-x-auto" style={{ borderColor: "var(--color-border)" }}>
           <button
-            onClick={() => setStatusFilter("ALL")}
+            onClick={() => { setStatusFilter("ALL"); setPage(1); }}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
               statusFilter === "ALL" ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
             }`}
@@ -197,7 +207,7 @@ function AdminApplicationsContent() {
             return (
               <button
                 key={key}
-                onClick={() => setStatusFilter(key)}
+                onClick={() => { setStatusFilter(key); setPage(1); }}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
                   isActive ? "bg-[#F97316] text-[#1F2937] shadow-sm" : "border hover:opacity-80"
                 }`}
@@ -312,13 +322,30 @@ function AdminApplicationsContent() {
                           />
                         </td>
                         <td className="px-6 py-4 font-bold" style={{ color: "var(--color-text)" }}>
-                          {app.candidate?.user?.fullName || app.candidateId || "Candidate"}
+                          <div className="flex items-center gap-2.5">
+                            <SafeAvatar
+                              src={app.candidate?.profilePhotoUrl}
+                              alt={app.candidate?.user?.fullName || "Candidate"}
+                              sizeClass="h-8 w-8"
+                              kind="user"
+                            />
+                            <span>{app.candidate?.user?.fullName || app.candidateId || "Candidate"}</span>
+                          </div>
                         </td>
                         <td className="px-6 py-4 font-semibold" style={{ color: "var(--color-text)" }}>
                           {app.job?.title || app.jobId || "Job"}
                         </td>
                         <td className="px-6 py-4" style={{ color: "var(--color-text-muted)" }}>
-                          {app.job?.company?.name || "Company"}
+                          <div className="flex items-center gap-2">
+                            <SafeAvatar
+                              src={app.job?.company?.logoUrl}
+                              alt={app.job?.company?.name || "Company"}
+                              sizeClass="h-7 w-7"
+                              kind="company"
+                              roundedClass="rounded-lg"
+                            />
+                            <span>{app.job?.company?.name || "Company"}</span>
+                          </div>
                         </td>
                         <td className="px-6 py-4">
                           {resume ? (
@@ -368,6 +395,28 @@ function AdminApplicationsContent() {
                   })}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between text-xs text-[#57534E]">
+            <span>Showing page {page} of {totalPages} ({total} applications)</span>
+            <div className="flex items-center gap-2">
+              <button
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Previous
+              </button>
+              <button
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Next
+              </button>
             </div>
           </div>
         )}

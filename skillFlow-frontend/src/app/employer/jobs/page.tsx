@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { jobApi } from "@/services/job.api";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { useToast } from "@/context/ToastContext";
 import { useEmployerVerification } from "@/hooks/useEmployerVerification";
 import {
@@ -264,6 +265,13 @@ function EmployerJobsContent() {
                       checked={isSelected}
                       onChange={() => handleToggleSelect(job.id)}
                       className="mt-1 h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
+                    />
+                    <SafeAvatar
+                      src={job.company?.logoUrl || job.companyLogo}
+                      alt={job.company?.name || job.title || "Company"}
+                      sizeClass="h-10 w-10"
+                      kind="company"
+                      roundedClass="rounded-xl"
                     />
                     <div>
                       <div className="flex items-center gap-2 mb-1.5">

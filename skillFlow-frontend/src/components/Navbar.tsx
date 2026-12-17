@@ -9,6 +9,7 @@ import { useToast } from "@/context/ToastContext";
 import { useEmployerVerification } from "@/hooks/useEmployerVerification";
 import SkillFlowLogo from "@/components/SkillFlowLogo";
 import NotificationDropdown from "@/components/NotificationDropdown";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import {
   Menu, X, User, LogOut, LayoutDashboard,
   PlusCircle, ShieldCheck, Settings, Bell, Bookmark, FileText
@@ -16,18 +17,7 @@ import {
 
 function Avatar({ name, photoUrl, size = "sm" }: { name?: string; photoUrl?: string; size?: "sm" | "md" }) {
   const sz = size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm";
-  if (photoUrl) {
-    return (
-      <div className={`${sz} relative overflow-hidden rounded-full border border-[#E7E5E4] shrink-0 bg-[#F3F0EB]`}>
-        <Image src={photoUrl} alt={name || "User avatar"} width={40} height={40} className="h-full w-full object-cover rounded-full" unoptimized />
-      </div>
-    );
-  }
-  return (
-    <div className={`${sz} flex items-center justify-center rounded-full bg-[#F3F0EB] border border-[#E7E5E4] text-[#334155] shrink-0`}>
-      <User className="h-4 w-4" />
-    </div>
-  );
+  return <SafeAvatar src={photoUrl} alt={name || "User avatar"} sizeClass={sz} kind="user" roundedClass="rounded-full" />;
 }
 
 export default function Navbar() {
@@ -73,12 +63,7 @@ export default function Navbar() {
     return "/candidate/dashboard";
   };
 
-  const getBookmarksUrl = () => {
-    if (!user?.role) return "/candidate/bookmarks";
-    const role = user.role.toUpperCase();
-    if (role === "EMPLOYER") return "/employer/bookmarks";
-    return "/candidate/bookmarks";
-  };
+  const getBookmarksUrl = () => "/candidate/bookmarks";
 
   const displayName = user?.fullName || "My Account";
   const firstName = displayName.split(" ")[0];
@@ -190,14 +175,14 @@ export default function Navbar() {
                         </button>
                       )}
 
-                      {user?.role !== "ADMIN" && (
+                      {user?.role === "CANDIDATE" && (
                         <Link
                           href={getBookmarksUrl()}
                           onClick={() => setUserDropdownOpen(false)}
                           className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition hover:bg-[#FAF9F7] text-[#334155] hover:text-[#1F2937]"
                         >
                           <Bookmark className="h-4 w-4 text-[#57534E]" />
-                          {user?.role === "EMPLOYER" ? "Bookmarked Candidates" : "Bookmarks"}
+                          Bookmarks
                         </Link>
                       )}
 
@@ -291,7 +276,6 @@ export default function Navbar() {
               >
                 Post a Job
               </button>
-              <Link href="/employer/bookmarks" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-semibold hover:text-[#C2410C]">Bookmarked Candidates</Link>
             </>
           ) : isAuthenticated && user?.role === "ADMIN" ? (
             <>

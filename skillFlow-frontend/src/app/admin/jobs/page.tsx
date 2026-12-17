@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { adminApi } from "@/services/admin.api";
 import { useToast } from "@/context/ToastContext";
 import { Briefcase, ArrowLeft, Trash2, Search } from "lucide-react";
@@ -12,14 +13,19 @@ function AdminJobsContent() {
   const [jobs, setJobs] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  const fetchJobs = async () => {
+  const fetchJobs = async (targetPage = page, q = searchQuery) => {
     try {
       setLoading(true);
-      const res = await adminApi.getJobs({ limit: 150 });
+      const res = await adminApi.getJobs({ page: targetPage, limit: 15, search: q.trim() || undefined });
       if (res.success && res.data) {
         setJobs(res.data.items || res.data || []);
+        setTotal(res.data.total ?? (res.data.items?.length || 0));
+        setTotalPages(Math.max(1, res.data.totalPages || 1));
       }
     } catch (e) {
       console.error(e);
@@ -29,8 +35,8 @@ function AdminJobsContent() {
   };
 
   useEffect(() => {
-    fetchJobs();
-  }, []);
+    fetchJobs(page, searchQuery);
+  }, [page, searchQuery]);
 
   const filteredJobs = jobs.filter((j) => {
     const query = searchQuery.toLowerCase().trim();
@@ -123,7 +129,7 @@ function AdminJobsContent() {
               type="text"
               placeholder="Search by Job Title, Employer Name, or Work Type..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
               className="w-full rounded-xl border pl-10 pr-4 py-2 text-xs font-medium focus:outline-none"
               style={inputStyle}
             />
@@ -187,8 +193,19 @@ function AdminJobsContent() {
                         />
                       </td>
                       <td className="px-6 py-4">
-                        <p className="font-bold text-sm" style={{ color: "var(--color-text)" }}>{j.title}</p>
-                        <p style={{ color: "var(--color-text-muted)" }}>{j.company?.name || "Company"}</p>
+                        <div className="flex items-center gap-3">
+                          <SafeAvatar
+                            src={j.company?.logoUrl}
+                            alt={j.company?.name || "Company"}
+                            sizeClass="h-9 w-9"
+                            kind="company"
+                            roundedClass="rounded-xl"
+                          />
+                          <div>
+                            <p className="font-bold text-sm" style={{ color: "var(--color-text)" }}>{j.title}</p>
+                            <p style={{ color: "var(--color-text-muted)" }}>{j.company?.name || "Company"}</p>
+                          </div>
+                        </div>
                       </td>
                       <td className="px-6 py-4" style={{ color: "var(--color-text-muted)" }}>
                         {j.workType} • {j.jobType}
@@ -231,6 +248,28 @@ function AdminJobsContent() {
                 })}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between text-xs text-[#57534E]">
+            <span>Showing page {page} of {totalPages} ({total} jobs)</span>
+            <div className="flex items-center gap-2">
+              <button
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Previous
+              </button>
+              <button
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Next
+              </button>
+            </div>
           </div>
         )}
       </div>

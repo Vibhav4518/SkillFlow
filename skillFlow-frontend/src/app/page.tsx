@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { jobApi } from "@/services/job.api";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { Search, MapPin, Briefcase, Sparkles, Building2, CheckCircle2, ArrowRight, TrendingUp } from "lucide-react";
 
 export default function HomePage() {
@@ -166,13 +167,23 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    <h3 className="font-bold text-lg group-hover:text-[#C2410C] transition" style={{ color: "var(--color-text)" }}>
-                      {job.title}
-                    </h3>
-
-                    <p className="text-sm mt-1 font-medium" style={{ color: "var(--color-text-muted)" }}>
-                      {job.company?.name || "Verified Partner"}
-                    </p>
+                    <div className="flex items-start gap-3">
+                      <SafeAvatar
+                        src={job.company?.logoUrl || job.companyLogo}
+                        alt={job.company?.name || "Verified Partner"}
+                        sizeClass="h-10 w-10"
+                        kind="company"
+                        roundedClass="rounded-xl"
+                      />
+                      <div className="min-w-0">
+                        <h3 className="font-bold text-lg group-hover:text-[#C2410C] transition truncate" style={{ color: "var(--color-text)" }}>
+                          {job.title}
+                        </h3>
+                        <p className="text-sm mt-0.5 font-medium truncate" style={{ color: "var(--color-text-muted)" }}>
+                          {job.company?.name || "Verified Partner"}
+                        </p>
+                      </div>
+                    </div>
 
                     <p className="text-xs line-clamp-2 mt-3 leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
                       {job.description}

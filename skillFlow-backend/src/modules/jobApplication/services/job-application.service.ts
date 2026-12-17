@@ -98,11 +98,16 @@ export class JobApplicationService {
       }
     }
 
+    const resolvedResume = (dto.resume || candidateProfile?.resumeUrl || "").trim();
+    if (!resolvedResume) {
+      throw new BadRequestError("A resume is required to apply for a job. Please upload your resume first.");
+    }
+
     const createdApp = await this.jobApplicationRepository.create({
       jobId: dto.jobId,
       candidateId,
       coverLetter: dto.coverLetter,
-      resume: dto.resume || candidateProfile?.resumeUrl || undefined,
+      resume: resolvedResume,
     });
 
     // Record initial status history

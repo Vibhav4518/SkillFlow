@@ -1,7 +1,11 @@
+import fs from "node:fs";
+import path from "node:path";
 import express, {type Express, type Request, type Response,} from "express";
+import compression from "compression";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
+import { prisma } from "./infrastructure/database/db.client.js";
 
 import { env } from "./config/env.config.js";
 import { authRouter } from "./modules/auth/index.js";
@@ -24,7 +28,8 @@ export const app: Express = express();
 
 app.set('trust proxy', 1);
 
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(compression());
 
 const allowedOrigins = env.CORS_ORIGIN ? env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean) : [];
 const defaultProdOrigins = ['https://skillflow-frontend-blush.vercel.app'];
@@ -54,7 +59,44 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use("/uploads", express.static("uploads"));
+
+// Serve persisted PDF resumes from disk or Neon PostgreSQL so links survive redeploys
+app.get("/uploads/resumes/:filename", async (req: Request, res: Response) => {
+  try {
+    const rawName = String(req.params.filename || "");
+    const safeName = path.basename(rawName);
+    if (!safeName || safeName !== rawName) {
+      res.status(400).json({ success: false, message: "Invalid filename" });
+      return;
+    }
+
+    const diskPath = path.join(process.cwd(), "uploads", "resumes", safeName);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    if (fs.existsSync(diskPath)) {
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", `inline; filename="${safeName}"`);
+      res.sendFile(diskPath);
+      return;
+    }
+
+    const dbFile = await prisma.resumeFile.findUnique({ where: { filename: safeName } });
+    if (!dbFile) {
+      res.status(404).json({ success: false, message: "Resume file not found" });
+      return;
+    }
+
+    res.setHeader("Content-Type", dbFile.mimeType || "application/pdf");
+    res.setHeader(
+      "Content-Disposition",
+      `inline; filename="${(dbFile.originalName || safeName).replace(/"/g, "")}"`
+    );
+    res.send(Buffer.from(dbFile.data));
+  } catch {
+    res.status(500).json({ success: false, message: "Failed to load resume file" });
+  }
+});
+
+app.use("/uploads", express.static("uploads", { maxAge: "1d" }));
 
 app.get("/health", (_req: Request, res: Response) => {
   res.status(200).json({

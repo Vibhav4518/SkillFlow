@@ -11,6 +11,7 @@ import { candidateApi } from "@/services/candidate.api";
 import { bookmarkApi } from "@/services/bookmark.api";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import {
   MapPin,
   Briefcase,
@@ -89,7 +90,7 @@ export default function JobDetailPage() {
 
   const checkUserStatus = useCallback(async () => {
     if (!isAuthenticated || !user) return;
-    if (jobId) {
+    if (jobId && user.role === "CANDIDATE") {
       bookmarkApi.checkBookmark({ jobId }).then((res) => {
         if (res?.success && res?.data?.bookmarked) {
           setSaved(true);
@@ -166,9 +167,19 @@ export default function JobDetailPage() {
       return;
     }
 
+    const chosenResume = (
+      customResumeUrl ||
+      candidateProfile?.resumeUrl ||
+      candidateProfile?.resume?.url ||
+      ""
+    ).trim();
+    if (!chosenResume) {
+      toast.error("Please upload your resume in Candidate Profile before applying.");
+      return;
+    }
+
     try {
       setApplying(true);
-      const chosenResume = customResumeUrl || candidateProfile?.resumeUrl || candidateProfile?.resume?.url;
       const res = await applicationApi.applyToJob({
         jobId,
         coverLetter,
@@ -271,16 +282,13 @@ export default function JobDetailPage() {
         >
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex gap-5 items-start">
-              <div
-                className="h-16 w-16 rounded-2xl border flex items-center justify-center font-bold text-xl shrink-0 overflow-hidden"
-                style={{ backgroundColor: "var(--color-bg-muted)", borderColor: "var(--color-border)" }}
-              >
-                {company.logoUrl ? (
-                  <Image src={company.logoUrl} alt={company.name} width={64} height={64} className="object-cover h-full w-full" unoptimized />
-                ) : (
-                  <Building2 className="h-8 w-8 text-[#C2410C]" />
-                )}
-              </div>
+              <SafeAvatar
+                src={company.logoUrl}
+                alt={company.name || "Company"}
+                sizeClass="h-16 w-16"
+                kind="company"
+                roundedClass="rounded-2xl"
+              />
 
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -340,14 +348,16 @@ export default function JobDetailPage() {
 
             {/* Header Action Button */}
             <div className="flex items-center gap-3 shrink-0">
-              <button
-                onClick={handleToggleBookmark}
-                className="p-3 rounded-2xl border transition hover:opacity-80"
-                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: saved ? "rgb(234, 179, 8)" : "var(--color-text-muted)" }}
-                aria-label="Save job"
-              >
-                <Bookmark className="h-5 w-5" fill={saved ? "currentColor" : "none"} />
-              </button>
+              {(!isAuthenticated || isCandidate) && (
+                <button
+                  onClick={handleToggleBookmark}
+                  className="p-3 rounded-2xl border transition hover:opacity-80"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: saved ? "rgb(234, 179, 8)" : "var(--color-text-muted)" }}
+                  aria-label="Save job"
+                >
+                  <Bookmark className="h-5 w-5" fill={saved ? "currentColor" : "none"} />
+                </button>
+              )}
 
               {checkingStatus ? (
                 <div className="rounded-2xl border px-6 py-3 text-xs font-semibold" style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}>
@@ -569,8 +579,8 @@ export default function JobDetailPage() {
             <form onSubmit={handleApply} className="space-y-4">
               {/* Resume Selection */}
               <div className="p-4 rounded-2xl border space-y-2" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
-                <h4 className="text-xs font-bold uppercase" style={{ color: "var(--color-text-muted)" }}>Resume to Submit</h4>
-                {candidateProfile?.resumeUrl ? (
+                <h4 className="text-xs font-bold uppercase" style={{ color: "var(--color-text-muted)" }}>Resume Required *</h4>
+                {candidateProfile?.resumeUrl || candidateProfile?.resume?.url ? (
                   <div className="space-y-2">
                     <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer" style={{ color: "var(--color-text)" }}>
                       <input
@@ -596,8 +606,16 @@ export default function JobDetailPage() {
                     </label>
                   </div>
                 ) : (
-                  <div className="text-xs text-[#92400E] font-medium">
-                    No uploaded resume found. Your verified SkillFlow Profile will be submitted automatically.
+                  <div className="rounded-xl border border-red-200 bg-red-50 p-3 space-y-2">
+                    <p className="text-xs text-[#B91C1C] font-semibold">
+                      A PDF resume is required before submitting an application.
+                    </p>
+                    <Link
+                      href="/candidate/resume"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-1.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
+                    >
+                      <FileText className="h-3.5 w-3.5" /> Upload Resume First
+                    </Link>
                   </div>
                 )}
               </div>
@@ -627,8 +645,8 @@ export default function JobDetailPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={applying}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-6 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition disabled:opacity-50"
+                  disabled={applying || !(customResumeUrl || candidateProfile?.resumeUrl || candidateProfile?.resume?.url)}
+                  className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-6 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="h-4 w-4" />
                   {applying ? "Submitting..." : "Submit Application"}

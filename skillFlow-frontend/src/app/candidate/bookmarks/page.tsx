@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { bookmarkApi } from "@/services/bookmark.api";
 import { useToast } from "@/context/ToastContext";
 import { Bookmark, Building2, MapPin, Briefcase, Trash2, ArrowRight, DollarSign } from "lucide-react";
@@ -180,13 +180,13 @@ function CandidateBookmarksContent() {
                           onChange={() => handleToggleSelect(b.id)}
                           className="h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                         />
-                        {company.logoUrl ? (
-                          <Image src={company.logoUrl} alt={company.name} width={44} height={44} className="h-11 w-11 rounded-xl object-cover border" unoptimized />
-                        ) : (
-                          <div className="h-11 w-11 rounded-xl bg-[#F97316] flex items-center justify-center text-[#1F2937] font-bold text-base">
-                            {(company.name || "C")[0]}
-                          </div>
-                        )}
+                        <SafeAvatar
+                          src={company.logoUrl}
+                          alt={company.name || "Company"}
+                          sizeClass="h-11 w-11"
+                          kind="company"
+                          roundedClass="rounded-xl"
+                        />
                         <div>
                           <p className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>{company.name || "Company"}</p>
                           <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-[#FFF7ED] text-[#C2410C]">

@@ -5,9 +5,9 @@ import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { jobApi } from "@/services/job.api";
 import { applicationApi } from "@/services/application.api";
-import { bookmarkApi } from "@/services/bookmark.api";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { useToast } from "@/context/ToastContext";
-import { Users, ArrowLeft, Bookmark, User, FileText, Trash2, Search } from "lucide-react";
+import { Users, ArrowLeft, FileText, Trash2, Search } from "lucide-react";
 
 const STATUS_LABELS: Record<string, string> = {
   APPLIED: "Applied",
@@ -39,7 +39,6 @@ function EmployerApplicationsContent() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [loadingApps, setLoadingApps] = useState(false);
-  const [bookmarkedAppIds, setBookmarkedAppIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     (async () => {
@@ -79,18 +78,6 @@ function EmployerApplicationsContent() {
   useEffect(() => {
     fetchApplications();
   }, [selectedJobId]);
-
-  useEffect(() => {
-    bookmarkApi.getBookmarks().then((res) => {
-      if (res?.success && Array.isArray(res.data)) {
-        const map: Record<string, boolean> = {};
-        res.data.forEach((b: any) => {
-          if (b.applicationId) map[b.applicationId] = true;
-        });
-        setBookmarkedAppIds(map);
-      }
-    }).catch(() => {});
-  }, []);
 
   // Filtered applications by status and search query
   const filteredApplications = useMemo(() => {
@@ -186,20 +173,6 @@ function EmployerApplicationsContent() {
       } catch {
         toast.error("Error deleting application.");
       }
-    }
-  };
-
-  const handleToggleBookmarkApp = async (appId: string, candName: string) => {
-    try {
-      const res = await bookmarkApi.toggleBookmark({ applicationId: appId, type: "APPLICATION" });
-      if (res?.success) {
-        setBookmarkedAppIds((prev) => ({ ...prev, [appId]: res.bookmarked }));
-        toast.success(res.message || (res.bookmarked ? `Bookmarked ${candName}'s application` : `Unbookmarked ${candName}'s application`));
-      } else {
-        toast.error("Failed to bookmark application.");
-      }
-    } catch {
-      toast.error("Error updating application bookmark.");
     }
   };
 
@@ -359,7 +332,6 @@ function EmployerApplicationsContent() {
           <div className="space-y-4">
             {filteredApplications.map((app) => {
               const candName = app.candidate?.user?.fullName || "Candidate";
-              const isBookmarked = Boolean(bookmarkedAppIds[app.id]);
               const isSelected = selectedIds.includes(app.id);
 
               return (
@@ -379,18 +351,12 @@ function EmployerApplicationsContent() {
                     />
 
                     {/* Candidate Avatar */}
-                    <div className="h-12 w-12 rounded-full overflow-hidden shrink-0 border border-[#D6D3D1] bg-[#F3F0EB] flex items-center justify-center">
-                      {app.candidate?.profilePhotoUrl ? (
-                        <img
-                          src={app.candidate.profilePhotoUrl}
-                          alt={candName}
-                          className="h-full w-full object-cover"
-                          onError={(e) => { (e.target as any).onerror = null; (e.target as any).src = '/images/profileIcon.png'; }}
-                        />
-                      ) : (
-                        <User className="h-6 w-6 text-[#57534E]" />
-                      )}
-                    </div>
+                    <SafeAvatar
+                      src={app.candidate?.profilePhotoUrl}
+                      alt={candName}
+                      sizeClass="h-12 w-12"
+                      kind="user"
+                    />
 
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -411,14 +377,6 @@ function EmployerApplicationsContent() {
                         <h3 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>
                           {candName}
                         </h3>
-                        <button
-                          onClick={() => handleToggleBookmarkApp(app.id, candName)}
-                          className="p-1 rounded-lg transition hover:opacity-80"
-                          style={{ color: isBookmarked ? "rgb(234, 179, 8)" : "var(--color-text-muted)" }}
-                          title={isBookmarked ? "Remove bookmark" : "Bookmark candidate application"}
-                        >
-                          <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} />
-                        </button>
 
                         {(app.resumeUrl || app.resume || app.candidate?.resumeUrl || app.candidate?.resume?.url) && (
                           <a

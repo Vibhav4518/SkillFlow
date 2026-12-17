@@ -10,10 +10,10 @@ vi.mock("../../../infrastructure/database/lib/prisma.js", () => ({
       findUnique: vi.fn(),
     },
     job: {
-      count: vi.fn(),
+      groupBy: vi.fn(),
     },
     jobApplication: {
-      count: vi.fn(),
+      groupBy: vi.fn(),
     },
     candidateProfile: {
       findMany: vi.fn(),
@@ -51,21 +51,21 @@ describe("EmployerDashboardService", () => {
         companyId: "comp-1",
       });
 
-      vi.mocked(prisma.job.count)
-        .mockResolvedValueOnce(8) // totalJobs
-        .mockResolvedValueOnce(4) // activeJobs (PUBLISHED)
-        .mockResolvedValueOnce(2) // draftJobs (DRAFT)
-        .mockResolvedValueOnce(2); // closedJobs (CLOSED)
+      vi.mocked((prisma.job as any).groupBy).mockResolvedValueOnce([
+        { status: "PUBLISHED", _count: { _all: 4 } },
+        { status: "DRAFT", _count: { _all: 2 } },
+        { status: "CLOSED", _count: { _all: 2 } },
+      ]);
 
-      vi.mocked(prisma.jobApplication.count)
-        .mockResolvedValueOnce(42) // totalApplications
-        .mockResolvedValueOnce(15) // appliedApplications (APPLIED)
-        .mockResolvedValueOnce(10) // inProgressApplications (IN_PROGRESS)
-        .mockResolvedValueOnce(8) // shortlistedApplications (SHORTLISTED)
-        .mockResolvedValueOnce(4) // interviewApplications (INTERVIEW)
-        .mockResolvedValueOnce(5) // selectedApplications (SELECTED)
-        .mockResolvedValueOnce(12) // rejectedApplications (REJECTED)
-        .mockResolvedValueOnce(3); // withdrawnApplications (WITHDRAWN)
+      vi.mocked((prisma.jobApplication as any).groupBy).mockResolvedValueOnce([
+        { status: "APPLIED", _count: { _all: 15 } },
+        { status: "IN_PROGRESS", _count: { _all: 10 } },
+        { status: "SHORTLISTED", _count: { _all: 8 } },
+        { status: "INTERVIEW", _count: { _all: 4 } },
+        { status: "SELECTED", _count: { _all: 5 } },
+        { status: "REJECTED", _count: { _all: 12 } },
+        { status: "WITHDRAWN", _count: { _all: 3 } },
+      ]);
 
       const stats = await service.getDashboardStats("user-1");
 
@@ -75,7 +75,7 @@ describe("EmployerDashboardService", () => {
         publishedJobs: 4,
         draftJobs: 2,
         closedJobs: 2,
-        totalApplications: 42,
+        totalApplications: 57,
         appliedApplications: 15,
         inProgressApplications: 10,
         shortlistedApplications: 8,

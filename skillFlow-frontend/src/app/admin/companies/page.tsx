@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { adminApi } from "@/services/admin.api";
 import { useToast } from "@/context/ToastContext";
 import { Building2, ArrowLeft, Trash2, CheckCircle2, XCircle, ExternalLink } from "lucide-react";
@@ -12,14 +13,19 @@ function AdminCompaniesContent() {
   const [companies, setCompanies] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  const fetchCompanies = async (search = searchQuery) => {
+  const fetchCompanies = async (search = searchQuery, targetPage = page) => {
     try {
       setLoading(true);
-      const res = await adminApi.getCompanies({ limit: 100, search: search.trim() || undefined });
+      const res = await adminApi.getCompanies({ page: targetPage, limit: 15, search: search.trim() || undefined });
       if (res.success && res.data) {
         setCompanies(res.data.items || res.data || []);
+        setTotal(res.data.total ?? (res.data.items?.length || 0));
+        setTotalPages(Math.max(1, res.data.totalPages || 1));
         setSelectedIds([]);
       }
     } catch (e) {
@@ -30,8 +36,8 @@ function AdminCompaniesContent() {
   };
 
   useEffect(() => {
-    fetchCompanies();
-  }, []);
+    fetchCompanies(searchQuery, page);
+  }, [page]);
 
   const handleToggleSelect = (id: string) => {
     setSelectedIds((prev) =>
@@ -128,13 +134,13 @@ function AdminCompaniesContent() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") fetchCompanies(searchQuery); }}
+            onKeyDown={(e) => { if (e.key === "Enter") { setPage(1); fetchCompanies(searchQuery, 1); } }}
             placeholder="Search company by name..."
             className="w-full max-w-sm rounded-2xl border px-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
             style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)", color: "var(--color-text)" }}
           />
           <button
-            onClick={() => fetchCompanies(searchQuery)}
+            onClick={() => { setPage(1); fetchCompanies(searchQuery, 1); }}
             className="rounded-2xl bg-[#F97316] px-4 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
           >
             Search
@@ -216,19 +222,30 @@ function AdminCompaniesContent() {
                         />
                       </td>
                       <td className="px-6 py-4">
-                        <Link
-                          href={`/companies/${c.id}`}
-                          className="font-bold text-sm text-[#C2410C] hover:underline flex items-center gap-1.5"
-                          title="Click to view company profile & applications"
-                        >
-                          <span>{c.name}</span>
-                          <ExternalLink className="h-3.5 w-3.5 opacity-70 shrink-0" />
-                        </Link>
-                        {c._count?.jobs !== undefined && (
-                          <span className="text-[11px] block mt-0.5" style={{ color: "var(--color-text-muted)" }}>
-                            {c._count.jobs} posted jobs
-                          </span>
-                        )}
+                        <div className="flex items-center gap-3">
+                          <SafeAvatar
+                            src={c.logoUrl}
+                            alt={c.name || "Company"}
+                            sizeClass="h-9 w-9"
+                            kind="company"
+                            roundedClass="rounded-xl"
+                          />
+                          <div>
+                            <Link
+                              href={`/companies/${c.id}`}
+                              className="font-bold text-sm text-[#C2410C] hover:underline flex items-center gap-1.5"
+                              title="Click to view company profile & applications"
+                            >
+                              <span>{c.name}</span>
+                              <ExternalLink className="h-3.5 w-3.5 opacity-70 shrink-0" />
+                            </Link>
+                            {c._count?.jobs !== undefined && (
+                              <span className="text-[11px] block mt-0.5" style={{ color: "var(--color-text-muted)" }}>
+                                {c._count.jobs} posted jobs
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="px-6 py-4" style={{ color: "var(--color-text-muted)" }}>
                         <p className="font-medium">{c.location || "Location not specified"}</p>
@@ -273,6 +290,28 @@ function AdminCompaniesContent() {
                 })}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="mt-6 flex items-center justify-between text-xs text-[#57534E]">
+            <span>Showing page {page} of {totalPages} ({total} companies)</span>
+            <div className="flex items-center gap-2">
+              <button
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Previous
+              </button>
+              <button
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Next
+              </button>
+            </div>
           </div>
         )}
       </div>

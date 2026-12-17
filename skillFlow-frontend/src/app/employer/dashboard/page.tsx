@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar, isValidHttpImageUrl } from "@/components/SafeAvatar";
 import { employerApi } from "@/services/employer.api";
 import { companyApi } from "@/services/company.api";
 import { jobApi } from "@/services/job.api";
@@ -32,12 +32,23 @@ function StatCard({ label, value, icon: Icon, iconColor, loading, sub }: any) {
 }
 
 function EmployerDashboardContent() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const toast = useToast();
   const [stats, setStats] = useState<any>(null);
   const [company, setCompany] = useState<any>(null);
+  const [employerProfile, setEmployerProfile] = useState<any>(null);
   const [jobs, setJobs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const [showEmployerModal, setShowEmployerModal] = useState(false);
+  const [savingEmployer, setSavingEmployer] = useState(false);
+  const [employerForm, setEmployerForm] = useState({
+    fullName: "",
+    designation: "",
+    department: "",
+    phone: "",
+    profilePhotoUrl: "",
+  });
 
   // Modal CRUD State for Company Profile
   const [showCompanyModal, setShowCompanyModal] = useState(false);
@@ -83,19 +94,30 @@ function EmployerDashboardContent() {
         const jData = jobsRes.value.data;
         setJobs(Array.isArray(jData) ? jData : jData?.jobs || []);
       }
-      if (profileRes.status === "fulfilled" && profileRes.value?.success && profileRes.value?.data?.company) {
-        const comp = profileRes.value.data.company;
-        setCompany(comp);
-        setCompanyForm({
-          name: comp.name || "",
-          logoUrl: comp.logoUrl || "",
-          industry: comp.industry || "",
-          websiteUrl: comp.websiteUrl || "",
-          description: comp.description || "",
-          location: comp.location || "",
-          companySize: comp.companySize || "",
-          verificationDocumentsUrl: comp.verificationDocumentsUrl || "",
+      if (profileRes.status === "fulfilled" && profileRes.value?.success && profileRes.value?.data) {
+        const prof = profileRes.value.data;
+        setEmployerProfile(prof);
+        setEmployerForm({
+          fullName: prof.user?.fullName || user?.fullName || "",
+          designation: prof.designation || "",
+          department: prof.department || "",
+          phone: prof.phone || "",
+          profilePhotoUrl: prof.profilePhotoUrl || user?.profilePhotoUrl || "",
         });
+        if (prof.company) {
+          const comp = prof.company;
+          setCompany(comp);
+          setCompanyForm({
+            name: comp.name || "",
+            logoUrl: comp.logoUrl || "",
+            industry: comp.industry || "",
+            websiteUrl: comp.websiteUrl || "",
+            description: comp.description || "",
+            location: comp.location || "",
+            companySize: comp.companySize || "",
+            verificationDocumentsUrl: comp.verificationDocumentsUrl || "",
+          });
+        }
       }
     } finally {
       setLoading(false);
@@ -157,13 +179,19 @@ function EmployerDashboardContent() {
       toast.error("Company profile not initialized.");
       return;
     }
+    const logoTrimmed = (companyForm.logoUrl || "").trim();
+    if (logoTrimmed && !isValidHttpImageUrl(logoTrimmed)) {
+      toast.error("Company logo URL must start with http:// or https://");
+      return;
+    }
     try {
       setSavingCompany(true);
-      const res = await companyApi.updateCompany(company.id, companyForm);
+      const payload = { ...companyForm, logoUrl: logoTrimmed };
+      const res = await companyApi.updateCompany(company.id, payload);
       if (res?.success || res?.data) {
         toast.success("Company profile & verification documents updated successfully!");
         setShowCompanyModal(false);
-        setCompany(res.data || { ...company, ...companyForm });
+        setCompany(res.data || { ...company, ...payload });
         loadData();
       } else {
         toast.error(res?.message || "Failed to update company profile.");
@@ -172,6 +200,35 @@ function EmployerDashboardContent() {
       toast.error("Error updating company details.");
     } finally {
       setSavingCompany(false);
+    }
+  };
+
+  const handleSaveEmployerProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const photoTrimmed = (employerForm.profilePhotoUrl || "").trim();
+    if (photoTrimmed && !isValidHttpImageUrl(photoTrimmed)) {
+      toast.error("Profile photo URL must start with http:// or https://");
+      return;
+    }
+    try {
+      setSavingEmployer(true);
+      const payload = { ...employerForm, profilePhotoUrl: photoTrimmed };
+      const res = await employerApi.updateProfile(payload);
+      if (res?.success || res?.data) {
+        toast.success("Employer profile photo & details updated!");
+        setShowEmployerModal(false);
+        setEmployerProfile((prev: any) => ({ ...prev, ...payload }));
+        updateUser({
+          fullName: payload.fullName || user?.fullName,
+          profilePhotoUrl: photoTrimmed || null,
+        });
+      } else {
+        toast.error(res?.message || "Failed to update employer profile.");
+      }
+    } catch {
+      toast.error("Error updating employer profile.");
+    } finally {
+      setSavingEmployer(false);
     }
   };
 
@@ -253,21 +310,36 @@ function EmployerDashboardContent() {
 
         {/* 1. Header Banner */}
         <div className="rounded-3xl border p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-full px-3 py-1 text-xs font-bold border border-[#FDBA74]" style={{ backgroundColor: "var(--color-primary-soft)", color: "var(--color-primary-text)" }}>Employer Portal</span>
-              {company?.name && <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>• {company.name}</span>}
+          <div className="flex items-center gap-4">
+            <SafeAvatar
+              src={employerProfile?.profilePhotoUrl || user?.profilePhotoUrl}
+              alt={user?.fullName || "Employer"}
+              sizeClass="h-14 w-14"
+              kind="user"
+            />
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="rounded-full px-3 py-1 text-xs font-bold border border-[#FDBA74]" style={{ backgroundColor: "var(--color-primary-soft)", color: "var(--color-primary-text)" }}>Employer Portal</span>
+                {company?.name && <span className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>• {company.name}</span>}
+              </div>
+              {loading ? (
+                <div className="h-8 w-56 rounded-lg animate-pulse" style={{ backgroundColor: "var(--color-bg-muted)" }} />
+              ) : (
+                <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ color: "var(--color-text)" }}>
+                  Welcome back, {firstName}!
+                </h1>
+              )}
+              <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>Manage company profile, review candidate pipelines, and publish job openings.</p>
             </div>
-            {loading ? (
-              <div className="h-8 w-56 rounded-lg animate-pulse" style={{ backgroundColor: "var(--color-bg-muted)" }} />
-            ) : (
-              <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ color: "var(--color-text)" }}>
-                Welcome back, {firstName}!
-              </h1>
-            )}
-            <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>Manage company profile, review candidate pipelines, and publish job openings.</p>
           </div>
           <div className="flex gap-2.5 flex-wrap">
+            <button
+              onClick={() => setShowEmployerModal(true)}
+              className="flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition hover:opacity-80 shadow-sm"
+              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text)" }}
+            >
+              <Edit2 className="h-4 w-4 text-[#C2410C]" /> My Profile
+            </button>
             <button
               onClick={() => setShowCompanyModal(true)}
               className="flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition hover:opacity-80 shadow-sm"
@@ -311,13 +383,13 @@ function EmployerDashboardContent() {
           >
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: "var(--color-border)" }}>
               <div className="flex items-center gap-4">
-                {company.logoUrl ? (
-                  <Image src={company.logoUrl} alt={company.name} width={56} height={56} className="h-14 w-14 rounded-2xl object-cover border" unoptimized />
-                ) : (
-                  <div className="h-14 w-14 rounded-2xl bg-[#F97316] flex items-center justify-center text-[#1F2937] font-extrabold text-xl shadow-inner">
-                    {(company.name || "C")[0]}
-                  </div>
-                )}
+                <SafeAvatar
+                  src={company.logoUrl}
+                  alt={company.name || "Company"}
+                  sizeClass="h-14 w-14"
+                  kind="company"
+                  roundedClass="rounded-2xl"
+                />
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-bold" style={{ color: "var(--color-text)" }}>{company.name}</h2>
@@ -535,15 +607,27 @@ function EmployerDashboardContent() {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold uppercase text-[10px] mb-1" style={{ color: "var(--color-text-muted)" }}>Company Logo URL</label>
-                  <input
-                    type="text"
-                    placeholder="https://company.com/logo.png"
-                    value={companyForm.logoUrl}
-                    onChange={(e) => setCompanyForm({ ...companyForm, logoUrl: e.target.value })}
-                    className="w-full rounded-xl border px-3.5 py-2.5 text-xs focus:outline-none"
-                    style={inputStyle}
-                  />
+                  <label className="block font-semibold uppercase text-[10px] mb-1" style={{ color: "var(--color-text-muted)" }}>Company Logo Image URL</label>
+                  <div className="flex items-center gap-2.5">
+                    <SafeAvatar
+                      src={companyForm.logoUrl}
+                      alt={companyForm.name || "Logo Preview"}
+                      sizeClass="h-10 w-10"
+                      kind="company"
+                      roundedClass="rounded-xl"
+                    />
+                    <input
+                      type="url"
+                      placeholder="https://company.com/logo.png"
+                      value={companyForm.logoUrl}
+                      onChange={(e) => setCompanyForm({ ...companyForm, logoUrl: e.target.value })}
+                      className="w-full rounded-xl border px-3.5 py-2.5 text-xs focus:outline-none"
+                      style={inputStyle}
+                    />
+                  </div>
+                  {companyForm.logoUrl.trim() && !isValidHttpImageUrl(companyForm.logoUrl) && (
+                    <p className="text-[11px] text-[#B91C1C] mt-1">Enter a valid URL starting with http:// or https://</p>
+                  )}
                 </div>
               </div>
 
@@ -622,6 +706,87 @@ function EmployerDashboardContent() {
                 >
                   <Save className="h-4 w-4" />
                   {savingCompany ? "Saving..." : "Save Details & Submit Verification"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* EMPLOYER PERSONAL PROFILE PHOTO & DETAILS MODAL */}
+      {showEmployerModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto">
+          <div className="w-full max-w-lg rounded-3xl border p-6 sm:p-8 shadow-2xl space-y-5 my-8" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+            <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+              <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: "var(--color-text)" }}>
+                <Edit2 className="h-5 w-5 text-[#C2410C]" /> Edit My Profile Photo &amp; Details
+              </h3>
+              <button onClick={() => setShowEmployerModal(false)} className="p-1 rounded-lg hover:bg-gray-100">
+                <X className="h-5 w-5 text-[#57534E]" />
+              </button>
+            </div>
+            <form onSubmit={handleSaveEmployerProfile} className="space-y-4 text-xs">
+              <div>
+                <label className="block font-semibold uppercase text-[10px] mb-1" style={{ color: "var(--color-text-muted)" }}>Profile Photo Image URL</label>
+                <div className="flex items-center gap-3">
+                  <SafeAvatar
+                    src={employerForm.profilePhotoUrl}
+                    alt={employerForm.fullName || "Preview"}
+                    sizeClass="h-12 w-12"
+                    kind="user"
+                  />
+                  <input
+                    type="url"
+                    placeholder="https://example.com/photo.png"
+                    value={employerForm.profilePhotoUrl}
+                    onChange={(e) => setEmployerForm({ ...employerForm, profilePhotoUrl: e.target.value })}
+                    className="w-full rounded-xl border px-3.5 py-2.5 text-xs focus:outline-none"
+                    style={inputStyle}
+                  />
+                </div>
+                {employerForm.profilePhotoUrl.trim() && !isValidHttpImageUrl(employerForm.profilePhotoUrl) && (
+                  <p className="text-[11px] text-[#B91C1C] mt-1">Enter a valid URL starting with http:// or https://</p>
+                )}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-semibold uppercase text-[10px] mb-1" style={{ color: "var(--color-text-muted)" }}>Full Name</label>
+                  <input
+                    type="text"
+                    value={employerForm.fullName}
+                    onChange={(e) => setEmployerForm({ ...employerForm, fullName: e.target.value })}
+                    className="w-full rounded-xl border px-3.5 py-2.5 text-xs focus:outline-none"
+                    style={inputStyle}
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold uppercase text-[10px] mb-1" style={{ color: "var(--color-text-muted)" }}>Designation</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Hiring Manager"
+                    value={employerForm.designation}
+                    onChange={(e) => setEmployerForm({ ...employerForm, designation: e.target.value })}
+                    className="w-full rounded-xl border px-3.5 py-2.5 text-xs focus:outline-none"
+                    style={inputStyle}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-end gap-3 pt-4 border-t" style={{ borderColor: "var(--color-border)" }}>
+                <button
+                  type="button"
+                  onClick={() => setShowEmployerModal(false)}
+                  className="rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-gray-50"
+                  style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingEmployer}
+                  className="flex items-center gap-1.5 rounded-xl bg-[#F97316] px-5 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] disabled:opacity-50 transition"
+                >
+                  <Save className="h-4 w-4" />
+                  {savingEmployer ? "Saving..." : "Save Profile"}
                 </button>
               </div>
             </form>

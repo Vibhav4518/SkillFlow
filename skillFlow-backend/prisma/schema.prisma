@@ -191,6 +191,8 @@ model Company {
   employers                EmployerProfile[]
   jobs                     Job[]
 
+  @@index([deletedAt, verificationStatus])
+  @@index([createdAt])
   @@map("companies")
 }
 
@@ -260,6 +262,9 @@ model Job {
   @@index([companyId])
   @@index([createdByEmployerId])
   @@index([categoryId])
+  @@index([deletedAt, status, createdAt])
+  @@index([status, isPromoted, createdAt])
+  @@index([workType, jobType])
   @@map("jobs")
 }
 
@@ -291,6 +296,9 @@ model JobApplication {
 
   @@unique([jobId, candidateId])
   @@index([candidateId])
+  @@index([jobId, status])
+  @@index([status, appliedAt])
+  @@index([candidateId, appliedAt])
   @@map("job_applications")
 }
 
@@ -322,6 +330,7 @@ model Notification {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([userId, read, createdAt])
   @@map("notifications")
 }
 
@@ -383,6 +392,20 @@ model Bookmark {
   @@unique([userId, applicationId])
   @@index([userId])
   @@map("bookmarks")
+}
+
+model ResumeFile {
+  id           String   @id @default(uuid())
+  filename     String   @unique
+  originalName String
+  mimeType     String   @default("application/pdf")
+  size         Int
+  data         Bytes
+  candidateId  String?
+  createdAt    DateTime @default(now())
+
+  @@index([candidateId])
+  @@map("resume_files")
 }
 
 enum Role {

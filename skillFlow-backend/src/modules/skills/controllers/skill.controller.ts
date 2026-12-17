@@ -52,13 +52,20 @@ export class SkillController {
   };
 
   getAllSkills = async (
-    _req: Request,
+    req: Request,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
     try {
-      const skills = await this.skillService.getAllSkills();
+      const page = req.query.page ? Number(req.query.page) : undefined;
+      const limit = req.query.limit ? Number(req.query.limit) : undefined;
+      const search = typeof req.query.search === "string" ? req.query.search : undefined;
 
+      const skills = await this.skillService.getAllSkills(
+        page || limit || search ? { page, limit, search } : undefined
+      );
+
+      res.setHeader("Cache-Control", "public, max-age=120, stale-while-revalidate=300");
       res.status(200).json({
         success: true,
         message: "Skills fetched successfully",

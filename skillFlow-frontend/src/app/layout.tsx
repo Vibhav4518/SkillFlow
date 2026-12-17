@@ -22,9 +22,11 @@ export const metadata: Metadata = {
     "Connect top talent with leading employers. SkillFlow streamlines modern hiring, candidate management, and career opportunities.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
+    shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
 };

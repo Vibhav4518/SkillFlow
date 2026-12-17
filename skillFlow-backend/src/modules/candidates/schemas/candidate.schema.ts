@@ -14,7 +14,16 @@ export const updateProfileSchema = z.object({
     linkedinUrl: z.string().url().max(255).optional().or(z.literal("")),
     githubUrl: z.string().url().max(255).optional().or(z.literal("")),
     portfolioUrl: z.string().url().max(255).optional().or(z.literal("")),
-    profilePhotoUrl: z.string().max(2000000).optional().or(z.literal("")),
+    profilePhotoUrl: z
+      .string()
+      .trim()
+      .max(500, "Image URL must be 500 characters or fewer")
+      .refine(
+        (val) => !val || /^https?:\/\/.+/i.test(val),
+        "Profile photo must be a valid HTTP or HTTPS image URL"
+      )
+      .optional()
+      .or(z.literal("")),
     skills: z.array(z.any()).optional(),
   }),
 });

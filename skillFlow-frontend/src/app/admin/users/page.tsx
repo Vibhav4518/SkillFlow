@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { adminApi } from "@/services/admin.api";
 import { useToast } from "@/context/ToastContext";
 import { Users, ArrowLeft, Trash2, Search, ShieldCheck, UserPlus, X, Edit, Lock } from "lucide-react";
@@ -13,6 +14,9 @@ function AdminUsersContent() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
   // Add Admin Modal State
@@ -28,9 +32,11 @@ function AdminUsersContent() {
   const fetchUsers = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await adminApi.getUsers({ search, role });
+      const res = await adminApi.getUsers({ search, role, page, limit: 15 });
       if (res.success && res.data) {
         setUsers(res.data.items || res.data.users || []);
+        setTotal(res.data.total ?? (res.data.items?.length || 0));
+        setTotalPages(Math.max(1, res.data.totalPages || 1));
         setSelectedIds([]);
       }
     } catch (e) {
@@ -38,7 +44,7 @@ function AdminUsersContent() {
     } finally {
       setLoading(false);
     }
-  }, [search, role]);
+  }, [search, role, page]);
 
   useEffect(() => {
     fetchUsers();
@@ -161,14 +167,14 @@ function AdminUsersContent() {
               type="text"
               placeholder="Search by name or email..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               className="w-full rounded-2xl border pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
               style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)", color: "var(--color-text)" }}
             />
           </div>
           <select
             value={role}
-            onChange={(e) => setRole(e.target.value)}
+            onChange={(e) => { setRole(e.target.value); setPage(1); }}
             className="rounded-2xl border px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F97316]"
             style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)", color: "var(--color-text)" }}
           >
@@ -227,8 +233,22 @@ function AdminUsersContent() {
                           />
                         </td>
                         <td className="p-4">
-                          <div className="font-bold text-[#1F2937]">{u.fullName}</div>
-                          <div className="text-[11px] text-[#57534E]">{u.email}</div>
+                          <div className="flex items-center gap-3">
+                            <SafeAvatar
+                              src={
+                                u.candidateProfile?.profilePhotoUrl ||
+                                u.employerProfile?.profilePhotoUrl ||
+                                u.employerProfile?.company?.logoUrl
+                              }
+                              alt={u.fullName || "User"}
+                              sizeClass="h-9 w-9"
+                              kind="user"
+                            />
+                            <div>
+                              <div className="font-bold text-[#1F2937]">{u.fullName}</div>
+                              <div className="text-[11px] text-[#57534E]">{u.email}</div>
+                            </div>
+                          </div>
                         </td>
                         <td className="p-4">
                           <span
@@ -276,6 +296,28 @@ function AdminUsersContent() {
             </div>
           )}
         </div>
+
+        {totalPages > 1 && (
+          <div className="mt-6 flex items-center justify-between text-xs text-[#57534E]">
+            <span>Showing page {page} of {totalPages} ({total} total users)</span>
+            <div className="flex items-center gap-2">
+              <button
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Previous
+              </button>
+              <button
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-1.5 font-semibold disabled:opacity-40 hover:bg-[#FAF9F7]"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Add Admin Modal */}

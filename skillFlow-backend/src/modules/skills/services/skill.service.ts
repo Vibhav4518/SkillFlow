@@ -4,7 +4,7 @@ import {SkillRepository, type ISkillRepository,} from "../repositories/skill.rep
 import { ConflictError, NotFoundError } from "../../../errors/app.error.js";
 
 export interface ISkillService {
-  getAllSkills(): Promise<SkillEntity[]>;
+  getAllSkills(query?: { page?: number; limit?: number; search?: string }): Promise<any>;
   getSkillById(id: string): Promise<SkillEntity>;
   createSkill(dto: CreateSkillDTO): Promise<SkillEntity>;
   updateSkill(id: string, dto: UpdateSkillDTO): Promise<SkillEntity>;
@@ -16,7 +16,14 @@ export class SkillService implements ISkillService {
     private readonly skillRepository: ISkillRepository = new SkillRepository(),
   ) {}
 
-  async getAllSkills(): Promise<SkillEntity[]> {
+  async getAllSkills(query?: { page?: number; limit?: number; search?: string }): Promise<any> {
+    if (query && (query.page || query.limit || query.search)) {
+      const page = Math.max(1, Number(query.page) || 1);
+      const limit = Math.min(100, Math.max(1, Number(query.limit) || 20));
+      if (this.skillRepository.findPaginated) {
+        return this.skillRepository.findPaginated({ page, limit, search: query.search });
+      }
+    }
     return this.skillRepository.findAll();
   }
 

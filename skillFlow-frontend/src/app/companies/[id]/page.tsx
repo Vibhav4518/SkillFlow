@@ -3,8 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { companyApi } from "@/services/company.api";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import { jobApi } from "@/services/job.api";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
@@ -150,13 +150,13 @@ export default function PublicCompanyProfilePage() {
         {/* Company Header Card */}
         <div className="rounded-3xl border p-8 sm:p-10 shadow-sm relative overflow-hidden" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
           <div className="flex flex-col sm:flex-row items-start gap-6">
-            <div className="h-20 w-20 rounded-2xl border flex items-center justify-center font-bold text-2xl shrink-0 overflow-hidden" style={{ backgroundColor: "var(--color-bg-muted)", borderColor: "var(--color-border)" }}>
-              {company.logoUrl ? (
-                <Image src={company.logoUrl} alt={company.name} width={80} height={80} className="object-cover h-full w-full" unoptimized />
-              ) : (
-                <Building2 className="h-10 w-10 text-[#C2410C]" />
-              )}
-            </div>
+            <SafeAvatar
+              src={company.logoUrl}
+              alt={company.name || "Company"}
+              sizeClass="h-20 w-20"
+              kind="company"
+              roundedClass="rounded-2xl"
+            />
 
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-2">

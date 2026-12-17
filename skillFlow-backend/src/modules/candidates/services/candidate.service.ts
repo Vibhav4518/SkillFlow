@@ -301,10 +301,34 @@ export const candidateService = {
     const filename = `${candidate.id}_${Date.now()}_${file.originalname.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
     const filePath = path.join(uploadDir, filename);
 
+    let pdfBuffer: Buffer | null = null;
     if (file.buffer) {
+      pdfBuffer = file.buffer;
       fs.writeFileSync(filePath, file.buffer);
     } else if (file.path && fs.existsSync(file.path)) {
+      pdfBuffer = fs.readFileSync(file.path);
       fs.copyFileSync(file.path, filePath);
+    }
+
+    if (pdfBuffer) {
+      await prisma.resumeFile.upsert({
+        where: { filename },
+        update: {
+          originalName: file.originalname,
+          mimeType: file.mimetype || "application/pdf",
+          size: file.size,
+          data: Uint8Array.from(pdfBuffer),
+          candidateId: candidate.id,
+        },
+        create: {
+          filename,
+          originalName: file.originalname,
+          mimeType: file.mimetype || "application/pdf",
+          size: file.size,
+          data: Uint8Array.from(pdfBuffer),
+          candidateId: candidate.id,
+        },
+      });
     }
 
     const fileUrl = `/uploads/resumes/${filename}`;
@@ -331,7 +355,7 @@ export const candidateService = {
     if (!candidate.resumeUrl) {
       throw new NotFoundError("No resume uploaded to delete");
     }
-    // Delete file from disk if local upload
+    // Delete file from disk if local upload, and remove DB copy only if no application references it
     if (candidate.resumeUrl.startsWith("/uploads/resumes/")) {
       const filename = path.basename(candidate.resumeUrl);
       const filePath = path.join(process.cwd(), "uploads", "resumes", filename);
@@ -341,6 +365,12 @@ export const candidateService = {
         } catch {
           // ignore file deletion error
         }
+      }
+      const referenced = await prisma.jobApplication.count({
+        where: { resumeUrl: candidate.resumeUrl },
+      });
+      if (referenced === 0) {
+        await prisma.resumeFile.deleteMany({ where: { filename } }).catch(() => {});
       }
     }
     const updated = await candidateRepository.deleteResume(candidate.id);

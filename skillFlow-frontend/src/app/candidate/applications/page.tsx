@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { SafeAvatar } from "@/components/SafeAvatar";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { applicationApi } from "@/services/application.api";
 import { useToast } from "@/context/ToastContext";
@@ -168,10 +169,18 @@ function CandidateApplicationsContent() {
                       </div>
 
                       <h3 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>{app.job?.title || "Position"}</h3>
-                      <p className="text-sm font-semibold flex items-center gap-1.5 mt-0.5" style={{ color: "var(--color-text-muted)" }}>
-                        <Building2 className="h-4 w-4 text-[#C2410C]" />
-                        {app.job?.company?.name || "SkillFlow Verified Enterprise"}
-                      </p>
+                      <div className="flex items-center gap-3 mt-1.5">
+                        <SafeAvatar
+                          src={app.job?.company?.logoUrl}
+                          alt={app.job?.company?.name || "Company"}
+                          sizeClass="h-7 w-7"
+                          kind="company"
+                          roundedClass="rounded-lg"
+                        />
+                        <p className="text-sm font-semibold" style={{ color: "var(--color-text-muted)" }}>
+                          {app.job?.company?.name || "SkillFlow Verified Enterprise"}
+                        </p>
+                      </div>
 
                       {app.coverLetter && (
                         <div className="mt-3 rounded-xl p-3 text-xs border" style={{ backgroundColor: "var(--color-bg-muted)", borderColor: "var(--color-border)", color: "var(--color-text)" }}>

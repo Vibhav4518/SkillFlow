@@ -32,94 +32,67 @@ export class EmployerDashboardService {
   }
 
   async getDashboardStats(employerUserId: string): Promise<EmployerDashboardStatsDTO> {
-    const companyId = await this.getEmployerCompanyId(employerUserId);
+    if (!employerUserId) {
+      throw new UnauthorizedError("User authentication required");
+    }
 
-    const profile = await prisma.employerProfile.findFirst({
-      where: {
-        OR: [
-          { userId: employerUserId },
-          { id: employerUserId },
-        ],
-      },
-      include: { company: true },
-    });
+    const profile = await this.employerProfileRepository.findByUserId(employerUserId);
+    if (!profile) {
+      throw new ForbiddenError("Employer profile required to access employer dashboard");
+    }
 
     const jobWhere: any = {
       deletedAt: null,
       OR: [
-        ...(profile?.companyId ? [{ companyId: profile.companyId }] : []),
-        ...(profile?.id ? [{ createdByEmployerId: profile.id }] : []),
+        ...(profile.companyId ? [{ companyId: profile.companyId }] : []),
+        ...(profile.id ? [{ createdByEmployerId: profile.id }] : []),
         { createdByEmployer: { userId: employerUserId } },
       ],
     };
 
     try {
-      const [
-        totalJobs,
-        activeJobs,
-        draftJobs,
-        closedJobs,
-        totalApplications,
-        appliedApplications,
-        inProgressApplications,
-        shortlistedApplications,
-        interviewApplications,
-        selectedApplications,
-        rejectedApplications,
-        withdrawnApplications,
-      ] = await Promise.all([
-        prisma.job.count({
+      const [jobGroups, applicationGroups] = await Promise.all([
+        prisma.job.groupBy({
+          by: ["status"],
           where: jobWhere,
+          _count: { _all: true },
         }),
-        prisma.job.count({
-          where: { ...jobWhere, status: "PUBLISHED" },
-        }),
-        prisma.job.count({
-          where: { ...jobWhere, status: "DRAFT" },
-        }),
-        prisma.job.count({
-          where: { ...jobWhere, status: "CLOSED" },
-        }),
-        prisma.jobApplication.count({
+        prisma.jobApplication.groupBy({
+          by: ["status"],
           where: { job: jobWhere },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "APPLIED" },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "IN_PROGRESS" },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "SHORTLISTED" },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "INTERVIEW" },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "SELECTED" },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "REJECTED" },
-        }),
-        prisma.jobApplication.count({
-          where: { job: jobWhere, status: "WITHDRAWN" },
+          _count: { _all: true },
         }),
       ]);
 
+      const jobMap: Record<string, number> = {};
+      let totalJobs = 0;
+      for (const g of jobGroups) {
+        jobMap[g.status] = g._count._all;
+        totalJobs += g._count._all;
+      }
+
+      const appMap: Record<string, number> = {};
+      let totalApplications = 0;
+      for (const g of applicationGroups) {
+        appMap[g.status] = g._count._all;
+        totalApplications += g._count._all;
+      }
+
+      const activeJobs = jobMap.PUBLISHED || 0;
       return {
         activeJobs,
         publishedJobs: activeJobs,
-        draftJobs,
-        closedJobs,
+        draftJobs: jobMap.DRAFT || 0,
+        closedJobs: jobMap.CLOSED || 0,
         totalJobs,
         totalApplications,
-        appliedApplications,
-        inProgressApplications,
-        shortlistedApplications,
-        interviewApplications,
-        selectedApplications,
-        rejectedApplications,
-        withdrawnApplications,
+        appliedApplications: appMap.APPLIED || 0,
+        inProgressApplications: appMap.IN_PROGRESS || 0,
+        shortlistedApplications: appMap.SHORTLISTED || 0,
+        interviewApplications: appMap.INTERVIEW || 0,
+        selectedApplications: appMap.SELECTED || 0,
+        rejectedApplications: appMap.REJECTED || 0,
+        withdrawnApplications: appMap.WITHDRAWN || 0,
       };
     } catch {
       return {

@@ -27,6 +27,7 @@ export class JobController {
     try {
       const jobs = await this.jobService.getAllJobs(req.query as any);
 
+      res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
       res.status(200).json({
         success: true,
         data: jobs,
@@ -53,6 +54,9 @@ export class JobController {
 
       const job = await this.jobService.getJobById(jobId, userId, userRole);
 
+      if (!userId) {
+        res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+      }
       res.status(200).json({
         success: true,
         data: job,

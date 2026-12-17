@@ -37,7 +37,7 @@ describe("JobApplicationService - Advanced & Scoping Rules", () => {
   let mockRepo: any;
 
   const candidateUser = { userId: "user-cand-1", role: "CANDIDATE" };
-  const candidateProfile = { id: "cand-profile-1", userId: "user-cand-1" };
+  const candidateProfile = { id: "cand-profile-1", userId: "user-cand-1", resumeUrl: "/uploads/resumes/cand-resume.pdf" };
 
   const employerUser = { userId: "user-emp-1", role: "EMPLOYER" };
   const employerProfile = { id: "emp-profile-1", userId: "user-emp-1", companyId: "comp-1" };
@@ -98,9 +98,23 @@ describe("JobApplicationService - Advanced & Scoping Rules", () => {
         jobId: publishedJob.id,
         candidateId: "cand-profile-1",
         coverLetter: "Hello",
-        resume: undefined,
+        resume: "/uploads/resumes/cand-resume.pdf",
       });
       expect(result.id).toBe("app-123");
+    });
+
+    it("should reject application when candidate has no resume", async () => {
+      vi.mocked(prisma.candidateProfile.findUnique).mockResolvedValue({
+        id: "cand-profile-1",
+        userId: "user-cand-1",
+        resumeUrl: null,
+      } as any);
+      vi.mocked(prisma.job.findUnique).mockResolvedValue(publishedJob as any);
+      mockRepo.findByJobAndCandidate.mockResolvedValue(null);
+
+      await expect(
+        service.createJobApplication({ jobId: publishedJob.id, coverLetter: "Hello" }, candidateUser)
+      ).rejects.toThrow(BadRequestError);
     });
 
     it("should reject non-CANDIDATE user applying for job", async () => {
@@ -231,11 +245,12 @@ describe("JobApplicationService - Advanced & Scoping Rules", () => {
       expect(res.status).toBe("withdrawn");
     });
 
-    it("employer cannot delete candidate application", async () => {
+    it("unrelated employer cannot delete another company candidate application", async () => {
+      vi.mocked(prisma.employerProfile.findFirst).mockResolvedValue(otherEmployerProfile as any);
       mockRepo.findRawById.mockResolvedValue(sampleApp);
 
       await expect(
-        service.deleteJobApplication("app-123", employerUser)
+        service.deleteJobApplication("app-123", otherEmployerUser)
       ).rejects.toThrow(ForbiddenError);
     });
   });

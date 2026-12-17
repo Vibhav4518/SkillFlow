@@ -8,6 +8,7 @@ import { candidateApi } from "@/services/candidate.api";
 import { applicationApi } from "@/services/application.api";
 import { jobApi } from "@/services/job.api";
 import SkillAutocomplete from "@/components/SkillAutocomplete";
+import { SafeAvatar, isValidHttpImageUrl } from "@/components/SafeAvatar";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import {
@@ -71,8 +72,7 @@ export default function CandidateProfileContent() {
   const toast = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user } = useAuth();
-  const photoInputRef = useRef<HTMLInputElement>(null);
+  const { user, updateUser } = useAuth();
   const resumeInputRef = useRef<HTMLInputElement>(null);
 
   // Active tab: 'profile' (View & Edit) | 'activity' (Applications & Dashboard) | 'resume' (Resume Center)
@@ -84,7 +84,6 @@ export default function CandidateProfileContent() {
   const [loading, setLoading] = useState(true);
   const [savingBasic, setSavingBasic] = useState(false);
   const [savingSection, setSavingSection] = useState(false);
-  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [uploadingResume, setUploadingResume] = useState(false);
 
   // Complete profile data state
@@ -257,17 +256,27 @@ export default function CandidateProfileContent() {
 
   const handleSaveBasic = async (e: React.FormEvent) => {
     e.preventDefault();
+    const photoUrlTrimmed = (basicForm.profilePhotoUrl || "").trim();
+    if (photoUrlTrimmed && !isValidHttpImageUrl(photoUrlTrimmed)) {
+      toast.error("Profile photo must be a valid HTTP or HTTPS image URL.");
+      return;
+    }
     try {
       setSavingBasic(true);
-      const res = await candidateApi.updateProfile(basicForm);
+      const payload = { ...basicForm, profilePhotoUrl: photoUrlTrimmed };
+      const res = await candidateApi.updateProfile(payload);
       if (res?.success) {
         toast.success("Profile basic details updated successfully!");
         setShowBasicModal(false);
+        updateUser({
+          fullName: payload.fullName || user?.fullName,
+          profilePhotoUrl: photoUrlTrimmed || null,
+        });
         setProfileData((prev: any) => ({
           ...prev,
           basicDetails: {
             ...prev.basicDetails,
-            ...basicForm,
+            ...payload,
           },
         }));
         loadAllData(true);
@@ -278,38 +287,6 @@ export default function CandidateProfileContent() {
       toast.error("Network error during update.");
     } finally {
       setSavingBasic(false);
-    }
-  };
-
-  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      setUploadingPhoto(true);
-      const reader = new FileReader();
-      reader.onload = async (event) => {
-        const photoUrl = event.target?.result as string;
-        if (!photoUrl) return;
-        const res = await candidateApi.updateProfile({ profilePhotoUrl: photoUrl });
-        if (res?.success) {
-          toast.success("Profile photo updated & saved!");
-          setProfileData((prev: any) => ({
-            ...prev,
-            basicDetails: {
-              ...prev.basicDetails,
-              profilePhotoUrl: photoUrl,
-            },
-          }));
-          loadAllData(true);
-        } else {
-          toast.error(res?.message || "Failed to update photo.");
-        }
-      };
-      reader.readAsDataURL(file);
-    } catch {
-      toast.error("Error uploading photo.");
-    } finally {
-      setUploadingPhoto(false);
     }
   };
 
@@ -630,8 +607,7 @@ export default function CandidateProfileContent() {
   return (
     <div className="min-h-screen py-8" style={{ backgroundColor: "var(--color-bg)" }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Hidden inputs */}
-        <input type="file" ref={photoInputRef} onChange={handlePhotoUpload} accept="image/*" className="hidden" />
+        {/* Hidden resume input */}
         <input type="file" ref={resumeInputRef} onChange={handleResumeUpload} accept=".pdf" className="hidden" />
 
         {/* 1. CANDIDATE PROFILE HEADER CARD */}
@@ -660,18 +636,19 @@ export default function CandidateProfileContent() {
                 </svg>
 
                 <div
-                  onClick={() => photoInputRef.current?.click()}
+                  onClick={() => setShowBasicModal(true)}
                   className="absolute inset-2 rounded-full overflow-hidden border-2 border-white flex items-center justify-center cursor-pointer bg-slate-100"
+                  title="Edit profile photo URL"
                 >
-                  {basic.profilePhotoUrl ? (
-                    <img src={basic.profilePhotoUrl} alt="User Avatar" className="object-cover h-full w-full rounded-full" onError={(e) => { (e.target as any).onerror = null; (e.target as any).src = '/images/profileIcon.png'; }} />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center text-[#57534E] hover:text-[#C2410C]">
-                      <User className="h-12 w-12" />
-                    </div>
-                  )}
+                  <SafeAvatar
+                    src={basic.profilePhotoUrl}
+                    alt={basic.fullName || user?.fullName || "Candidate Avatar"}
+                    sizeClass="h-full w-full"
+                    kind="user"
+                    roundedClass="rounded-full"
+                  />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition text-white text-xs font-bold rounded-full">
-                    {uploadingPhoto ? "Saving..." : "Change"}
+                    Edit Photo URL
                   </div>
                 </div>
 
@@ -1651,14 +1628,25 @@ export default function CandidateProfileContent() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Profile Photo / Image URL</label>
-                  <input
-                    type="text"
-                    value={basicForm.profilePhotoUrl || ""}
-                    onChange={(e) => setBasicForm({ ...basicForm, profilePhotoUrl: e.target.value })}
-                    placeholder="https://example.com/avatar.jpg"
-                    className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
-                  />
+                  <label className="block text-xs font-semibold text-[#57534E] mb-1">Profile Photo Image URL</label>
+                  <div className="flex items-center gap-2.5">
+                    <SafeAvatar
+                      src={basicForm.profilePhotoUrl}
+                      alt={basicForm.fullName || "Preview"}
+                      sizeClass="h-10 w-10"
+                      kind="user"
+                    />
+                    <input
+                      type="url"
+                      value={basicForm.profilePhotoUrl || ""}
+                      onChange={(e) => setBasicForm({ ...basicForm, profilePhotoUrl: e.target.value })}
+                      placeholder="https://example.com/avatar.png"
+                      className="w-full rounded-xl border border-[#D6D3D1] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#1F2937]"
+                    />
+                  </div>
+                  {basicForm.profilePhotoUrl?.trim() && !isValidHttpImageUrl(basicForm.profilePhotoUrl) && (
+                    <p className="text-[11px] text-[#B91C1C] mt-1">Enter a valid URL starting with http:// or https://</p>
+                  )}
                 </div>
               </div>
 

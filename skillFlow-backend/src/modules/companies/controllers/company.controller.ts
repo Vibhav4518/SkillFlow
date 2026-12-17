@@ -56,6 +56,7 @@ export class CompanyController {
 
       const company = await this.companyService.getCompanyById(companyId);
 
+      res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
       res.status(200).json({
         success: true,
         message: "Company fetched successfully",
@@ -74,6 +75,7 @@ export class CompanyController {
     try {
       const companies = await this.companyService.getAllCompanies();
 
+      res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
       res.status(200).json({
         success: true,
         message: "Companies fetched successfully",

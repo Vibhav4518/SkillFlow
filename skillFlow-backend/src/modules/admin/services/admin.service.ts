@@ -9,25 +9,10 @@ export const adminService = {
     today.setHours(0, 0, 0, 0);
 
     const [
-      totalUsers,
-      totalCandidates,
-      totalEmployers,
-      totalAdmins,
-      totalCompanies,
-      verifiedCompanies,
-      pendingCompanies,
-      totalJobs,
-      publishedJobs,
-      draftJobs,
-      closedJobs,
-      totalApplications,
-      appliedApplications,
-      inProgressApplications,
-      shortlistedApplications,
-      interviewApplications,
-      selectedCandidates,
-      rejectedApplications,
-      withdrawnApplications,
+      userGroups,
+      companyGroups,
+      jobGroups,
+      applicationGroups,
       applicationsToday,
       contactMessagesCount,
       notificationsCount,
@@ -35,32 +20,73 @@ export const adminService = {
       recentJobs,
       recentApplications,
     ] = await Promise.all([
-      prisma.user.count(),
-      prisma.user.count({ where: { role: 'CANDIDATE' } }),
-      prisma.user.count({ where: { role: 'EMPLOYER' } }),
-      prisma.user.count({ where: { role: 'ADMIN' } }),
-      prisma.company.count({ where: { deletedAt: null } }),
-      prisma.company.count({ where: { deletedAt: null, verificationStatus: 'VERIFIED' } }),
-      prisma.company.count({ where: { deletedAt: null, verificationStatus: 'PENDING' } }),
-      prisma.job.count({ where: { deletedAt: null } }),
-      prisma.job.count({ where: { status: 'PUBLISHED', deletedAt: null } }),
-      prisma.job.count({ where: { status: 'DRAFT', deletedAt: null } }),
-      prisma.job.count({ where: { status: 'CLOSED', deletedAt: null } }),
-      prisma.jobApplication.count(),
-      prisma.jobApplication.count({ where: { status: 'APPLIED' } }),
-      prisma.jobApplication.count({ where: { status: 'IN_PROGRESS' } }),
-      prisma.jobApplication.count({ where: { status: 'SHORTLISTED' } }),
-      prisma.jobApplication.count({ where: { status: 'INTERVIEW' } }),
-      prisma.jobApplication.count({ where: { status: 'SELECTED' } }),
-      prisma.jobApplication.count({ where: { status: 'REJECTED' } }),
-      prisma.jobApplication.count({ where: { status: 'WITHDRAWN' } }),
+      prisma.user.groupBy({ by: ['role'], _count: { _all: true } }),
+      prisma.company.groupBy({ by: ['verificationStatus'], where: { deletedAt: null }, _count: { _all: true } }),
+      prisma.job.groupBy({ by: ['status'], where: { deletedAt: null }, _count: { _all: true } }),
+      prisma.jobApplication.groupBy({ by: ['status'], _count: { _all: true } }),
       prisma.jobApplication.count({ where: { appliedAt: { gte: today } } }),
       prisma.contactMessage.count(),
       prisma.notification.count(),
-      prisma.user.findMany({ take: 5, orderBy: { createdAt: 'desc' }, select: { id: true, fullName: true, email: true, role: true, createdAt: true } }),
+      prisma.user.findMany({
+        take: 5,
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          role: true,
+          createdAt: true,
+          candidateProfile: { select: { profilePhotoUrl: true } },
+          employerProfile: { select: { profilePhotoUrl: true } },
+        },
+      }),
       prisma.job.findMany({ where: { deletedAt: null }, take: 5, orderBy: { createdAt: 'desc' }, include: { company: true } }),
       prisma.jobApplication.findMany({ take: 5, orderBy: { appliedAt: 'desc' }, include: { job: { include: { company: true } }, candidate: { include: { user: true } } } }),
     ]);
+
+    const userByRole: Record<string, number> = {};
+    let totalUsers = 0;
+    for (const g of userGroups) {
+      userByRole[g.role] = g._count._all;
+      totalUsers += g._count._all;
+    }
+
+    const companyByStatus: Record<string, number> = {};
+    let totalCompanies = 0;
+    for (const g of companyGroups) {
+      companyByStatus[g.verificationStatus] = g._count._all;
+      totalCompanies += g._count._all;
+    }
+
+    const jobByStatus: Record<string, number> = {};
+    let totalJobs = 0;
+    for (const g of jobGroups) {
+      jobByStatus[g.status] = g._count._all;
+      totalJobs += g._count._all;
+    }
+
+    const appByStatus: Record<string, number> = {};
+    let totalApplications = 0;
+    for (const g of applicationGroups) {
+      appByStatus[g.status] = g._count._all;
+      totalApplications += g._count._all;
+    }
+
+    const totalCandidates = userByRole.CANDIDATE || 0;
+    const totalEmployers = userByRole.EMPLOYER || 0;
+    const totalAdmins = userByRole.ADMIN || 0;
+    const verifiedCompanies = companyByStatus.VERIFIED || 0;
+    const pendingCompanies = companyByStatus.PENDING || 0;
+    const publishedJobs = jobByStatus.PUBLISHED || 0;
+    const draftJobs = jobByStatus.DRAFT || 0;
+    const closedJobs = jobByStatus.CLOSED || 0;
+    const appliedApplications = appByStatus.APPLIED || 0;
+    const inProgressApplications = appByStatus.IN_PROGRESS || 0;
+    const shortlistedApplications = appByStatus.SHORTLISTED || 0;
+    const interviewApplications = appByStatus.INTERVIEW || 0;
+    const selectedCandidates = appByStatus.SELECTED || 0;
+    const rejectedApplications = appByStatus.REJECTED || 0;
+    const withdrawnApplications = appByStatus.WITHDRAWN || 0;
 
     return {
       totalUsers,
@@ -89,7 +115,10 @@ export const adminService = {
       withdrawn: withdrawnApplications,
       contactMessages: contactMessagesCount,
       notifications: notificationsCount,
-      recentUsers,
+      recentUsers: recentUsers.map((u) => ({
+        ...u,
+        profilePhotoUrl: u.candidateProfile?.profilePhotoUrl || u.employerProfile?.profilePhotoUrl || null,
+      })),
       recentJobs,
       recentApplications,
     };
@@ -122,8 +151,8 @@ export const adminService = {
           role: true,
           createdAt: true,
           updatedAt: true,
-          candidateProfile: { select: { id: true, headline: true, location: true } },
-          employerProfile: { select: { id: true, designation: true, company: { select: { id: true, name: true } } } },
+          candidateProfile: { select: { id: true, headline: true, location: true, profilePhotoUrl: true } },
+          employerProfile: { select: { id: true, designation: true, profilePhotoUrl: true, company: { select: { id: true, name: true, logoUrl: true } } } },
         },
       }),
       prisma.user.count({ where }),

@@ -6,36 +6,7 @@ export const bookmarksService = {
     const normalizedRole = (role || "").toUpperCase();
 
     if (normalizedRole === "EMPLOYER") {
-      // Return bookmarked candidate applications
-      const bookmarks = await prisma.bookmark.findMany({
-        where: {
-          userId,
-          type: "APPLICATION",
-        },
-        include: {
-          application: {
-            include: {
-              job: true,
-              candidate: {
-                include: {
-                  user: {
-                    select: {
-                      id: true,
-                      fullName: true,
-                      email: true,
-                    },
-                  },
-                  skills: {
-                    include: { skill: true },
-                  },
-                },
-              },
-            },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-      });
-      return bookmarks;
+      throw new ForbiddenError("Bookmarks are disabled for employers");
     }
 
     // Default / Candidate: Return bookmarked jobs
@@ -63,6 +34,10 @@ export const bookmarksService = {
     const { jobId, applicationId } = payload;
     const normalizedRole = (role || "").toUpperCase();
     let type = payload.type;
+
+    if (normalizedRole === "EMPLOYER") {
+      throw new ForbiddenError("Bookmarks are disabled for employers");
+    }
 
     if (jobId) {
       if (normalizedRole && normalizedRole !== "CANDIDATE" && normalizedRole !== "ADMIN") {
@@ -93,8 +68,8 @@ export const bookmarksService = {
     }
 
     if (applicationId) {
-      if (normalizedRole && normalizedRole !== "EMPLOYER" && normalizedRole !== "ADMIN") {
-        throw new ForbiddenError("Only employers can bookmark applications");
+      if (normalizedRole !== "ADMIN") {
+        throw new ForbiddenError("Application bookmarking is disabled for employers");
       }
       const app = await prisma.jobApplication.findUnique({
         where: { id: applicationId },
@@ -102,12 +77,6 @@ export const bookmarksService = {
       });
       if (!app) {
         throw new NotFoundError("Application not found");
-      }
-      if (normalizedRole === "EMPLOYER") {
-        const emp = await prisma.employerProfile.findUnique({ where: { userId } });
-        if (!emp || app.job?.companyId !== emp.companyId) {
-          throw new ForbiddenError("You can only bookmark applications for your company's jobs");
-        }
       }
       type = "APPLICATION";
       const existing = await prisma.bookmark.findFirst({
