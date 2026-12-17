@@ -62,7 +62,8 @@ function EmployerApplicationsContent() {
       setLoadingApps(true);
       const res = await applicationApi.getJobApplications(selectedJobId || "ALL");
       if (res?.success && res?.data) {
-        setApplications(res.data);
+        const list = Array.isArray(res.data) ? res.data : res.data.applications || [];
+        setApplications(list.map((a: any) => ({ ...a, status: String(a.status || "APPLIED").toUpperCase() })));
       } else {
         setApplications([]);
       }
@@ -274,7 +275,7 @@ function EmployerApplicationsContent() {
                 style={!isActive ? { borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-card)", color: "var(--color-text-muted)" } : {}}
               >
                 <span>{label}</span>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-black/20 text-white" : "bg-[#FFF7ED] text-[#C2410C]"}`}>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isActive ? "bg-white/90 text-[#1F2937]" : "bg-[#FFF7ED] text-[#C2410C]"}`}>
                   {count}
                 </span>
               </button>

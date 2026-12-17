@@ -40,7 +40,8 @@ function AdminApplicationsContent() {
       setLoading(true);
       const res = await adminApi.getApplications({ limit: 100 });
       if (res?.success && res?.data) {
-        setApplications(Array.isArray(res.data) ? res.data : res.data.items || res.data.applications || []);
+        const list = Array.isArray(res.data) ? res.data : res.data.items || res.data.applications || [];
+        setApplications(list.map((a: any) => ({ ...a, status: String(a.status || "APPLIED").toUpperCase() })));
         setSelectedIds([]);
       }
     } finally {
