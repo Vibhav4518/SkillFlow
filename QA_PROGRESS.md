@@ -226,3 +226,22 @@
 - [x] Screenshotted **all 36 routes + interactive modals/dropdowns (39 live views)** under emulated OS `prefers-color-scheme: dark` (`colorScheme: 'dark'`), verified WCAG AA (`>= 4.5:1`) contrast and zero dark containers: caught and fixed 6 contrast/tint issues (`8d83712`), and re-verified **39/39 views PASS with 0 issues**.
 
 **PART 3 COMPLETE**
+
+---
+
+## PART 4: DATA ENTRY THROUGH THE BROWSER ONLY
+
+### Checklist
+- [x] Read DB schema (`prisma/schema.prisma`) & verify all fields/enums (`WorkType`, `JobType`, `ExperienceType`, `JobStatus`, `salaryMin`/`Max`, `experienceMin`/`Max`, `applicationDeadline`, `skills`, `JobCategory` gap documented).
+- [x] Master data as Admin via `/admin/skills`: added `WebSockets`, `Dart`, `Flutter` (`skills`: `62` total after job skill creation). (`job_categories` cannot be created from UI — no category management page/API exists.)
+- [x] Updated all 10 employers (`employer1@example.com` – `employer10@example.com`) with 10 distinct fictional companies (`Aether Cloud Systems`, `Velora FinTech Labs`, `Kinetix Cyber Defense`, `Stratos Neural AI`, `Vanguard Enterprise SaaS`, `Lumina Health Informatics`, `Helios EdTech Studio`, `Cortex Commerce Logistics`, `Novus DevTools Inc.`, `Meridian Data Networks`), complete industry/HQ/website/logo/size/verification credentials, verified `VERIFIED`.
+- [x] Posted 50 additional diverse jobs (5 more per employer -> 6 per employer, **60 jobs across `employer1`–`employer10`**, **102 total published jobs** >= 55) via `/employer/jobs/create` UI in batches of 10:
+  - Batch 1 (`employer1`–`employer2`, +10): `62` published jobs (`186` `job_skills`)
+  - Batch 2 (`employer3`–`employer4`, +10): `72` published jobs (`216` `job_skills`)
+  - Batch 3 (`employer5`–`employer6`, +10): `82` published jobs (`246` `job_skills`)
+  - Batch 4 (`employer7`–`employer8`, +10): `92` published jobs (`276` `job_skills`)
+  - Batch 5 (`employer9`–`employer10`, +10): `102` published jobs (`306` `job_skills`)
+- [x] Fixed company name mapping in `job.mapper.ts` (`company` object + `skills` in `findAllWithFilters`) and added Sort By, Clear Filters, Experience Min/Max, Application Deadline, and live result counts (`842e4d8`).
+- [x] Verified all 102 jobs on Browse Jobs (`/jobs`), Featured Opportunities (`/` showing real company names), and all 10 employer dashboards (`/employer/dashboard` & `/employer/jobs`: `6` active jobs each); verified Search, all `WorkType` & `JobType` filters, combinations, sorting (`newest`, `oldest`, `salary_desc`, `salary_asc`), pagination, and `Clear Filters` matching Neon DB counts (**17/17 PASS**).
+
+**PART 4 COMPLETE**
