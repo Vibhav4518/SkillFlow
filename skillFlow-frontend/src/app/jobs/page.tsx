@@ -23,9 +23,30 @@ function JobsExploreContent() {
     location: searchParams?.get("location") || "",
     workType: searchParams?.get("workType") || "",
     jobType: searchParams?.get("jobType") || "",
+    sortBy: searchParams?.get("sortBy") || "newest",
     page: 1,
     limit: 9,
   }));
+
+  const hasActiveFilters = Boolean(
+    filters.search ||
+    filters.location ||
+    filters.workType ||
+    filters.jobType ||
+    (filters.sortBy && filters.sortBy !== "newest")
+  );
+
+  const handleClearFilters = () => {
+    setFilters({
+      search: "",
+      location: "",
+      workType: "",
+      jobType: "",
+      sortBy: "newest",
+      page: 1,
+      limit: 9,
+    });
+  };
 
   const fetchJobs = useCallback(async () => {
     try {
@@ -116,32 +137,33 @@ function JobsExploreContent() {
         </div>
 
         {/* Search & Filter Bar */}
-        <form onSubmit={handleSearchSubmit} className="mb-8 rounded-2xl p-4 border shadow-sm flex flex-col md:flex-row gap-3" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex flex-1 items-center gap-2 px-3 py-2 border rounded-xl" style={inputStyle}>
+        <form onSubmit={handleSearchSubmit} className="mb-6 rounded-2xl p-4 border shadow-sm flex flex-col lg:flex-row flex-wrap gap-3" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+          <div className="flex flex-1 min-w-[200px] items-center gap-2 px-3 py-2 border rounded-xl" style={inputStyle}>
             <Search className="h-4 w-4 shrink-0" style={{ color: "var(--color-text-muted)" }} />
             <input
               type="text"
               placeholder="Search title, role, skill..."
               value={filters.search}
-              onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+              onChange={(e) => setFilters({ ...filters, search: e.target.value, page: 1 })}
               className="w-full bg-transparent text-sm focus:outline-none"
               style={{ color: "var(--color-text)" }}
             />
           </div>
 
-          <div className="flex flex-1 items-center gap-2 px-3 py-2 border rounded-xl" style={inputStyle}>
+          <div className="flex flex-1 min-w-[180px] items-center gap-2 px-3 py-2 border rounded-xl" style={inputStyle}>
             <MapPin className="h-4 w-4 shrink-0" style={{ color: "var(--color-text-muted)" }} />
             <input
               type="text"
               placeholder="Location..."
               value={filters.location}
-              onChange={(e) => setFilters({ ...filters, location: e.target.value })}
+              onChange={(e) => setFilters({ ...filters, location: e.target.value, page: 1 })}
               className="w-full bg-transparent text-sm focus:outline-none"
               style={{ color: "var(--color-text)" }}
             />
           </div>
 
           <select
+            aria-label="Work Type"
             value={filters.workType}
             onChange={(e) => setFilters({ ...filters, workType: e.target.value, page: 1 })}
             className="rounded-xl border px-3 py-2 text-sm focus:outline-none"
@@ -154,6 +176,7 @@ function JobsExploreContent() {
           </select>
 
           <select
+            aria-label="Job Type"
             value={filters.jobType}
             onChange={(e) => setFilters({ ...filters, jobType: e.target.value, page: 1 })}
             className="rounded-xl border px-3 py-2 text-sm focus:outline-none"
@@ -166,13 +189,47 @@ function JobsExploreContent() {
             <option value="INTERNSHIP">Internship</option>
           </select>
 
-          <button
-            type="submit"
-            className="rounded-xl bg-[#F97316] px-6 py-2.5 text-sm font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-sm"
+          <select
+            aria-label="Sort By"
+            value={filters.sortBy || "newest"}
+            onChange={(e) => setFilters({ ...filters, sortBy: e.target.value, page: 1 })}
+            className="rounded-xl border px-3 py-2 text-sm focus:outline-none"
+            style={inputStyle}
           >
-            Filter
-          </button>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="salary_desc">Highest Salary</option>
+            <option value="salary_asc">Lowest Salary</option>
+          </select>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="submit"
+              className="rounded-xl bg-[#F97316] px-6 py-2.5 text-sm font-bold text-[#1F2937] hover:bg-[#EA580C] transition shadow-sm"
+            >
+              Filter
+            </button>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="rounded-xl border px-4 py-2.5 text-sm font-semibold hover:bg-[#F3F0EB] transition"
+                style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
+              >
+                Clear Filters
+              </button>
+            )}
+          </div>
         </form>
+
+        {/* Live Result Count Bar */}
+        {!loading && !fetchError && (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>
+            <span data-testid="jobs-result-count">
+              Showing {jobs.length} of {total} open roles (Page {filters.page || 1} of {totalPages})
+            </span>
+          </div>
+        )}
 
         {/* Results */}
         {loading ? (
@@ -200,6 +257,15 @@ function JobsExploreContent() {
             <Briefcase className="h-12 w-12 mx-auto mb-3" style={{ color: "var(--color-text-subtle)" }} />
             <h3 className="text-base font-bold" style={{ color: "var(--color-text)" }}>No jobs match your criteria</h3>
             <p className="text-sm mt-1" style={{ color: "var(--color-text-muted)" }}>Try resetting filters or searching for different keywords.</p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="mt-4 rounded-xl bg-[#F97316] px-5 py-2 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition"
+              >
+                Reset All Filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

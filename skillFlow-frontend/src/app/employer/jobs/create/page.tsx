@@ -24,6 +24,7 @@ function CreateJobContent() {
     experienceMin: 1,
     experienceMax: 4,
     vacancies: 1,
+    applicationDeadline: "",
   });
 
   const [selectedSkills, setSelectedSkills] = useState<string[]>(["React", "TypeScript", "Node.js"]);
@@ -49,6 +50,7 @@ function CreateJobContent() {
         experienceMin: Number(form.experienceMin) || 0,
         experienceMax: Number(form.experienceMax) || 0,
         vacancies: Number(form.vacancies) || 1,
+        applicationDeadline: form.applicationDeadline || undefined,
         skills: selectedSkills,
         status: targetStatus,
       });
@@ -213,6 +215,49 @@ function CreateJobContent() {
                 type="number"
                 value={form.salaryMax}
                 onChange={(e) => setForm({ ...form, salaryMax: Number(e.target.value) })}
+                className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style={inputStyle}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase mb-1.5" style={{ color: "var(--color-text-muted)" }}>
+                Min Experience (Yrs)
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={form.experienceMin}
+                onChange={(e) => setForm({ ...form, experienceMin: Number(e.target.value) })}
+                className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase mb-1.5" style={{ color: "var(--color-text-muted)" }}>
+                Max Experience (Yrs)
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={form.experienceMax}
+                onChange={(e) => setForm({ ...form, experienceMax: Number(e.target.value) })}
+                className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase mb-1.5" style={{ color: "var(--color-text-muted)" }}>
+                Application Deadline
+              </label>
+              <input
+                type="date"
+                value={form.applicationDeadline}
+                onChange={(e) => setForm({ ...form, applicationDeadline: e.target.value })}
                 className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                 style={inputStyle}
               />

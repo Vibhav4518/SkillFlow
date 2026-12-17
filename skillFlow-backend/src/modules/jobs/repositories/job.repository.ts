@@ -225,76 +225,65 @@ export class JobRepository {
       status,
     } = query;
 
-    const where: any = {
-      deletedAt: null,
-    };
-
-    if (status) {
-      where.status = status;
-    } else {
-      where.status = "PUBLISHED";
-    }
+    const andFilters: any[] = [{ deletedAt: null }];
 
     if (employerProfileId) {
-      where.createdByEmployerId = employerProfileId;
-      delete where.status; // employer sees all their own statuses
-      if (status) where.status = status;
+      andFilters.push({ createdByEmployerId: employerProfileId });
+      if (status) andFilters.push({ status });
+    } else {
+      andFilters.push({ status: status || "PUBLISHED" });
     }
 
-    if (search) {
+    if (search && search.trim()) {
       const sTerm = search.trim();
-      where.OR = [
-        { title: { contains: sTerm, mode: "insensitive" } },
-        { description: { contains: sTerm, mode: "insensitive" } },
-        { location: { contains: sTerm, mode: "insensitive" } },
-        { company: { name: { contains: sTerm, mode: "insensitive" } } },
-        { company: { location: { contains: sTerm, mode: "insensitive" } } },
-      ];
+      andFilters.push({
+        OR: [
+          { title: { contains: sTerm, mode: "insensitive" } },
+          { description: { contains: sTerm, mode: "insensitive" } },
+          { location: { contains: sTerm, mode: "insensitive" } },
+          { company: { name: { contains: sTerm, mode: "insensitive" } } },
+          { company: { location: { contains: sTerm, mode: "insensitive" } } },
+          { skills: { some: { skill: { name: { contains: sTerm, mode: "insensitive" } } } } },
+        ],
+      });
     }
 
-    if (location) {
+    if (location && location.trim()) {
       const locTerm = location.trim();
-      if (where.OR) {
-        where.AND = [
-          { OR: where.OR },
-          {
-            OR: [
-              { location: { contains: locTerm, mode: "insensitive" } },
-              { company: { location: { contains: locTerm, mode: "insensitive" } } },
-            ],
-          },
-        ];
-        delete where.OR;
-      } else {
-        where.OR = [
+      andFilters.push({
+        OR: [
           { location: { contains: locTerm, mode: "insensitive" } },
           { company: { location: { contains: locTerm, mode: "insensitive" } } },
-        ];
-      }
+        ],
+      });
     }
 
-    if (workType) {
-      where.workType = workType.toUpperCase();
+    if (workType && workType.trim()) {
+      andFilters.push({ workType: workType.trim().toUpperCase() });
     }
 
-    if (jobType) {
-      where.jobType = jobType.toUpperCase();
+    if (jobType && jobType.trim()) {
+      andFilters.push({ jobType: jobType.trim().toUpperCase() });
     }
 
-    if (categoryId) {
-      where.categoryId = categoryId;
+    if (categoryId && categoryId.trim()) {
+      andFilters.push({ categoryId: categoryId.trim() });
     }
 
     if ((query as any).companyId || (query as any).company) {
-      where.companyId = (query as any).companyId || (query as any).company;
+      andFilters.push({ companyId: (query as any).companyId || (query as any).company });
     }
 
+    const where: any = { AND: andFilters };
+
     const orderBy: any =
-      sortBy === "salary"
-        ? { salaryMax: "desc" }
+      sortBy === "salary" || sortBy === "salary_desc"
+        ? [{ salaryMax: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }]
+        : sortBy === "salary_asc"
+        ? [{ salaryMin: { sort: "asc", nulls: "last" } }, { createdAt: "desc" }]
         : sortBy === "oldest"
-        ? { createdAt: "asc" }
-        : { createdAt: "desc" };
+        ? [{ createdAt: "asc" }]
+        : [{ createdAt: "desc" }];
 
     const skip = (page - 1) * limit;
 
@@ -306,6 +295,11 @@ export class JobRepository {
             select: { id: true, name: true, logoUrl: true, location: true },
           },
           category: { select: { id: true, name: true } },
+          skills: {
+            include: {
+              skill: { select: { id: true, name: true } },
+            },
+          },
           _count: { select: { applications: true } },
         },
         orderBy,
