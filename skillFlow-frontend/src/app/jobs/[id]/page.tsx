@@ -44,6 +44,7 @@ export default function JobDetailPage() {
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [appliedApp, setAppliedApp] = useState<any>(null);
+  const [checkingStatus, setCheckingStatus] = useState(false);
 
   // Resume selection & candidate profile
   const [candidateProfile, setCandidateProfile] = useState<any>(null);
@@ -97,6 +98,7 @@ export default function JobDetailPage() {
     }
     if (user.role === "CANDIDATE") {
       try {
+        setCheckingStatus(true);
         const [appRes, profRes] = await Promise.all([
           candidateApi.getApplications(),
           candidateApi.getProfile(),
@@ -116,6 +118,8 @@ export default function JobDetailPage() {
         }
       } catch (e) {
         console.error(e);
+      } finally {
+        setCheckingStatus(false);
       }
     }
   }, [isAuthenticated, user, jobId]);
@@ -345,7 +349,11 @@ export default function JobDetailPage() {
                 <Bookmark className="h-5 w-5" fill={saved ? "currentColor" : "none"} />
               </button>
 
-              {appliedApp ? (
+              {checkingStatus ? (
+                <div className="rounded-2xl border px-6 py-3 text-xs font-semibold" style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}>
+                  Checking application...
+                </div>
+              ) : appliedApp ? (
                 <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-6 py-3 text-center">
                   <span className="text-xs font-bold text-emerald-700 block uppercase">Status: {appliedApp.status}</span>
                   <span className="text-[10px] text-[#047857]">Applied on {new Date(appliedApp.appliedAt || appliedApp.appliedDate || Date.now()).toLocaleDateString()}</span>

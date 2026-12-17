@@ -57,7 +57,9 @@ function ResumeCenterContent() {
       const res = await candidateApi.getProfile();
       if (res?.success && res?.data) {
         const raw = res.data;
-        setProfile(raw);
+        const resolvedResumeUrl = raw.resumeUrl || raw.resume?.url || null;
+        const resolvedResumeName = raw.resumeOriginalName || raw.resume?.originalName || null;
+        setProfile({ ...raw, resumeUrl: resolvedResumeUrl, resumeOriginalName: resolvedResumeName });
 
         const skillsList = (raw.skills || []).map((s: any) =>
           typeof s === "string" ? s : (s.name || s.skill?.name || "")
@@ -207,7 +209,7 @@ function ResumeCenterContent() {
       const res = await candidateApi.deleteResume();
       if (res?.success) {
         toast.success("Resume removed successfully.");
-        setProfile((prev: any) => ({ ...prev, resumeUrl: null, resumeOriginalName: null }));
+        setProfile((prev: any) => ({ ...prev, resumeUrl: null, resumeOriginalName: null, resume: null }));
       } else {
         toast.error(res?.message || "Failed to delete resume.");
       }
@@ -476,7 +478,7 @@ function ResumeCenterContent() {
 
                   <div className="flex items-center gap-2">
                     <a
-                      href={profile.resumeUrl}
+                      href={profile.resumeUrl?.startsWith("/") ? `${(process.env.NEXT_PUBLIC_API_URL || "https://skillflow-5ses.onrender.com/api/v1").replace(/\/api\/v1\/?$/, "")}${profile.resumeUrl}` : profile.resumeUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-semibold hover:opacity-80 transition"

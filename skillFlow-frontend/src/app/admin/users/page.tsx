@@ -230,7 +230,7 @@ function AdminUsersContent() {
                               isAdmin
                                 ? "bg-[#FFEDD5] text-[#C2410C] border border-[#FDBA74]"
                                 : u.role === "EMPLOYER"
-                                ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
+                                ? "bg-blue-50 text-[#1D4ED8] border border-blue-200"
                                 : "bg-emerald-500/20 text-[#047857] border border-emerald-500/40"
                             }`}
                           >
