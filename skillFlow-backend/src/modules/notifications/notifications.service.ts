@@ -9,6 +9,12 @@ export const notificationsService = {
     });
   },
 
+  async getUnreadCount(userId: string) {
+    return prisma.notification.count({
+      where: { userId, read: false },
+    });
+  },
+
   async markAsRead(id: string, userId: string) {
     return prisma.notification.updateMany({
       where: { id, userId },

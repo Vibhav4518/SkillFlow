@@ -80,7 +80,8 @@ function EmployerDashboardContent() {
         setStats(dashRes.value.data);
       }
       if (jobsRes.status === "fulfilled" && jobsRes.value?.success) {
-        setJobs(jobsRes.value.data || []);
+        const jData = jobsRes.value.data;
+        setJobs(Array.isArray(jData) ? jData : jData?.jobs || []);
       }
       if (profileRes.status === "fulfilled" && profileRes.value?.success && profileRes.value?.data?.company) {
         const comp = profileRes.value.data.company;
@@ -180,6 +181,7 @@ function EmployerDashboardContent() {
     if (res?.success) {
       setJobs((prev) => prev.filter((j) => j.id !== jobId));
       toast.success(`"${title}" deleted successfully.`);
+      loadData();
     } else {
       toast.error(res?.message || "Failed to delete job.");
     }
@@ -196,6 +198,7 @@ function EmployerDashboardContent() {
   const draftJobs = stats?.draftJobs ?? 0;
   const totalApplicants = stats?.totalApplications ?? stats?.totalApplicantsCount ?? 0;
   const appliedCount = stats?.appliedApplications ?? 0;
+  const inProgressCount = stats?.inProgressApplications ?? 0;
   const shortlistedCount = stats?.shortlistedApplications ?? stats?.shortlistedCount ?? 0;
   const interviewCount = stats?.interviewApplications ?? 0;
   const selectedCount = stats?.selectedApplications ?? 0;
@@ -389,9 +392,10 @@ function EmployerDashboardContent() {
         </div>
 
         {/* 4. Application Pipeline Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {[
             { label: "Applied", value: appliedCount, color: "text-[#1D4ED8]", bg: "bg-blue-50" },
+            { label: "In Progress", value: inProgressCount, color: "text-[#92400E]", bg: "bg-amber-50" },
             { label: "Shortlisted", value: shortlistedCount, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
             { label: "Interview", value: interviewCount, color: "text-[#C2410C]", bg: "bg-[#FFF7ED]" },
             { label: "Selected", value: selectedCount, color: "text-[#047857]", bg: "bg-emerald-50" },
@@ -450,7 +454,7 @@ function EmployerDashboardContent() {
                   </div>
                   <div className="mt-4 border-t pt-3 flex items-center justify-between" style={{ borderColor: "var(--color-border)" }}>
                     <span className="text-xs font-semibold" style={{ color: "var(--color-primary-text)" }}>
-                      {job._count?.applications ?? job.applications?.length ?? 0} applicants
+                      {job.applicationCount ?? job._count?.applications ?? job.applications?.length ?? 0} applicants
                     </span>
                     <div className="flex items-center gap-2">
                       <Link

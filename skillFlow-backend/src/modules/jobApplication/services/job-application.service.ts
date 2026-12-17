@@ -341,30 +341,48 @@ export class JobApplicationService {
       }
     } catch (_histErr) {}
 
-    // Notify candidate of status change
+    // Notify candidate of status change (and employer on candidate withdrawal)
     try {
       const app = updated as any;
+      const jobTitle = rawApp.job?.title || "the position";
       const candidateProfile = await prisma.candidateProfile.findUnique({
         where: { id: app.candidateId },
         select: { userId: true },
       });
       if (candidateProfile?.userId) {
         const statusMessages: Record<string, string> = {
-          APPLIED: "Your application has been received.",
-          SELECTED: "Congratulations! You have been selected!",
-          REJECTED: "Your application was not selected this time.",
-          WITHDRAWN: "Your application has been withdrawn.",
+          APPLIED: `Your application for '${jobTitle}' has been received.`,
+          IN_PROGRESS: `Your application for '${jobTitle}' is now being reviewed.`,
+          SHORTLISTED: `Great news! You have been shortlisted for '${jobTitle}'.`,
+          INTERVIEW: `You have been invited to interview for '${jobTitle}'.`,
+          SELECTED: `Congratulations! You have been selected for '${jobTitle}'!`,
+          REJECTED: `Your application for '${jobTitle}' was not selected this time.`,
+          WITHDRAWN: `Your application for '${jobTitle}' has been withdrawn.`,
         };
-        const msg = statusMessages[normalizedStatus] || `Your application status updated to ${normalizedStatus}.`;
-        await prisma.notification.create({
-          data: {
-            userId: candidateProfile.userId,
-            type: "APPLICATION_STATUS",
-            title: "Application Status Updated",
-            message: msg,
-            read: false,
-          },
+        const msg = statusMessages[normalizedStatus] || `Your application status for '${jobTitle}' updated to ${normalizedStatus}.`;
+        await notificationsService.createNotification({
+          userId: candidateProfile.userId,
+          type: "APPLICATION_STATUS",
+          title: "Application Status Updated",
+          message: msg,
+          metadata: { applicationId: id, jobId: rawApp.jobId, status: normalizedStatus },
         });
+      }
+
+      if (normalizedStatus === "WITHDRAWN" && rawApp.job?.companyId) {
+        const empProfiles = await prisma.employerProfile.findMany({
+          where: { companyId: rawApp.job.companyId },
+          select: { userId: true },
+        });
+        for (const emp of empProfiles) {
+          await notificationsService.createNotification({
+            userId: emp.userId,
+            type: "APPLICATION_WITHDRAWN",
+            title: "Application Withdrawn",
+            message: `A candidate has withdrawn their application for '${jobTitle}'.`,
+            metadata: { applicationId: id, jobId: rawApp.jobId },
+          }).catch(() => {});
+        }
       }
     } catch (_notifErr) {
       // Notification failure must not break status update

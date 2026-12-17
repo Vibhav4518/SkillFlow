@@ -58,7 +58,7 @@ export const adminService = {
       prisma.contactMessage.count(),
       prisma.notification.count(),
       prisma.user.findMany({ take: 5, orderBy: { createdAt: 'desc' }, select: { id: true, fullName: true, email: true, role: true, createdAt: true } }),
-      prisma.job.findMany({ take: 5, orderBy: { createdAt: 'desc' }, include: { company: true } }),
+      prisma.job.findMany({ where: { deletedAt: null }, take: 5, orderBy: { createdAt: 'desc' }, include: { company: true } }),
       prisma.jobApplication.findMany({ take: 5, orderBy: { appliedAt: 'desc' }, include: { job: { include: { company: true } }, candidate: { include: { user: true } } } }),
     ]);
 
@@ -306,7 +306,17 @@ export const adminService = {
     const res = await prisma.job.update({
       where: { id },
       data: { status },
+      include: { createdByEmployer: { select: { userId: true } } },
     });
+    if (res.createdByEmployer?.userId) {
+      await notificationsService.createNotification({
+        userId: res.createdByEmployer.userId,
+        type: "JOB_STATUS_UPDATED",
+        title: `Job ${status}`,
+        message: `Your job listing '${res.title}' status is now ${status}.`,
+        metadata: { jobId: id, status },
+      }).catch(() => {});
+    }
     await this.logAudit({ actorId: adminId, action: "JOB_STATUS_UPDATED", entity: "Job", entityId: id, metadata: { status } });
     return res;
   },

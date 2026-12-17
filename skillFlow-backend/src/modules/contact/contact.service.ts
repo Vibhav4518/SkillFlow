@@ -1,8 +1,9 @@
 import { prisma } from '../../infrastructure/database/db.client.js';
+import { notificationsService } from '../notifications/notifications.service.js';
 
 export const contactService = {
   async submitMessage(data: { name: string; email: string; subject: string; message: string }) {
-    return prisma.contactMessage.create({
+    const msg = await prisma.contactMessage.create({
       data: {
         name: data.name,
         email: data.email,
@@ -10,6 +11,13 @@ export const contactService = {
         message: data.message,
       },
     });
+    notificationsService.notifyAdmins({
+      type: "CONTACT_MESSAGE",
+      title: "New Contact Inquiry",
+      message: `${data.name} (${data.email}) submitted: '${data.subject}'.`,
+      metadata: { contactMessageId: msg.id },
+    }).catch(() => {});
+    return msg;
   },
 
   async getAllMessages(query: { page?: number; limit?: number; status?: 'NEW' | 'READ' | 'RESOLVED' }) {

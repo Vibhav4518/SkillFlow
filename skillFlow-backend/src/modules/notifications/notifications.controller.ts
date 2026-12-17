@@ -6,8 +6,11 @@ export const notificationsController = {
   async list(req: AuthenticatedRequest, res: Response) {
     const userId = req.user?.userId || req.user?.sub;
     if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
-    const notifications = await notificationsService.getNotifications(userId);
-    res.status(200).json({ success: true, data: notifications });
+    const [notifications, unreadCount] = await Promise.all([
+      notificationsService.getNotifications(userId),
+      notificationsService.getUnreadCount(userId),
+    ]);
+    res.status(200).json({ success: true, data: notifications, unreadCount });
   },
 
   async markRead(req: AuthenticatedRequest, res: Response) {

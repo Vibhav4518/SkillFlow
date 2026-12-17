@@ -2,11 +2,17 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { notificationApi } from "@/services/notification.api";
+import { useAuth } from "@/context/AuthContext";
+import { getNotificationHref, emitNotificationsSync } from "@/lib/notificationTarget";
 import { Bell, CheckCheck } from "lucide-react";
 
 export default function NotificationDropdown() {
+  const { user } = useAuth();
+  const router = useRouter();
   const [notifications, setNotifications] = useState<any[]>([]);
+  const [dbUnreadCount, setDbUnreadCount] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -17,6 +23,9 @@ export default function NotificationDropdown() {
       const res = await notificationApi.getNotifications();
       if (res?.success && res?.data) {
         setNotifications(res.data);
+        if (typeof res.unreadCount === "number") {
+          setDbUnreadCount(res.unreadCount);
+        }
       }
     } catch {
       // Silently fail for notification polling
@@ -28,7 +37,14 @@ export default function NotificationDropdown() {
   useEffect(() => {
     fetchNotifs();
     const interval = setInterval(fetchNotifs, 30000);
-    return () => clearInterval(interval);
+    const handleSync = () => {
+      fetchNotifs();
+    };
+    window.addEventListener("notifications:sync", handleSync);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("notifications:sync", handleSync);
+    };
   }, []);
 
   useEffect(() => {
@@ -41,19 +57,27 @@ export default function NotificationDropdown() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const unreadNotifications = notifications.filter((n) => !n.read);
-  const unreadCount = unreadNotifications.length;
+  const unreadNotifications = notifications.filter((n) => !(n.isRead ?? n.read));
+  const unreadCount = dbUnreadCount !== null ? dbUnreadCount : unreadNotifications.length;
 
   const handleMarkAllRead = async () => {
     await notificationApi.markAllAsRead();
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true, read: true })));
+    setDbUnreadCount(0);
+    emitNotificationsSync();
   };
 
-  const handleMarkSingle = async (id: string) => {
-    await notificationApi.markAsRead(id);
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
+  const handleNotificationClick = async (notif: any) => {
+    if (!(notif.isRead ?? notif.read)) {
+      await notificationApi.markAsRead(notif.id);
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === notif.id ? { ...n, isRead: true, read: true } : n))
+      );
+      setDbUnreadCount((prev) => (prev !== null ? Math.max(0, prev - 1) : null));
+      emitNotificationsSync();
+    }
+    setOpen(false);
+    router.push(getNotificationHref(notif, user?.role));
   };
 
   return (
@@ -105,7 +129,10 @@ export default function NotificationDropdown() {
               unreadNotifications.map((notif) => (
                 <div
                   key={notif.id}
-                  onClick={() => handleMarkSingle(notif.id)}
+                  onClick={() => handleNotificationClick(notif)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleNotificationClick(notif); }}
                   className="p-3 text-sm rounded-xl cursor-pointer transition bg-[#FAF9F7] hover:bg-[#FFF7ED]"
                 >
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F97316] mr-1.5 align-middle" />

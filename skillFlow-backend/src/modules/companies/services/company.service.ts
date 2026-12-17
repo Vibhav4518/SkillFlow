@@ -48,7 +48,14 @@ export class CompanyService implements ICompanyService {
       throw new ConflictError("Company with this name already exists");
     }
 
-    return this.companyRepository.createCompany(dto);
+    const created = await this.companyRepository.createCompany(dto);
+    notificationsService.notifyAdmins({
+      type: "COMPANY_CREATED",
+      title: "New Company Registered",
+      message: `Company '${created.name}' was registered and is awaiting verification.`,
+      metadata: { companyId: created.id, companyName: created.name },
+    }).catch(() => {});
+    return created;
   }
 
   async getCompanyById(companyId: string): Promise<CompanyEntity> {

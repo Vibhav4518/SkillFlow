@@ -17,6 +17,7 @@ import {
   UnauthorizedError,
 } from "../../../errors/app.error.js";
 import { prisma } from "../../../infrastructure/database/lib/prisma.js";
+import { notificationsService } from "../../notifications/notifications.service.js";
 
 export class JobService {
   constructor(
@@ -128,13 +129,22 @@ export class JobService {
       throw new BadRequestError("Job title is required");
     }
 
-    return this.jobRepository.create({
+    const createdJob = await this.jobRepository.create({
       ...data,
       title: data.title,
       companyId: employerProfile.companyId,
       createdByEmployerId: employerProfile.id,
       applicationDeadline: data.applicationDeadline ? new Date(data.applicationDeadline) : undefined,
     });
+
+    notificationsService.notifyAdmins({
+      type: "JOB_POSTED",
+      title: "New Job Posted",
+      message: `${employerProfile.company?.name || "An employer"} posted a new job: '${createdJob.title}'.`,
+      metadata: { jobId: createdJob.id, companyId: employerProfile.companyId },
+    }).catch(() => {});
+
+    return createdJob;
   }
 
   // ==========================================================

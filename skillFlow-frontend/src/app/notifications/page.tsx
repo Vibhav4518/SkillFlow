@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { notificationApi } from "@/services/notification.api";
+import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
-import { Bell, CheckCheck, Trash2 } from "lucide-react";
+import { getNotificationHref, emitNotificationsSync } from "@/lib/notificationTarget";
+import { Bell, CheckCheck, Trash2, ArrowUpRight } from "lucide-react";
 
 function NotificationsContent() {
+  const { user } = useAuth();
+  const router = useRouter();
   const toast = useToast();
   const [notifications, setNotifications] = useState<any[]>([]);
+  const [dbUnreadCount, setDbUnreadCount] = useState<number | null>(null);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -16,7 +22,12 @@ function NotificationsContent() {
     try {
       setLoading(true);
       const res = await notificationApi.getNotifications();
-      if (res?.success && res?.data) setNotifications(res.data);
+      if (res?.success && res?.data) {
+        setNotifications(res.data);
+        if (typeof res.unreadCount === "number") {
+          setDbUnreadCount(res.unreadCount);
+        }
+      }
     } finally {
       setLoading(false);
     }
@@ -58,6 +69,8 @@ function NotificationsContent() {
     const res = await notificationApi.markAllAsRead();
     if (res?.success !== false) {
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true, read: true })));
+      setDbUnreadCount(0);
+      emitNotificationsSync();
     }
   };
 
@@ -65,18 +78,33 @@ function NotificationsContent() {
     const res = await notificationApi.markAsRead(id);
     if (res?.success !== false) {
       setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true, read: true } : n)));
+      setDbUnreadCount((prev) => (prev !== null ? Math.max(0, prev - 1) : null));
+      emitNotificationsSync();
     }
   };
 
+  const handleOpenNotification = async (n: any) => {
+    if (!(n.isRead ?? n.read)) {
+      await handleMarkRead(n.id);
+    }
+    router.push(getNotificationHref(n, user?.role));
+  };
+
   const handleDelete = async (id: string) => {
+    const target = notifications.find((n) => n.id === id);
+    const wasUnread = target ? !(target.isRead ?? target.read) : false;
     const res = await notificationApi.deleteNotification(id);
     if (res?.success !== false) {
       setNotifications((prev) => prev.filter((n) => n.id !== id));
+      if (wasUnread) {
+        setDbUnreadCount((prev) => (prev !== null ? Math.max(0, prev - 1) : null));
+      }
+      emitNotificationsSync();
       toast.info("Notification removed.");
     }
   };
 
-  const unreadCount = notifications.filter((n) => !(n.isRead ?? n.read)).length;
+  const unreadCount = dbUnreadCount !== null ? dbUnreadCount : notifications.filter((n) => !(n.isRead ?? n.read)).length;
 
   return (
     <div className="min-h-screen py-10" style={{ backgroundColor: "var(--color-bg)" }}>
@@ -162,11 +190,20 @@ function NotificationsContent() {
                       onChange={() => handleToggleSelect(n.id)}
                       className="mt-1 h-4 w-4 rounded border-gray-300 text-[#C2410C] focus:ring-[#F97316]"
                     />
-                    <div className="flex-1">
+                    <div
+                      onClick={() => handleOpenNotification(n)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleOpenNotification(n); }}
+                      className="flex-1 cursor-pointer group"
+                    >
                       {isUnread && (
                         <span className="inline-block w-2 h-2 rounded-full bg-[#F97316] mb-2" />
                       )}
-                      <h3 className="text-sm font-bold" style={{ color: "var(--color-text)" }}>{n.title}</h3>
+                      <h3 className="text-sm font-bold flex items-center gap-1.5 group-hover:text-[#C2410C] transition" style={{ color: "var(--color-text)" }}>
+                        <span>{n.title}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#C2410C] opacity-70 group-hover:opacity-100" />
+                      </h3>
                       <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>{n.message}</p>
                       <span className="text-[10px] mt-2 block" style={{ color: "var(--color-text-subtle)" }}>
                         {new Date(n.createdAt).toLocaleDateString()} at {new Date(n.createdAt).toLocaleTimeString()}

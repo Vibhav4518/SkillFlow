@@ -62,8 +62,9 @@ const STATUS_STYLES: Record<string, string> = {
   REJECTED: "bg-red-50 text-red-700 border-red-200",
   INTERVIEW: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
   SHORTLISTED: "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]",
-  IN_PROGRESS: "bg-amber-50 text-amber-700 border-amber-200",
-  APPLIED: "bg-blue-50 text-blue-700 border-blue-200",
+  IN_PROGRESS: "bg-amber-50 text-[#92400E] border-amber-200",
+  WITHDRAWN: "bg-gray-100 text-[#334155] border-gray-200",
+  APPLIED: "bg-blue-50 text-[#1D4ED8] border-blue-200",
 };
 
 export default function CandidateProfileContent() {
@@ -594,7 +595,7 @@ export default function CandidateProfileContent() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Hidden inputs */}
         <input type="file" ref={photoInputRef} onChange={handlePhotoUpload} accept="image/*" className="hidden" />
-        <input type="file" ref={resumeInputRef} onChange={handleResumeUpload} accept=".pdf,.doc,.docx" className="hidden" />
+        <input type="file" ref={resumeInputRef} onChange={handleResumeUpload} accept=".pdf" className="hidden" />
 
         {/* 1. CANDIDATE PROFILE HEADER CARD */}
         <div
@@ -1281,8 +1282,36 @@ export default function CandidateProfileContent() {
       {/* TAB 2: ACTIVITY & APPLICATIONS */}
       {activeTab === "activity" && (
         <div className="space-y-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-2xl border p-5 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Profile Strength</span>
+              <p className="text-3xl font-extrabold text-[#C2410C] mt-2">{completeness}%</p>
+            </div>
+            <div className="rounded-2xl border p-5 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Total Applications</span>
+              <p className="text-3xl font-extrabold text-[#1F2937] mt-2">{applications.length}</p>
+            </div>
+            <div className="rounded-2xl border p-5 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Shortlisted &amp; Interview</span>
+              <p className="text-3xl font-extrabold text-[#C2410C] mt-2">
+                {applications.filter((a: any) => ["SHORTLISTED", "INTERVIEW"].includes(String(a.status || "").toUpperCase())).length}
+              </p>
+            </div>
+            <div className="rounded-2xl border p-5 shadow-sm" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Selected / Hired</span>
+              <p className="text-3xl font-extrabold text-[#047857] mt-2">
+                {applications.filter((a: any) => String(a.status || "").toUpperCase() === "SELECTED").length}
+              </p>
+            </div>
+          </div>
+
           <div className="rounded-3xl border p-6 sm:p-8 shadow-sm space-y-4" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
-            <h2 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>My Job Applications ({applications.length})</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>My Job Applications ({applications.length})</h2>
+              <Link href="/candidate/applications" className="text-xs font-semibold text-[#C2410C] hover:underline">
+                Manage Applications →
+              </Link>
+            </div>
             {applications.length === 0 ? (
               <div className="text-center py-8">
                 <Briefcase className="h-10 w-10 mx-auto text-[#57534E] mb-2" />
@@ -1293,20 +1322,53 @@ export default function CandidateProfileContent() {
               </div>
             ) : (
               <div className="space-y-3">
-                {applications.map((app: any) => (
-                  <div key={app.id} className="p-4 rounded-2xl border flex items-center justify-between gap-4" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
-                    <div>
-                      <h4 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>{app.job?.title || "Applied Job"}</h4>
-                      <p className="text-xs text-[#57534E]">{app.job?.company?.name || "Company"}</p>
+                {applications.map((app: any) => {
+                  const st = String(app.status || "APPLIED").toUpperCase();
+                  return (
+                    <div key={app.id} className="p-4 rounded-2xl border flex items-center justify-between gap-4" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}>
+                      <div>
+                        {app.job?.id ? (
+                          <Link href={`/jobs/${app.job.id}`} className="font-bold text-sm hover:text-[#C2410C] transition" style={{ color: "var(--color-text)" }}>
+                            {app.job?.title || "Applied Job"}
+                          </Link>
+                        ) : (
+                          <h4 className="font-bold text-sm" style={{ color: "var(--color-text)" }}>{app.job?.title || "Applied Job"}</h4>
+                        )}
+                        <p className="text-xs text-[#57534E]">{app.job?.company?.name || "Company"}</p>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-xs font-bold border ${STATUS_STYLES[st] || STATUS_STYLES.APPLIED}`}>
+                        {st}
+                      </span>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold border ${STATUS_STYLES[app.status] || STATUS_STYLES.APPLIED}`}>
-                      {app.status}
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
+
+          {recommendedJobs.length > 0 && (
+            <div className="rounded-3xl border p-6 sm:p-8 shadow-sm space-y-4" style={{ backgroundColor: "var(--color-bg-card)", borderColor: "var(--color-border)" }}>
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-bold" style={{ color: "var(--color-text)" }}>Recommended Open Roles</h2>
+                <Link href="/jobs" className="text-xs font-semibold text-[#C2410C] hover:underline">
+                  Browse all jobs →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {recommendedJobs.map((job: any) => (
+                  <Link
+                    key={job.id}
+                    href={`/jobs/${job.id}`}
+                    className="p-4 rounded-2xl border hover:border-[#F97316] transition block"
+                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-muted)" }}
+                  >
+                    <h4 className="font-bold text-sm text-[#1F2937]">{job.title}</h4>
+                    <p className="text-xs text-[#57534E] mt-0.5">{job.company?.name || "Verified Employer"} • {job.location || "Remote"}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -1319,7 +1381,7 @@ export default function CandidateProfileContent() {
                 <FileText className="h-5 w-5 text-[#C2410C]" /> Resume Document &amp; ATS Center
               </h2>
               <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-                Upload your latest resume (PDF/DOCX up to 2MB) or build a formatted resume dynamically.
+                Upload your latest resume (PDF up to 5MB) or build a formatted resume dynamically.
               </p>
             </div>
 
@@ -1355,7 +1417,7 @@ export default function CandidateProfileContent() {
 
               <div className="flex items-center gap-2">
                 <a
-                  href={profileData.resume?.url || profileData.resumeUrl}
+                  href={(profileData.resume?.url || profileData.resumeUrl)?.startsWith("/") ? `${(process.env.NEXT_PUBLIC_API_URL || "https://skillflow-5ses.onrender.com/api/v1").replace(/\/api\/v1\/?$/, "")}${profileData.resume?.url || profileData.resumeUrl}` : (profileData.resume?.url || profileData.resumeUrl)}
                   target="_blank"
                   rel="noreferrer"
                   className="p-2 text-[#C2410C] hover:bg-[#FFF7ED] rounded-xl transition"
@@ -1376,7 +1438,7 @@ export default function CandidateProfileContent() {
             <div className="border-2 border-dashed rounded-3xl p-10 text-center space-y-3" style={{ borderColor: "var(--color-border)" }}>
               <Upload className="h-10 w-10 text-[#C2410C] mx-auto" />
               <p className="font-bold text-sm" style={{ color: "var(--color-text)" }}>No resume uploaded yet</p>
-              <p className="text-xs text-[#57534E] max-w-sm mx-auto">Upload PDF, DOC, or DOCX format (up to 2MB) to boost your profile score.</p>
+              <p className="text-xs text-[#57534E] max-w-sm mx-auto">Upload PDF format (up to 5MB) to boost your profile score.</p>
               <button
                 onClick={() => resumeInputRef.current?.click()}
                 className="rounded-xl bg-[#F97316] px-6 py-2.5 text-xs font-bold text-[#1F2937] hover:bg-[#EA580C] transition inline-block"
