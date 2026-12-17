@@ -132,7 +132,7 @@ function CandidateApplicationsContent() {
         ) : (
           <div className="space-y-4">
             {applications.map((app) => {
-              const status = app.status === "SHORTLISTED" || app.status === "INTERVIEW" || app.status === "IN_PROGRESS" ? "APPLIED" : (app.status || "APPLIED");
+              const status = app.status || "APPLIED";
               const isSelected = selectedIds.includes(app.id);
 
               return (
@@ -156,6 +156,8 @@ function CandidateApplicationsContent() {
                           status === "SELECTED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
                           status === "REJECTED" ? "bg-red-50 text-red-700 border-red-200" :
                           status === "WITHDRAWN" ? "bg-gray-100 text-[#334155] border-gray-200" :
+                          status === "SHORTLISTED" || status === "INTERVIEW" ? "bg-[#FFF7ED] text-[#C2410C] border-[#FDBA74]" :
+                          status === "IN_PROGRESS" ? "bg-amber-50 text-[#92400E] border-amber-200" :
                           "bg-blue-50 text-blue-700 border-blue-200"
                         }`}>
                           Status: {status}

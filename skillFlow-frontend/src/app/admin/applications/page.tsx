@@ -9,6 +9,9 @@ import { ArrowLeft, Users, Search, Trash2, FileText } from "lucide-react";
 
 const STATUS_LABELS: Record<string, string> = {
   APPLIED: "Applied",
+  IN_PROGRESS: "In Progress",
+  SHORTLISTED: "Shortlisted",
+  INTERVIEW: "Interview",
   SELECTED: "Selected (Hired)",
   REJECTED: "Rejected",
   WITHDRAWN: "Withdrawn",

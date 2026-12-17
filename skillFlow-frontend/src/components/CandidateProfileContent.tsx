@@ -511,6 +511,16 @@ export default function CandidateProfileContent() {
   const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      toast.error("Only PDF files are allowed for resume upload.");
+      e.target.value = "";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("File size exceeds 5MB limit.");
+      e.target.value = "";
+      return;
+    }
     try {
       setUploadingResume(true);
       const res = await candidateApi.uploadResume(file);

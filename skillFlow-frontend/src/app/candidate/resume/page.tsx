@@ -169,8 +169,15 @@ function ResumeCenterContent() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      toast.error("Only PDF files are allowed for resume upload.");
+      e.target.value = "";
+      return;
+    }
+
     if (file.size > 5 * 1024 * 1024) {
       toast.error("File size exceeds 5MB limit.");
+      e.target.value = "";
       return;
     }
 
@@ -447,7 +454,7 @@ function ResumeCenterContent() {
                 type="file"
                 ref={fileInputRef}
                 onChange={handleUpload}
-                accept=".pdf,.doc,.docx"
+                accept=".pdf"
                 className="hidden"
               />
 
@@ -501,7 +508,7 @@ function ResumeCenterContent() {
                   <Upload className="h-10 w-10 mx-auto text-[#C2410C]" />
                   <div>
                     <h4 className="text-sm font-bold" style={{ color: "var(--color-text)" }}>Upload custom resume PDF</h4>
-                    <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>Supports PDF, DOC, DOCX files up to 5MB</p>
+                    <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>Supports PDF files up to 5MB</p>
                   </div>
                   <button
                     type="button"

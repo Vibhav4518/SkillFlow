@@ -354,6 +354,13 @@ export default function JobDetailPage() {
                 <div className="rounded-2xl border px-5 py-2.5 text-xs font-semibold" style={{ borderColor: "var(--color-border)", color: "var(--color-text-muted)" }}>
                   Employer / Admin View
                 </div>
+              ) : (job.status && job.status !== "PUBLISHED") || (job.applicationDeadline && new Date() > new Date(job.applicationDeadline)) ? (
+                <div className="rounded-2xl bg-red-50 border border-red-200 px-6 py-3 text-center">
+                  <span className="text-xs font-bold text-[#B91C1C] block uppercase">Applications Closed</span>
+                  <span className="text-[10px] text-[#B91C1C]">
+                    {job.status && job.status !== "PUBLISHED" ? `Status: ${job.status}` : "Application deadline passed"}
+                  </span>
+                </div>
               ) : (
                 <button
                   onClick={() => setApplyModalOpen(true)}
