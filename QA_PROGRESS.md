@@ -326,3 +326,28 @@
 - [x] **Zero `window.location.reload` calls** confirmed across the entire frontend codebase (`0` occurrences).
 
 **PART 7 COMPLETE**
+
+---
+
+## PART 8: FINAL VERIFICATION (FRESH LIVE AUDIT)
+
+| # | Check Item | Status | Live Evidence Observed |
+|---|---|---|---|
+| 1 | Whole site works | PASS | `SITE_ERRORS_COUNT: 0` across 22 desktop/mobile live pages (zero `console.error`, zero `pageerror`, zero `5xx` responses) |
+| 2 | Frontend, backend, DB | PASS | Render `/health` `200 healthy`, CORS header `https://skillflow-frontend-blush.vercel.app`, Neon DB live (`users: 105`, `jobs: 102`, `companies: 52`, `job_applications: 77`, `notifications: 791`) |
+| 3 | All APIs | PASS | `200` on public/candidate/employer/admin routes; `401` on 5 unauth routes; `400` on invalid login/empty job; `409` duplicate apply; `404` missing job/company; `403` across all unauthorized checks |
+| 4 | RBAC | PASS | All 8 cross-role API calls (`candOnEmpDash`, `candOnAdmDash`, `empOnCandMe`, `empOnAdmUsers`, `admOnCandMe`, etc.) returned `403`; all 5 cross-tenant mutations/reads returned `403`; all 6 UI route guards redirected away cleanly |
+| 5 | Role-wise data entry via browser | PASS | Live DB rows verified (`skills: 62`, `employers: 52`, `companies: 52`, `jobs: 102`, `candidate_profiles: 52`, `job_applications: 77`, `status_history: 563`, `company_reviews: 52`, `bookmarks: 69`, `contact_messages: 53`) + live Part 8 job Create/Delete roundtrip |
+| 6 | Job roles, companies, posts, filters match DB | PASS | `filtersMatch: true` (`all_pub: 102`, `remote_pub: 39`, `fulltime_pub: 35`, `remote_contract: 13`); `/jobs` UI & `Clear Filters` matched DB counts (`39` and `102`); `emp1DashParity: true`, `admDashParity: true` |
+| 7 | 55+ jobs, 10 companies and employers | PASS | `published_jobs: 102` (>= 55); `emp10AllHave6JobsAndUniqueCompanies: true` (`employer1`–`employer10` own 10 distinct fictional companies with 6 published jobs each; `52` total employers & companies in DB) |
+| 8 | Workflow | PASS | `cand5AllHave5CompaniesAndResume: true` (each of `candidate1`–`5` has >= 5 distinct companies & uploaded PDF); all statuses active in DB (`APPLIED: 10`, `IN_PROGRESS: 5`, `SHORTLISTED: 9`, `INTERVIEW: 5`, `SELECTED: 26`, `REJECTED: 22`); `cand1ResumeCardVisible: true` |
+| 9 | Login with all roles | PASS | Fresh UI logins passed for all 16 accounts (`candidate1`–`5`, `employer1`–`10`, `admin`); logout revoked refresh cookie (`refreshAfterLogout: 401`) |
+| 10 | No seeded or hardcoded data | PASS | `MOCK_HITS: 0` across frontend & backend `src/`; `prisma/seed.ts` untouched since pre-QA commit `ed4c9d4` (only admin one-time upsert performed; all app records created via live UI) |
+| 11 | No known bugs | PASS | Verified resume card renders, `/jobs/[id]` applied status & closed/expired states render cleanly, employer job `applicationCount` & uppercase status tabs sync, and notification click routing works |
+| 12 | Notifications role-wise | PASS | Live unread counts match Neon DB (`admin`: `171`, `candidate5`: `87`, `employer1`: `6`); role-specific types verified and clicks routed to `/admin/jobs`, `/candidate/applications`, `/employer/applications` |
+| 13 | Single light theme, 60-30-10, readable text | PASS | `22` pages audited under `colorScheme: 'dark'`: `anyHtmlDark: false`, `anyToggleFound: false`, `anyMobileHScroll: false`, `DARK_HITS: 0`, tokens `#faf9f7` / `#1f2937` / `#f97316` active |
+| 14 | All links, CRUD without reload, toasts | PASS | `/privacy`, `/terms`, `/security` returned `200`; `inPlaceCrudOk: true` with `crudDocReloads: 0` and toast notifications; `RELOAD_HITS: 0` |
+| 15 | Only fixes, theme and data changed; existing features intact | PASS | `git diff --stat a15d689~1..HEAD` contains solely QA bug fixes, light-theme enforcement, legal pages, and `QA_PROGRESS.md`; core browse, reviews, bookmarks, ATS resume builder, and settings intact |
+| 16 | Login credentials | PASS | All 16 listed Candidate, Employer, and Admin credentials verified via fresh live UI login in Part 8 |
+
+**PART 8 COMPLETE**
