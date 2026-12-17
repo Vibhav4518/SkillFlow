@@ -211,3 +211,18 @@
 | `notifications` | 298 | Generated automatically on registrations, company verifications, applications, & status updates |
 | `audit_logs` | 127 | Recorded automatically on `/admin/skills`, `/admin/companies`, & `/admin/applications` admin UI actions |
 | `job_categories` | 0 | **Cannot be filled from website UI** — no frontend page/form or backend create/list route exists for `JobCategory` |
+
+---
+
+## PART 3: SINGLE LIGHT THEME
+
+### Checklist
+- [x] Removed dark theme completely: deleted `ThemeContext.tsx` and `ThemeToggle.tsx`, removed `.dark` CSS rules & `html.dark` from `globals.css`, removed OS `prefers-color-scheme` inline detection `<script>` from `layout.tsx`, and stripped all `dark:*` (`0` remaining) and unconditional `bg-slate-800/900/950` dark containers (`0` remaining) across all 46 updated frontend files (`82e5147`, `8d83712`).
+- [x] Defined central 60-30-10 single light theme tokens in `skillFlow-frontend/src/app/globals.css`:
+  - **60%**: `#FFFFFF` cards/inputs/nav/footer & `#FAF9F7` page canvas (`--color-bg`, `--color-bg-card`, `--color-bg-muted: #F3F0EB`)
+  - **30%**: `#1F2937`, `#334155`, `#57534E` warm slate/charcoal text & `#E7E5E4` borders
+  - **10%**: Vibrant orange `#F97316` primary CTAs & active filters paired with `#1F2937` charcoal text (`5.98:1`), `#C2410C` strong orange (`5.10:1` with white text / `5.18:1` on white), and `#FFF7ED` / `#FDBA74` soft orange chips.
+- [x] Updated every page across Public, Shared Auth, Candidate, Employer, and Admin roles plus modals, tables, forms, dropdowns, toasts, notifications, and empty/error states.
+- [x] Screenshotted **all 36 routes + interactive modals/dropdowns (39 live views)** under emulated OS `prefers-color-scheme: dark` (`colorScheme: 'dark'`), verified WCAG AA (`>= 4.5:1`) contrast and zero dark containers: caught and fixed 6 contrast/tint issues (`8d83712`), and re-verified **39/39 views PASS with 0 issues**.
+
+**PART 3 COMPLETE**
